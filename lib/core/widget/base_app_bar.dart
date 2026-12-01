@@ -1,0 +1,44 @@
+import 'package:flutter/services.dart';
+import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:material_ui/material_ui.dart';
+
+class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String? title;
+  final TextStyle? textStyle;
+  final List<Widget>? actions;
+  final Widget? leading;
+  final Color? backgroundColor;
+  final Color? iconColor;
+  final SystemUiOverlayStyle? systemOverlayStyle;
+  final double actionsRightPadding;
+
+  const BaseAppBar({super.key, this.title, this.textStyle,
+    this.actions,
+    this.leading,
+    this.backgroundColor = Colors.transparent,
+    this.iconColor,
+    this.systemOverlayStyle,
+    this.actionsRightPadding = 8,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: backgroundColor,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: true,
+      title: title != null ? Text(title!) : null,
+      leading: leading,
+      actions: actions,
+      actionsPadding: .only(right: actionsRightPadding),
+      titleTextStyle: textStyle ?? AppTypography.s18W600,
+      iconTheme: iconColor != null ? IconThemeData(color: iconColor) : null,
+      actionsIconTheme: iconColor != null ? IconThemeData(color: iconColor) : null,
+      systemOverlayStyle: systemOverlayStyle ?? (iconColor == Colors.black ? SystemUiOverlayStyle.dark : null),
+    );
+  }
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+}
