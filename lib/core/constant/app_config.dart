@@ -2,7 +2,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AppConfig {
   static bool get isMockMode => dotenv.env['MOCK_MODE']?.toLowerCase() == 'true';
-  static String get rapidApiBaseUrl => dotenv.env['RAPID_API_BASE_URL'] ?? '';
-  static String get rapidApiHost => dotenv.env['RAPID_API_HOST'] ?? '';
-  static String get rapidApiKey => dotenv.env['RAPID_API_KEY'] ?? '';
+  static String get apiBaseUrl => dotenv.env['API_BASE_URL'] ?? '';
+  static String get apiHost => dotenv.env['API_HOST'] ?? '';
+  static String get apiKey => dotenv.env['API_KEY'] ?? '';
 }
