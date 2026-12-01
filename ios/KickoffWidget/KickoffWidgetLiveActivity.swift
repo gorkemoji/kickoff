@@ -72,9 +72,9 @@ extension KickoffWidgetAttributes.ContentState {
      }
 }
 
-#Preview("Notification", as: .content, using: KickoffWidgetAttributes.preview) {
+/* #Preview("Notification", as: .content, using: KickoffWidgetAttributes.preview) {
    KickoffWidgetLiveActivity()
 } contentStates: {
     KickoffWidgetAttributes.ContentState.smiley
     KickoffWidgetAttributes.ContentState.starEyes
-}
+} */

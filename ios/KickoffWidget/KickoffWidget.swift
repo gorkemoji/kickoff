@@ -76,9 +76,9 @@ struct KickoffWidget: Widget {
     }
 }
 
-#Preview(as: .systemSmall) {
+/* #Preview(as: .systemSmall) {
     KickoffWidget()
 } timeline: {
     SimpleEntry(date: .now, emoji: "😀")
     SimpleEntry(date: .now, emoji: "🤩")
-}
+} */
