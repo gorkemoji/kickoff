@@ -9,72 +9,49 @@ import ActivityKit
 import WidgetKit
 import SwiftUI
 
-struct KickoffWidgetAttributes: ActivityAttributes {
-    public struct ContentState: Codable, Hashable {
-        // Dynamic stateful properties about your activity go here!
-        var emoji: String
-    }
+struct LiveActivitiesAppAttributes: ActivityAttributes, Identifiable {
+    public typealias LiveDeliveryData = ContentState
+    public struct ContentState: Codable, Hashable {}
+    var id = UUID()
+}
 
-    // Fixed non-changing properties about your activity go here!
-    var name: String
+let sharedDefault = UserDefaults(suiteName: "group.com.gorkemoji.kickoff")!
+
+extension LiveActivitiesAppAttributes {
+    func prefixedKey(_ key: String) -> String {
+        return "\(id)_\(key)"
+    }
 }
 
 struct KickoffWidgetLiveActivity: Widget {
     var body: some WidgetConfiguration {
-        ActivityConfiguration(for: KickoffWidgetAttributes.self) { context in
-            // Lock screen/banner UI goes here
-            VStack {
-                Text("Hello \(context.state.emoji)")
-            }
-            .activityBackgroundTint(Color.cyan)
-            .activitySystemActionForegroundColor(Color.black)
+        ActivityConfiguration(for: LiveActivitiesAppAttributes.self) { context in
+            let home = sharedDefault.string(forKey: context.attributes.prefixedKey("homeName")) ?? "Home"
+            let away = sharedDefault.string(forKey: context.attributes.prefixedKey("awayName")) ?? "Away"
+            let score = sharedDefault.string(forKey: context.attributes.prefixedKey("score")) ?? "0 - 0"
 
+            HStack {
+                Text(home)
+                Spacer()
+                Text(score).font(.title2)
+                Spacer()
+                Text(away)
+            }
+            .padding()
+            .activityBackgroundTint(.black)
+            .foregroundColor(.white)
         } dynamicIsland: { context in
             DynamicIsland {
-                // Expanded UI goes here.  Compose the expanded UI through
-                // various regions, like leading/trailing/center/bottom
-                DynamicIslandExpandedRegion(.leading) {
-                    Text("Leading")
-                }
-                DynamicIslandExpandedRegion(.trailing) {
-                    Text("Trailing")
-                }
-                DynamicIslandExpandedRegion(.bottom) {
-                    Text("Bottom \(context.state.emoji)")
-                    // more content
+                DynamicIslandExpandedRegion(.center) {
+                    Text("Kickoff Live")
                 }
             } compactLeading: {
-                Text("L")
+                Text("KO")
             } compactTrailing: {
-                Text("T \(context.state.emoji)")
+                Text("0-0")
             } minimal: {
-                Text(context.state.emoji)
+                Text("KO")
             }
-            .widgetURL(URL(string: "http://www.apple.com"))
-            .keylineTint(Color.red)
         }
     }
 }
-
-extension KickoffWidgetAttributes {
-    fileprivate static var preview: KickoffWidgetAttributes {
-        KickoffWidgetAttributes(name: "World")
-    }
-}
-
-extension KickoffWidgetAttributes.ContentState {
-    fileprivate static var smiley: KickoffWidgetAttributes.ContentState {
-        KickoffWidgetAttributes.ContentState(emoji: "😀")
-     }
-     
-     fileprivate static var starEyes: KickoffWidgetAttributes.ContentState {
-         KickoffWidgetAttributes.ContentState(emoji: "🤩")
-     }
-}
-
-/* #Preview("Notification", as: .content, using: KickoffWidgetAttributes.preview) {
-   KickoffWidgetLiveActivity()
-} contentStates: {
-    KickoffWidgetAttributes.ContentState.smiley
-    KickoffWidgetAttributes.ContentState.starEyes
-} */

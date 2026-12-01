@@ -1,3 +1,5 @@
+import 'package:google_fonts/google_fonts.dart';
+import 'package:live_activities/live_activities.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -10,9 +12,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      debugShowCheckedModeBanner: false,
+      title: 'Kickoff',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        textTheme: GoogleFonts.urbanistTextTheme(Theme.of(context).textTheme),
       ),
       home: const Scaffold(),
     );
