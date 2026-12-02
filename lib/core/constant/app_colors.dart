@@ -9,6 +9,6 @@ class AppColors {
   static Color lightGrey = Colors.grey.shade200;
 
   // Text colors
-  static const Color textPrimary = Colors.white;
-  static const Color textSecondary = Colors.white70;
+  static const Color textPrimary = Colors.white70;
+  static const Color textSecondary = Colors.black26;
 }
