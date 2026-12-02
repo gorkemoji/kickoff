@@ -1,6 +1,6 @@
 import 'dart:core';
 import 'package:hive_ce/hive.dart';
-import 'package:kickoff/core/extension/date_extension.dart';
+import 'package:kickoff/app/feature/matches/data/helper/matches_cache_helper.dart';
 
 abstract class MatchesLocalDataSource {
   Future<Map<String, dynamic>?> getCachedMatches(String date);
@@ -10,7 +10,7 @@ abstract class MatchesLocalDataSource {
 class MatchLocalDataSourceImpl implements MatchesLocalDataSource {
   static const String _boxName = 'matches_cache_box';
 
-  Future<Box<dynamic>> _getBox() async {
+  Future<Box<dynamic>> _getBox() async { // hive boxını açar
     if (Hive.isBoxOpen(_boxName)) return Hive.box<dynamic>(_boxName);
     return await Hive.openBox<dynamic>(_boxName);
   }
@@ -27,19 +27,16 @@ class MatchLocalDataSourceImpl implements MatchesLocalDataSource {
 
     final cachedAt = DateTime.fromMillisecondsSinceEpoch(cachedAtMillis);
     final now = DateTime.now();
+    final rawData = cachedRecord['data'];
 
-    // TTL, eğer bugünse 5 dakika, geçmiş veya gelecek günse 12 saat
-    final isToday = date == DateTime.now().toApiDateString();
-    final ttl = isToday ? const Duration(minutes: 5) : const Duration(hours: 12);
+    final ttl = MatchesCacheHelper.calculateTtl(date, rawData);
 
-    if (now.difference(cachedAt) > ttl) {
+    if (now.difference(cachedAt) > ttl) { // süre dolmuşsa bayat veri silinir
       await box.delete(date);
       return null;
     }
 
-    final rawData = cachedRecord['data'];
     if (rawData is Map) return Map<String, dynamic>.from(rawData);
-
     return null;
   }
 
