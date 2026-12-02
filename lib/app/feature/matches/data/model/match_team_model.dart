@@ -12,8 +12,10 @@ class MatchTeamModel {
 
     // api bazen t1 (takım 1) değerini doğrudan nesne, bazen liste şeklinde döndüğünden kontrollü çevirme yapılır
     Map<String, dynamic> map;
-    if (json is List && json.isNotEmpty) { map = json.first as Map<String, dynamic>; }
-    else if (json is Map<String, dynamic>) { map = json; }
+    if (json is List && json.isNotEmpty) {
+      final first = json.first;
+      map = first is Map<String, dynamic> ? first : Map<String, dynamic>.from(first as Map);
+    } else if (json is Map) { map = json is Map<String, dynamic> ? json : Map<String, dynamic>.from(json); }
     else { return MatchTeamModel(id: '', name: 'Unknown Team'); }
 
     return MatchTeamModel(id: map['ID']?.toString() ?? '', name: map['Nm']?.toString() ?? '', img: map['Img']?.toString());

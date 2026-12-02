@@ -4,6 +4,7 @@ class AppColors {
   static const Color accent = Color(0xFFA7FF00);
 
   // Secondary main UI elements
+  static const Color bgDark = Colors.black;
   static Color darkGrey = Colors.grey.shade900;
   static Color lightGrey = Colors.grey.shade200;
 

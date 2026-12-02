@@ -25,7 +25,10 @@ class MatchGroupModel {
       ccd: json['Ccd']?.toString() ?? '',
       scd: json['Scd']?.toString() ?? '',
       badgeUrl: json['badgeUrl']?.toString(),
-      events: rawEvents.map((e) => MatchItemModel.fromJson(e as Map<String, dynamic>)).toList(),
+      events: rawEvents.map((e) {
+        final map = e is Map<String, dynamic> ? e : Map<String, dynamic>.from(e as Map);
+        return MatchItemModel.fromJson(map);
+      }).toList(),
     );
   }
 

@@ -46,8 +46,9 @@ class MatchRepositoryImpl implements MatchRepository {
 
   List<MatchGroup> _parseStages(Map<String, dynamic> json) {
     final stages = json['Stages'] as List<dynamic>? ?? [];
-    return stages
-        .map((s) => MatchGroupModel.fromJson(s as Map<String, dynamic>).toEntity())
-        .toList();
+    return stages.map((s) {
+      final map = s is Map<String, dynamic> ? s : Map<String, dynamic>.from(s as Map);
+      return MatchGroupModel.fromJson(map).toEntity();
+    }).toList();
   }
 }
