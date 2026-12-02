@@ -1,8 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
-  static const Color accent = Color(0xFF6CA323);
+  static const Color accent = Color(0xFFA7FF00);
 
+  // Secondary main UI elements
   static Color darkGrey = Colors.grey.shade900;
   static Color lightGrey = Colors.grey.shade200;
+
+  // Text colors
+  static const Color textPrimary = Colors.white;
+  static const Color textSecondary = Colors.white70;
 }
