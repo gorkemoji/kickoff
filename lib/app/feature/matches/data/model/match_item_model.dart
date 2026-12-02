@@ -1,6 +1,6 @@
 import 'package:kickoff/app/feature/matches/data/model/match_team_model.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
-import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
+import 'package:kickoff/app/feature/matches/domain/helper/status_helper.dart';
 import 'package:kickoff/core/extension/api_date_parsing_extension.dart';
 
 class MatchItemModel {
@@ -33,7 +33,7 @@ class MatchItemModel {
   MatchItem toEntity() {
     return MatchItem(id: eid, homeTeam: homeTeam.toEntity(), awayTeam: awayTeam.toEntity(),
       homeScore: tr1, awayScore: tr2,
-      status: MatchStatus.convertStatusFromApi(eps, esid),
+      status: StatusHelper.convertStatusFromApi(eps, esid),
       statusDescription: eps,
       startTime: esd.parseEsd(), // date extensionı kullanılıp tarih ayıklandı
     );

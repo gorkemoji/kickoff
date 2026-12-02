@@ -1,4 +1,5 @@
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
+import 'package:kickoff/app/feature/matches/domain/helper/status_helper.dart';
 
 abstract class MatchesCacheHelper {
   // bugün ve canlı maç var: 60 saniye
@@ -37,7 +38,7 @@ abstract class MatchesCacheHelper {
           if (event is Map) {
             final eps = event['Eps']?.toString() ?? '';
             final esid = event['Esid'] as int?;
-            final status = MatchStatus.convertStatusFromApi(eps, esid);
+            final status = StatusHelper.convertStatusFromApi(eps, esid);
             if (status == MatchStatus.live) return true;
           }
         }

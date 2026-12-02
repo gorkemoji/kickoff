@@ -2,5 +2,5 @@ enum MatchStatus {
   upcoming,
   live,
   finished,
-  postponed
+  postponed;
 }
