@@ -1,0 +1,53 @@
+import 'package:kickoff/app/feature/matches/data/datasource/matches_local_datasource.dart';
+import 'package:kickoff/app/feature/matches/data/datasource/matches_mock_datasource.dart';
+import 'package:kickoff/app/feature/matches/data/datasource/matches_remote_datasource.dart';
+import 'package:kickoff/app/feature/matches/data/model/match_group_model.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
+import 'package:kickoff/app/feature/matches/domain/repository/match_repository.dart';
+
+class MatchRepositoryImpl implements MatchRepository {
+  final MatchMockDataSource? mockDataSource;
+  final MatchRemoteDataSource? remoteDataSource;
+  final MatchesLocalDataSource localDataSource;
+  final bool isMock;
+
+  MatchRepositoryImpl({
+    this.mockDataSource,
+    this.remoteDataSource,
+    required this.localDataSource,
+    required this.isMock,
+  });
+
+  @override
+  Future<List<MatchGroup>> getMatchesByDate(String date) async {
+    // önce yerel önbelleğe bakılır
+    final cachedJson = await localDataSource.getCachedMatches(date);
+    if (cachedJson != null) return _parseStages(cachedJson);
+
+    final Map<String, dynamic> rawJson;
+
+    if (isMock) { rawJson = await mockDataSource!.getMatchesByDate(date); }
+    else { rawJson = await remoteDataSource!.getMatchesByDate(date); }
+
+    await localDataSource.cacheMatches(date, rawJson);
+    return _parseStages(rawJson);
+  }
+
+  @override
+  Future<List<MatchGroup>> getLiveMatches() async {
+    // Canlı maçlar anlık skor içerdiği için önbelleğe alınmaz
+    final Map<String, dynamic> rawJson;
+
+    if (isMock) { rawJson = await mockDataSource!.getLiveMatches(); }
+    else { rawJson = await remoteDataSource!.getLiveMatches(); }
+
+    return _parseStages(rawJson);
+  }
+
+  List<MatchGroup> _parseStages(Map<String, dynamic> json) {
+    final stages = json['Stages'] as List<dynamic>? ?? [];
+    return stages
+        .map((s) => MatchGroupModel.fromJson(s as Map<String, dynamic>).toEntity())
+        .toList();
+  }
+}
