@@ -32,31 +32,22 @@ class _RegisterScreenState extends State<RegisterScreen> with RegisterMixin {
           if (state is Authenticated) { navigateToLogin(context); }
           else if (state is AuthError) { SnackBarUtil.showError(context, state.message); }
         },
-        child: Form(
-          key: formKey,
+        child: Form(key: formKey,
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AuthHeaderWidget(
-                  title: 'Join Kickoff!',
+                const AuthHeaderWidget(title: 'Join Kickoff!',
                   description: 'Create an account to follow live scores and customize your match feed.',
                 ),
                 const SizedBox(height: 32),
                 BaseEmailTextField(controller: emailController, labelText: 'Email', hintText: 'user@example.com'),
                 const SizedBox(height: 16),
-                BasePasswordTextField(
-                  controller: passwordController,
-                  labelText: 'Password',
-                  hintText: '********',
+                BasePasswordTextField(controller: passwordController, labelText: 'Password', hintText: '********',
                   isObscure: isPasswordObscure,
                   onToggleVisibility: togglePasswordVisibility,
                 ),
                 const SizedBox(height: 16),
-                BasePasswordTextField(
-                  controller: confirmPasswordController,
-                  labelText: 'Confirm Password',
-                  hintText: '********',
+                BasePasswordTextField(controller: confirmPasswordController, labelText: 'Confirm Password', hintText: '********',
                   isObscure: isConfirmPasswordObscure,
                   onToggleVisibility: toggleConfirmPasswordVisibility,
                   validator: (value) {
@@ -69,15 +60,9 @@ class _RegisterScreenState extends State<RegisterScreen> with RegisterMixin {
                 BlocBuilder<AuthCubit, AuthState>(
                   builder: (context, state) {
                     final isLoading = state is AuthLoading;
-                    return SizedBox(
-                      width: double.infinity,
-                      child: BaseButton(
-                        borderRadius: 24,
-                        title: 'Register',
-                        isLoading: isLoading,
-                        color: AppColors.accent,
-                        titleColor: Colors.black,
-                        shadowColor: AppColors.accent,
+                    return SizedBox(width: double.infinity,
+                      child: BaseButton(borderRadius: 24, title: 'Register', isLoading: isLoading,
+                        color: AppColors.accent, titleColor: Colors.black, shadowColor: AppColors.accent,
                         onTap: () => onRegisterPressed(context),
                       ),
                     );

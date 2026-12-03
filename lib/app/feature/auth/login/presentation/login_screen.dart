@@ -24,37 +24,27 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> with LoginMixin {
   @override
   Widget build(BuildContext context) {
-    return BaseScaffold(
-      backgroundColor: AppColors.bgDark,
-      withSafeArea: true,
+    return BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
       appBar: const BaseAppBar(backgroundColor: Colors.transparent, iconColor: AppColors.accent),
       body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is Authenticated) { onLoginSuccess(context); }
           else if (state is AuthError) { SnackBarUtil.showError(context, state.message); }
         },
-        child: Form(
-          key: formKey,
+        child: Form(key: formKey,
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const AuthHeaderWidget(title: 'Welcome Back!', description: 'Sign in to access your favorite matches and notifications.'),
                 const SizedBox(height: 32),
                 BaseEmailTextField(controller: emailController, labelText: 'E-mail', hintText: 'user@example.com'),
                 const SizedBox(height: 16),
-                BasePasswordTextField(
-                  controller: passwordController,
-                  labelText: 'Password',
-                  hintText: '********',
-                  isObscure: isPasswordObscure,
+                BasePasswordTextField(controller: passwordController, labelText: 'Password', hintText: '********', isObscure: isPasswordObscure,
                   onToggleVisibility: togglePasswordVisibility,
                 ),
                 const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () => navigateToResetPassword(context),
+                Align(alignment: Alignment.centerRight,
+                  child: TextButton(onPressed: () => navigateToResetPassword(context),
                     child: Text('Forgot Password?', style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
                   ),
                 ),
@@ -64,13 +54,8 @@ class _LoginScreenState extends State<LoginScreen> with LoginMixin {
                     final isLoading = state is AuthLoading;
                     return SizedBox(
                       width: double.infinity,
-                      child: BaseButton(
-                        borderRadius: 24,
-                        title: 'Sign In',
-                        isLoading: isLoading,
-                        color: AppColors.accent,
-                        titleColor: Colors.black,
-                        shadowColor: AppColors.accent,
+                      child: BaseButton(borderRadius: 24, title: 'Sign In', isLoading: isLoading,
+                        color: AppColors.accent, titleColor: Colors.black, shadowColor: AppColors.accent,
                         onTap: () => onLoginPressed(context),
                       ),
                     );

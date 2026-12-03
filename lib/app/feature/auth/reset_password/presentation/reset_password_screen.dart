@@ -21,23 +21,18 @@ class ResetPasswordScreen extends StatefulWidget {
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> with ResetPasswordMixin {
   @override
   Widget build(BuildContext context) {
-    return BaseScaffold(
-      backgroundColor: AppColors.bgDark,
-      withSafeArea: true,
+    return BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
       appBar: const BaseAppBar(backgroundColor: Colors.transparent, iconColor: AppColors.accent),
       body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is AuthSuccess && state.message != null) { SnackBarUtil.showSuccess(context, state.message!); }
           else if (state is AuthError) { SnackBarUtil.showError(context, state.message); }
         },
-        child: Form(
-          key: formKey,
+        child: Form(key: formKey,
           child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AuthHeaderWidget(
-                  title: 'Forgot Password?',
+                const AuthHeaderWidget(title: 'Forgot Password?',
                   description: 'Enter your email address and we will send you a password reset link.',
                 ),
                 const SizedBox(height: 32),
@@ -46,15 +41,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> with ResetPas
                 BlocBuilder<AuthCubit, AuthState>(
                   builder: (context, state) {
                     final isLoading = state is AuthLoading;
-                    return SizedBox(
-                      width: double.infinity,
-                      child: BaseButton(
-                        borderRadius: 24,
-                        title: 'Send Reset Link',
-                        isLoading: isLoading,
-                        color: AppColors.accent,
-                        titleColor: Colors.black,
-                        shadowColor: AppColors.accent,
+                    return SizedBox(width: double.infinity,
+                      child: BaseButton(borderRadius: 24, title: 'Send Reset Link', isLoading: isLoading,
+                        color: AppColors.accent, titleColor: Colors.black, shadowColor: AppColors.accent,
                         onTap: () => onResetPasswordPressed(context),
                       ),
                     );
