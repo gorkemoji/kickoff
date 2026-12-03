@@ -148,26 +148,21 @@ class MatchCubit extends Cubit<MatchState> {
     if (liveMatches.isEmpty) return allCombinedGroups;
 
     final liveNowGroup = MatchGroup(
-      stageId: 'live_now_section',
-      leagueName: 'LIVE NOW 🔴',
-      country: 'LIVE',
-      countryCode: 'live',
-      stageCode: 'live-now',
-      matches: liveMatches,
+      stageId: 'live_now_section', leagueName: 'LIVE NOW', country: 'LIVE',
+      countryCode: 'live', stageCode: 'live-now', matches: liveMatches,
     );
 
-    final filteredLeagueGroups = allCombinedGroups
-        .map((g) => MatchGroup(
-              stageId: g.stageId,
-              leagueName: g.leagueName,
-              country: g.country,
-              countryCode: g.countryCode,
-              stageCode: g.stageCode,
-              badgeUrl: g.badgeUrl,
-              matches: g.matches.where((m) => !liveMatchIds.contains(m.id)).toList(),
-            ))
-        .where((g) => g.matches.isNotEmpty)
-        .toList();
+    final filteredLeagueGroups = allCombinedGroups.map((g) =>
+      MatchGroup(
+        stageId: g.stageId,
+        leagueName: g.leagueName,
+        country: g.country,
+        countryCode: g.countryCode,
+        stageCode: g.stageCode,
+        badgeUrl: g.badgeUrl,
+        matches: g.matches.where((m) => !liveMatchIds.contains(m.id)).toList(),
+      )
+    ).where((g) => g.matches.isNotEmpty).toList();
 
     return [liveNowGroup, ...filteredLeagueGroups];
   }
@@ -175,18 +170,13 @@ class MatchCubit extends Cubit<MatchState> {
   void _checkAndStartLiveTimer(List<MatchGroup> groups) {
     final hasLiveMatches = groups.any((g) => g.matches.any((m) => m.isLive));
 
-    if (hasLiveMatches || _currentFilter == MatchFilter.live) {
-      _startLiveTimer();
-    } else {
-      _stopLiveTimer();
-    }
+    if (hasLiveMatches || _currentFilter == MatchFilter.live) { _startLiveTimer(); }
+    else { _stopLiveTimer(); }
   }
 
   void _startLiveTimer() {
     _stopLiveTimer();
-    _liveRefreshTimer = Timer.periodic(AppConfig.liveRefreshInterval, (_) {
-      refresh();
-    });
+    _liveRefreshTimer = Timer.periodic(AppConfig.liveRefreshInterval, (_) { refresh(); });
   }
 
   void pauseLiveTimer() => _stopLiveTimer();
