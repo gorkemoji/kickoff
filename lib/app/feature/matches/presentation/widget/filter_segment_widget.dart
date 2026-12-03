@@ -1,0 +1,41 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
+import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
+import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
+import 'package:kickoff/core/widget/base_button.dart';
+import 'package:material_ui/material_ui.dart';
+
+class FilterSegmentWidget extends StatelessWidget {
+  final ValueChanged<MatchFilter> onFilterChanged;
+
+  const FilterSegmentWidget({super.key, required this.onFilterChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocSelector<MatchCubit, MatchState, MatchFilter>(
+      selector: (state) => state is MatchLoaded ? state.filter : MatchFilter.all,
+      builder: (context, currentFilter) {
+        return Row(
+          children: [
+            Expanded(
+              child: BaseButton(title: 'ALL',
+                onTap: () => onFilterChanged(MatchFilter.all),
+                color: currentFilter == MatchFilter.all ? AppColors.accent : AppColors.darkGrey,
+                titleColor: currentFilter == MatchFilter.all ? Colors.black : AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: BaseButton(title: 'LIVE',
+                onTap: () => onFilterChanged(MatchFilter.live),
+                color: currentFilter == MatchFilter.live ? AppColors.accent : AppColors.darkGrey,
+                titleColor: currentFilter == MatchFilter.live ? Colors.black : AppColors.textPrimary,
+              ),
+            ),
+          ],
+        ).paddingSymmetric(vertical: 8);
+      },
+    );
+  }
+}
