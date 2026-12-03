@@ -9,12 +9,23 @@ class MatchItemModel {
   final MatchTeamModel awayTeam;
   final int? tr1; // skor 1
   final int? tr2; // skor 2
+  final int? trp1; // penaltı skor 1
+  final int? trp2; // penaltı skor 2
   final String eps; // durum kodu
   final int? esid;
   final String? esd; // estimated başlangıç zamanı
 
-  MatchItemModel({required this.eid, required this.homeTeam, required this.awayTeam,
-    this.tr1, this.tr2, required this.eps, this.esid, this.esd,
+  MatchItemModel({
+    required this.eid,
+    required this.homeTeam,
+    required this.awayTeam,
+    this.tr1,
+    this.tr2,
+    this.trp1,
+    this.trp2,
+    required this.eps,
+    this.esid,
+    this.esd,
   });
 
   factory MatchItemModel.fromJson(Map<String, dynamic> json) {
@@ -24,6 +35,8 @@ class MatchItemModel {
       awayTeam: MatchTeamModel.fromJson(json['T2']),
       tr1: int.tryParse(json['Tr1']?.toString() ?? ''),
       tr2: int.tryParse(json['Tr2']?.toString() ?? ''),
+      trp1: int.tryParse(json['Trp1']?.toString() ?? ''),
+      trp2: int.tryParse(json['Trp2']?.toString() ?? ''),
       eps: json['Eps']?.toString() ?? 'NS',
       esid: json['Esid'] as int?,
       esd: json['Esd']?.toString(),
@@ -31,8 +44,14 @@ class MatchItemModel {
   }
 
   MatchItem toEntity() {
-    return MatchItem(id: eid, homeTeam: homeTeam.toEntity(), awayTeam: awayTeam.toEntity(),
-      homeScore: tr1, awayScore: tr2,
+    return MatchItem(
+      id: eid,
+      homeTeam: homeTeam.toEntity(),
+      awayTeam: awayTeam.toEntity(),
+      homeScore: tr1,
+      awayScore: tr2,
+      homePenaltyScore: trp1,
+      awayPenaltyScore: trp2,
       status: StatusHelper.convertStatusFromApi(eps, esid),
       statusDescription: eps,
       startTime: esd.parseEsd(), // date extensionı kullanılıp tarih ayıklandı

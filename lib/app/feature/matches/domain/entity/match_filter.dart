@@ -1,1 +1,1 @@
-enum MatchFilter { all, live }
+enum MatchFilter { all, live, finished }

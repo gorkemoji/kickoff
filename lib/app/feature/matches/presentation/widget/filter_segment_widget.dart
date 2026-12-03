@@ -33,6 +33,14 @@ class FilterSegmentWidget extends StatelessWidget {
                 titleColor: currentFilter == MatchFilter.live ? Colors.black : AppColors.textPrimary,
               ),
             ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: BaseButton(title: 'FINISHED',
+                onTap: () => onFilterChanged(MatchFilter.finished),
+                color: currentFilter == MatchFilter.finished ? AppColors.accent : AppColors.darkGrey,
+                titleColor: currentFilter == MatchFilter.finished ? Colors.black : AppColors.textPrimary,
+              ),
+            ),
           ],
         ).paddingSymmetric(vertical: 8);
       },

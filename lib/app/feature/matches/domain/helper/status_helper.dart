@@ -3,11 +3,18 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 class StatusHelper {
   // apidaki eps metni ve esid aşama kodundan durum enumı türetilir
   static MatchStatus convertStatusFromApi(String eps, [int? esid]) {
-    if (eps == 'FT' || eps == 'AET' || eps == 'AP' || eps == 'AAW' || esid == 3 || esid == 6) return MatchStatus.finished;
-    if (eps == 'Canc.' || eps == 'Postp.' || eps == 'Susp.' || eps == '56') return MatchStatus.postponed;
-    if (eps == 'NS' || esid == 1) return MatchStatus.upcoming;
+    final cleanEps = eps.trim().toUpperCase();
 
-    // diğer tüm durumlar (1H, 2H, HT, 45' vb.) canlı kabul edilir
+    // biten maçlar (FT=Full Time, AET=After Extra Time, AP=After Penalties, AAW=Awarded)
+    if (cleanEps == 'FT' || cleanEps == 'AET' || cleanEps == 'AP' || cleanEps == 'AAW' || esid == 6) return MatchStatus.finished;
+
+    // iptal / ertelenen maçlar (Canc=Canceled, Postp=Postponed, Susp=Suspended)
+    if (cleanEps == 'CANC.' || cleanEps == 'POSTP.' || cleanEps == 'SUSP.' || cleanEps == 'CANC' || cleanEps == 'POSTP' || esid == 56) return MatchStatus.postponed;
+
+    // başlamamış maçlar (NS=Not Started)
+    if (cleanEps == 'NS' || (esid == 1 && cleanEps != 'HT' && !cleanEps.contains("'"))) return MatchStatus.upcoming;
+
+    // diğer tüm canlı durumlar (1H, 2H, HT, 45', 52', 90+3' vb.)
     return MatchStatus.live;
   }
 }
