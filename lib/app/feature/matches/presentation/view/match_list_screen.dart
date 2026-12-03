@@ -13,6 +13,7 @@ import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_co
 import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
+import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,16 +25,20 @@ class MatchListScreen extends StatefulWidget {
   State<MatchListScreen> createState() => _MatchListScreenState();
 }
 
-class _MatchListScreenState extends State<MatchListScreen> with MatchListMixin {
+class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingObserver, MatchListMixin {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<MatchCubit>()..fetchMatches(),
       child: Builder(
         builder: (context) {
-          return BaseScaffold(withSafeArea: true, withSafeAreaBottom: false,
+          return BaseScaffold(
+            withSafeArea: true,
+            withSafeAreaBottom: false,
             extendBody: true,
-            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+            appBar: BaseAppBar(
+              backgroundColor: Colors.transparent,
+              leadingWidth: 72,
               leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
               actions: [SearchButton(onSearch: () {})],
               actionsRightPadding: 20,
@@ -53,27 +58,34 @@ class _MatchListScreenState extends State<MatchListScreen> with MatchListMixin {
                   },
                 ),
                 Expanded(
-                  child: BlocBuilder<MatchCubit, MatchState>(
-                    builder: (context, state) {
-                      return switch (state) {
-                        MatchLoading() => const Center(child: CircularProgressIndicator(color: AppColors.accent)),
-                        MatchError(:final message) => MatchErrorStateWidget(errorMessage: message, onRefresh: () => onRefresh(context)),
-                        MatchLoaded(:final groups, :final filter) => groups.isEmpty
-                            ? MatchEmptyStateWidget(filter: filter, onRefresh: () => onRefresh(context))
-                            : MatchRefreshContainer(
-                                onRefresh: () => onRefresh(context),
-                                child: ListView.builder(
-                                  physics: const AlwaysScrollableScrollPhysics(),
-                                  padding: const .only(bottom: 100),
-                                  itemCount: groups.length,
-                                  itemBuilder: (context, index) {
-                                    return LeagueMatchSectionWidget(group: groups[index]);
-                                  },
-                                ),
-                              ),
-                        _ => const SizedBox.shrink(),
-                      };
+                  child: BlocListener<MatchCubit, MatchState>(
+                    listener: (context, state) {
+                      if (state is MatchLoaded && state.errorMessage != null) {
+                        SnackBarUtil.showError(context, state.errorMessage!);
+                      }
                     },
+                    child: BlocBuilder<MatchCubit, MatchState>(
+                      builder: (context, state) {
+                        return switch (state) {
+                          MatchLoading() => const Center(child: CircularProgressIndicator(color: AppColors.accent)),
+                          MatchError(:final message) => MatchErrorStateWidget(errorMessage: message, onRefresh: () => onRefresh(context)),
+                          MatchLoaded(:final groups, :final filter) => groups.isEmpty
+                              ? MatchEmptyStateWidget(filter: filter, onRefresh: () => onRefresh(context))
+                              : MatchRefreshContainer(
+                                  onRefresh: () => onRefresh(context),
+                                  child: ListView.builder(
+                                    physics: const AlwaysScrollableScrollPhysics(),
+                                    padding: const .only(bottom: 100),
+                                    itemCount: groups.length,
+                                    itemBuilder: (context, index) {
+                                      return LeagueMatchSectionWidget(group: groups[index]);
+                                    },
+                                  ),
+                                ),
+                          _ => const SizedBox.shrink(),
+                        };
+                      },
+                    ),
                   ),
                 ),
               ],

@@ -41,7 +41,19 @@ class MatchRepositoryImpl implements MatchRepository {
     if (isMock) { rawJson = await mockDataSource!.getLiveMatches(); }
     else { rawJson = await remoteDataSource!.getLiveMatches(); }
 
-    return _parseStages(rawJson);
+    final groups = _parseStages(rawJson);
+
+    // canlı sekmesinde sadece anlık oynanmakta olan (m.isLive) maçları filtrele
+    return groups.map((g) =>
+      MatchGroup(
+        stageId: g.stageId,
+        leagueName: g.leagueName,
+        country: g.country,
+        countryCode: g.countryCode,
+        stageCode: g.stageCode,
+        badgeUrl: g.badgeUrl,
+        matches: g.matches.where((m) => m.isLive).toList(),
+        )).where((g) => g.matches.isNotEmpty).toList();
   }
 
   List<MatchGroup> _parseStages(Map<String, dynamic> json) {

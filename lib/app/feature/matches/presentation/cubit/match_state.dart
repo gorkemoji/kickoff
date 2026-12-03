@@ -14,9 +14,13 @@ class MatchLoaded extends MatchState {
   final List<MatchGroup> groups;
   final DateTime selectedDate;
   final MatchFilter filter;
+  final String? errorMessage;
 
-  const MatchLoaded({required this.groups, required this.selectedDate,
-    this.filter = MatchFilter.all
+  const MatchLoaded({
+    required this.groups,
+    required this.selectedDate,
+    this.filter = MatchFilter.all,
+    this.errorMessage,
   });
 
   @override
