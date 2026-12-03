@@ -18,6 +18,12 @@ extension DateTimeExtension on DateTime {
   // kısa şekilde formatlar (29 Kas)
   String toFormattedShortDate({String locale = 'tr_TR'}) => DateFormat('d MMM', locale).format(this);
 
+  // gün kısaltması: Pzt, Sal, Çar (veya locale'e göre Mon, Tue)
+  String toFormattedWeekday({String? locale}) => DateFormat.E(locale).format(this);
+
+  // ay kısaltması: Kas, Ara (veya locale'e göre Nov, Dec)
+  String toFormattedMonth({String? locale}) => DateFormat.MMM(locale).format(this);
+
   // bugün mü kontrolü
   bool get isToday {
     final now = DateTime.now();

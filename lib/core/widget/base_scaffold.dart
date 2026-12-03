@@ -1,3 +1,4 @@
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseScaffold extends StatelessWidget {
@@ -27,7 +28,7 @@ class BaseScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final safeBody = withSafeArea
-        ? SafeArea(bottom: withSafeAreaBottom, child: body)
+        ? SafeArea(bottom: withSafeAreaBottom, child: body).paddingSymmetric(horizontal: 20)
         : body;
     final hasDecoration = gradient != null || backgroundImage != null;
 

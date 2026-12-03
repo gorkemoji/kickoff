@@ -5,10 +5,12 @@ class AppColors {
 
   // Secondary main UI elements
   static const Color bgDark = Colors.black;
+  static const Color bgLight = Colors.black;
+
   static Color darkGrey = Colors.grey.shade900;
   static Color lightGrey = Colors.grey.shade200;
 
   // Text colors
   static const Color textPrimary = Colors.white70;
-  static const Color textSecondary = Colors.black26;
+  static const Color textSecondary = Colors.black;
 }
