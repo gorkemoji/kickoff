@@ -30,11 +30,6 @@ class _HomeScreenState extends State<HomeScreen> with HomeMixin {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
-        leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
-        actions: [SearchButton(onSearch: () {})],
-        actionsRightPadding: 20,
-      ),
       backgroundColor: AppColors.bgDark, extendBody: true,
       body: IndexedStack(index: currentIndex, children: _tabs),
       bottomNavigationBar: BaseTabBar(

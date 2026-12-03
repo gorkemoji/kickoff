@@ -13,4 +13,11 @@ class AppTypography {
   static TextStyle s24W800 = GoogleFonts.urbanist(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.textPrimary);
   static TextStyle s32WBold = GoogleFonts.urbanist(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textPrimary);
   static TextStyle s36WBold = GoogleFonts.urbanist(fontSize: 36, fontWeight: FontWeight.bold, color: AppColors.textPrimary);
+
+  static TextStyle fS72W600 = TextStyle(
+    fontSize: 72,
+    fontWeight: FontWeight.w600,
+    color: Colors.white,
+    fontFamily: 'MrPalkerDadsonCond-DemiBold'
+  );
 }

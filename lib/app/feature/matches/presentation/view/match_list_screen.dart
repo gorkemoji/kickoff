@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/di/service_locator.dart';
+import 'package:kickoff/app/feature/home/presentation/widget/search_button.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
 import 'package:kickoff/app/feature/matches/presentation/mixin/match_list_mixin.dart';
@@ -10,6 +11,8 @@ import 'package:kickoff/app/feature/matches/presentation/widget/match_empty_stat
 import 'package:kickoff/app/feature/matches/presentation/widget/match_error_state_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,9 +32,18 @@ class _MatchListScreenState extends State<MatchListScreen> with MatchListMixin {
       child: Builder(
         builder: (context) {
           return BaseScaffold(withSafeArea: true, withSafeAreaBottom: false,
+            extendBody: true,
+            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+              leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
+              actions: [SearchButton(onSearch: () {})],
+              actionsRightPadding: 20,
+            ),
             backgroundColor: AppColors.bgDark,
             body: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text('Explore', style: AppTypography.s32WBold),
+                Text('MATCHES', style: AppTypography.fS72W600),
                 FilterSegmentWidget(onFilterChanged: (filter) => onSelectFilter(context, filter)),
                 BlocSelector<MatchCubit, MatchState, bool>(
                   selector: (state) => state is MatchLoaded && state.filter == MatchFilter.live,
@@ -52,7 +64,7 @@ class _MatchListScreenState extends State<MatchListScreen> with MatchListMixin {
                                 onRefresh: () => onRefresh(context),
                                 child: ListView.builder(
                                   physics: const AlwaysScrollableScrollPhysics(),
-                                  padding: const EdgeInsets.only(bottom: 24),
+                                  padding: const .only(bottom: 100),
                                   itemCount: groups.length,
                                   itemBuilder: (context, index) {
                                     return LeagueMatchSectionWidget(group: groups[index]);
