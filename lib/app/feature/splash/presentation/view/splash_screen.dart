@@ -16,7 +16,9 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> with SplashMixin {
   @override
   Widget build(BuildContext context) {
-    return BaseScaffold(
+    return BaseScaffold(withSafeArea: false,
+      extendBodyBehindAppBar: true,
+      extendBody: true,
       appBar: const BaseAppBar(),
       backgroundColor: AppColors.bgDark,
       body: Center(

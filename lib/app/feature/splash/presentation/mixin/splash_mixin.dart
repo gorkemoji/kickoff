@@ -1,5 +1,5 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:kickoff/app/feature/matches/presentation/view/match_list_screen.dart';
+import 'package:kickoff/app/feature/auth/auth_wrapper.dart';
 import 'package:kickoff/app/feature/onboarding/presentation/view/onboarding_screen.dart';
 import 'package:kickoff/app/feature/splash/presentation/view/splash_screen.dart';
 import 'package:kickoff/core/storage/app_storage.dart';
@@ -25,7 +25,7 @@ mixin SplashMixin on State<SplashScreen> {
       if (!mounted) return;
 
       switch (isOnboardingCompleted) {
-        case true: NavigatorUtil.pushReplacement(context, const MatchListScreen());
+        case true: NavigatorUtil.pushReplacement(context, const AuthWrapper());
         default: NavigatorUtil.pushReplacement(context, const OnboardingScreen());
       }
     });

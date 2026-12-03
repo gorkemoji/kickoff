@@ -12,6 +12,7 @@ class BaseButton extends StatelessWidget {
   final Color? shadowColor;
   final double? elevation;
   final bool enableGlow;
+  final bool isLoading;
 
   const BaseButton({super.key, required this.onTap, required this.color,
     this.icon,
@@ -23,18 +24,36 @@ class BaseButton extends StatelessWidget {
     this.shadowColor,
     this.elevation,
     this.enableGlow = false,
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    Widget buttonWidget = ElevatedButton.icon(
-      onPressed: onTap,
-      icon: icon != null ? Icon(icon, color: iconColor) : const SizedBox.shrink(),
-      label: title != null
-          ? Text(title!, style: titleColor != null ? TextStyle(color: titleColor) : null)
-          : const SizedBox.shrink(),
+    Widget buttonContent;
+
+    if (isLoading) {
+      buttonContent = SizedBox(width: 20, height: 20,
+        child: CircularProgressIndicator(strokeWidth: 2.5, color: titleColor ?? Colors.black),
+      );
+    } else {
+      buttonContent = Row(mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, color: iconColor),
+            const SizedBox(width: 8),
+          ],
+          if (title != null)
+            Text(title!, style: titleColor != null ? TextStyle(color: titleColor) : null),
+        ],
+      );
+    }
+
+    Widget buttonWidget = ElevatedButton(
+      onPressed: isLoading ? null : onTap,
       style: ElevatedButton.styleFrom(
-        backgroundColor: color,
+        backgroundColor: isLoading ? color.withValues(alpha: 0.6) : color,
+        disabledBackgroundColor: color.withValues(alpha: 0.6),
         foregroundColor: titleColor ?? Colors.white,
         padding: const .symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: .circular(borderRadius)),
@@ -42,6 +61,7 @@ class BaseButton extends StatelessWidget {
         shadowColor: shadowColor,
         elevation: elevation ?? (shadowColor != null && !enableGlow ? 6 : 0),
       ),
+      child: buttonContent,
     );
 
     if (enableGlow || shadowColor != null) {
@@ -49,7 +69,11 @@ class BaseButton extends StatelessWidget {
 
       buttonWidget = Container(
         decoration: BoxDecoration(borderRadius: .circular(borderRadius),
-          boxShadow: [ BoxShadow(color: glowColor.withValues(alpha: 0.35), blurRadius: 1, spreadRadius: 1, offset: const Offset(0, 0)) ],
+          boxShadow: [
+            BoxShadow(color: glowColor.withValues(alpha: isLoading ? 0.15 : 0.35),
+              blurRadius: 1, spreadRadius: 1, offset: const Offset(0, 0),
+            ),
+          ],
         ),
         child: buttonWidget,
       );

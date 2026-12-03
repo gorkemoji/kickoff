@@ -1,4 +1,4 @@
-import 'package:kickoff/app/feature/matches/presentation/view/match_list_screen.dart';
+import 'package:kickoff/app/feature/auth/auth_wrapper.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
@@ -15,7 +15,7 @@ class OnboardingScreen extends StatelessWidget {
   Future<void> _completeOnboarding(BuildContext context) async {
     await AppStorage.setOnboardingCompleted();
     if (!context.mounted) return;
-    NavigatorUtil.pushReplacement(context, const MatchListScreen());
+    NavigatorUtil.pushReplacement(context, const AuthWrapper());
   }
 
   @override
