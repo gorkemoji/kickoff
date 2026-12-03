@@ -1,6 +1,6 @@
 import 'dart:core';
-import 'package:hive_ce/hive.dart';
 import 'package:kickoff/app/feature/matches/data/helper/matches_cache_helper.dart';
+import 'package:kickoff/core/storage/hive_client.dart';
 
 abstract class MatchesLocalDataSource {
   Future<Map<String, dynamic>?> getCachedMatches(String date);
@@ -10,14 +10,9 @@ abstract class MatchesLocalDataSource {
 class MatchLocalDataSourceImpl implements MatchesLocalDataSource {
   static const String _boxName = 'matches_cache_box';
 
-  Future<Box<dynamic>> _getBox() async { // hive boxını açar
-    if (Hive.isBoxOpen(_boxName)) return Hive.box<dynamic>(_boxName);
-    return await Hive.openBox<dynamic>(_boxName);
-  }
-
   @override
   Future<Map<String, dynamic>?> getCachedMatches(String date) async {
-    final box = await _getBox();
+    final box = await HiveClient.getBox(_boxName);
     final cachedRecord = box.get(date);
 
     if (cachedRecord == null || cachedRecord is! Map) return null;
@@ -42,7 +37,7 @@ class MatchLocalDataSourceImpl implements MatchesLocalDataSource {
 
   @override
   Future<void> cacheMatches(String date, Map<String, dynamic> rawJson) async {
-    final box = await _getBox();
+    final box = await HiveClient.getBox(_boxName);
     await box.put(date, {'cached_at': DateTime.now().millisecondsSinceEpoch, 'data': rawJson});
   }
 }

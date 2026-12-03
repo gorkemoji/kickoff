@@ -7,6 +7,7 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
   final TextStyle? textStyle;
   final List<Widget>? actions;
   final Widget? leading;
+  final double? leadingWidth;
   final Color? backgroundColor;
   final Color? iconColor;
   final SystemUiOverlayStyle? systemOverlayStyle;
@@ -15,6 +16,7 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
   const BaseAppBar({super.key, this.title, this.textStyle,
     this.actions,
     this.leading,
+    this.leadingWidth,
     this.backgroundColor = Colors.transparent,
     this.iconColor,
     this.systemOverlayStyle,
@@ -30,6 +32,7 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: true,
       title: title != null ? Text(title!) : null,
       leading: leading,
+      leadingWidth: leadingWidth,
       actions: actions,
       actionsPadding: .only(right: actionsRightPadding),
       titleTextStyle: textStyle ?? AppTypography.s18W600,

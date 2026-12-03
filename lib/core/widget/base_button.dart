@@ -9,6 +9,9 @@ class BaseButton extends StatelessWidget {
   final Color? titleColor;
   final Color? borderColor;
   final double borderRadius;
+  final Color? shadowColor;
+  final double? elevation;
+  final bool enableGlow;
 
   const BaseButton({super.key, required this.onTap, required this.color,
     this.icon,
@@ -17,11 +20,14 @@ class BaseButton extends StatelessWidget {
     this.titleColor,
     this.borderColor,
     this.borderRadius = 8,
+    this.shadowColor,
+    this.elevation,
+    this.enableGlow = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton.icon(
+    Widget buttonWidget = ElevatedButton.icon(
       onPressed: onTap,
       icon: icon != null ? Icon(icon, color: iconColor) : const SizedBox.shrink(),
       label: title != null
@@ -33,7 +39,22 @@ class BaseButton extends StatelessWidget {
         padding: const .symmetric(horizontal: 24, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: .circular(borderRadius)),
         side: borderColor != null ? BorderSide(color: borderColor!, width: 1) : null,
+        shadowColor: shadowColor,
+        elevation: elevation ?? (shadowColor != null && !enableGlow ? 6 : 0),
       ),
     );
+
+    if (enableGlow || shadowColor != null) {
+      final glowColor = shadowColor ?? color;
+
+      buttonWidget = Container(
+        decoration: BoxDecoration(borderRadius: .circular(borderRadius),
+          boxShadow: [ BoxShadow(color: glowColor.withValues(alpha: 0.35), blurRadius: 1, spreadRadius: 1, offset: const Offset(0, 0)) ],
+        ),
+        child: buttonWidget,
+      );
+    }
+
+    return buttonWidget;
   }
 }
