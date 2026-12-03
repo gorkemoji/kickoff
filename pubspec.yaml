@@ -57,6 +57,7 @@ dependencies:
   hive_ce: ^2.24.0
   hive_ce_flutter: ^2.6.0
   shimmer: ^4.0.0
+  lottie: ^3.8.2
 
 dev_dependencies:
   flutter_test:
@@ -84,6 +85,7 @@ flutter:
 
   assets:
     - .env
+    - assets/animations/
     - assets/fixtures/
     - assets/images/
 
@@ -117,3 +119,9 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+flutter_native_splash:
+  color: "#000000"
+
+  android_12:
+    color: "#000000"
