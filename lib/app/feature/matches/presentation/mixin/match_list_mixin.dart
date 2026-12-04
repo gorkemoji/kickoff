@@ -1,10 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
-import 'package:kickoff/app/feature/matches/presentation/view/match_list_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-mixin MatchListMixin on State<MatchListScreen> implements WidgetsBindingObserver {
+mixin MatchListMixin<T extends StatefulWidget> on State<T> implements WidgetsBindingObserver {
+  MatchCubit? matchCubit;
+
   @override
   void initState() {
     super.initState();
@@ -20,9 +21,18 @@ mixin MatchListMixin on State<MatchListScreen> implements WidgetsBindingObserver
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!mounted) return;
-    final cubit = context.read<MatchCubit>();
-    if (state == AppLifecycleState.paused) { cubit.pauseLiveTimer(); }
-    else if (state == AppLifecycleState.resumed) { cubit.resumeLiveTimer(); }
+    final cubit = matchCubit ?? (context.mounted ? context.read<MatchCubit>() : null);
+    if (cubit == null) return;
+
+    switch (state) {
+      case AppLifecycleState.paused:
+        cubit.pauseLiveTimer();
+        break;
+      case AppLifecycleState.resumed:
+        cubit.resumeLiveTimer();
+        break;
+      default: break;
+    }
   }
 
   Future<void> onRefresh(BuildContext context) async => await context.read<MatchCubit>().refresh();

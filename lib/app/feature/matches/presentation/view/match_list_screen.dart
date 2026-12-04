@@ -25,20 +25,18 @@ class MatchListScreen extends StatefulWidget {
   State<MatchListScreen> createState() => _MatchListScreenState();
 }
 
-class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingObserver, MatchListMixin {
+class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingObserver, MatchListMixin<MatchListScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<MatchCubit>()..fetchMatches(),
       child: Builder(
         builder: (context) {
-          return BaseScaffold(
-            withSafeArea: true,
-            withSafeAreaBottom: false,
+          matchCubit = context.read<MatchCubit>();
+
+          return BaseScaffold(withSafeArea: true, withSafeAreaBottom: false,
             extendBody: true,
-            appBar: BaseAppBar(
-              backgroundColor: Colors.transparent,
-              leadingWidth: 72,
+            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
               leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
               actions: [SearchButton(onSearch: () {})],
               actionsRightPadding: 20,
@@ -50,8 +48,8 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
                 Text('Explore', style: AppTypography.s32WBold),
                 Text('MATCHES', style: AppTypography.fS72W600),
                 FilterSegmentWidget(onFilterChanged: (filter) => onSelectFilter(context, filter)),
-                BlocSelector<MatchCubit, MatchState, bool>(
-                  selector: (state) => state is MatchLoaded && state.filter == MatchFilter.live,
+                BlocSelector<MatchCubit, MatchState, bool>(selector: (state) =>
+                      state is MatchLoaded && state.filter == MatchFilter.live,
                   builder: (context, isLive) {
                     if (isLive) return const SizedBox.shrink();
                     return DateStripWidget(onDateSelected: (date) => onSelectDate(context, date));
@@ -60,9 +58,7 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
                 Expanded(
                   child: BlocListener<MatchCubit, MatchState>(
                     listener: (context, state) {
-                      if (state is MatchLoaded && state.errorMessage != null) {
-                        SnackBarUtil.showError(context, state.errorMessage!);
-                      }
+                      if (state is MatchLoaded && state.errorMessage != null) SnackBarUtil.showError(context, state.errorMessage!);
                     },
                     child: BlocBuilder<MatchCubit, MatchState>(
                       builder: (context, state) {
@@ -71,8 +67,7 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
                           MatchError(:final message) => MatchErrorStateWidget(errorMessage: message, onRefresh: () => onRefresh(context)),
                           MatchLoaded(:final groups, :final filter) => groups.isEmpty
                               ? MatchEmptyStateWidget(filter: filter, onRefresh: () => onRefresh(context))
-                              : MatchRefreshContainer(
-                                  onRefresh: () => onRefresh(context),
+                              : MatchRefreshContainer(onRefresh: () => onRefresh(context),
                                   child: ListView.builder(
                                     physics: const AlwaysScrollableScrollPhysics(),
                                     padding: const .only(bottom: 100),
