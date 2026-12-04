@@ -6,7 +6,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:kickoff/app/di/service_locator.dart';
-import 'package:kickoff/app/feature/auth/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/splash/presentation/view/splash_screen.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:material_ui/material_ui.dart' hide GlobalMaterialLocalizations;

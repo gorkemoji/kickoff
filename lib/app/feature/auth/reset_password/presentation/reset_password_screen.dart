@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/feature/auth/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/auth/presentation/widget/auth_header_widget.dart';
 import 'package:kickoff/app/feature/auth/reset_password/mixin/reset_password_mixin.dart';
 import 'package:kickoff/core/constant/app_colors.dart';

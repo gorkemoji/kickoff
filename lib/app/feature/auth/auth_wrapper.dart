@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/feature/auth/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/register_screen.dart';
 import 'package:kickoff/app/feature/home/presentation/view/home_screen.dart';
 import 'package:kickoff/core/constant/app_colors.dart';

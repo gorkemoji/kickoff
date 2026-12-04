@@ -1,12 +1,16 @@
 import 'package:get_it/get_it.dart';
-import 'package:kickoff/app/feature/auth/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_local_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_mock_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_remote_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/repository/match_repository_impl.dart';
 import 'package:kickoff/app/feature/matches/domain/repository/match_repository.dart';
+import 'package:kickoff/app/feature/matches/domain/usecase/get_incidents_usecase.dart';
+import 'package:kickoff/app/feature/matches/domain/usecase/get_lineups_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_live_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usecase.dart';
+import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
 import 'package:kickoff/core/constant/app_config.dart';
 import 'package:kickoff/core/network/dio_client.dart';
@@ -19,7 +23,7 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<DioClient>(() => DioClient());
   sl.registerLazySingleton<AuthService>(() => AuthService());
 
-  // Matches Feature
+  // Matches
   sl.registerLazySingleton<MatchesLocalDataSource>(() => MatchLocalDataSourceImpl());
   sl.registerLazySingleton<MatchMockDataSource>(() => MatchMockDataSource());
   sl.registerLazySingleton<MatchRemoteDataSource>(() => MatchRemoteDataSource(sl<DioClient>()));
@@ -34,8 +38,19 @@ Future<void> initDependencies() async {
 
   sl.registerLazySingleton<GetMatchesByDateUseCase>(() => GetMatchesByDateUseCase(sl<MatchRepository>()));
   sl.registerLazySingleton<GetLiveMatchesUseCase>(() => GetLiveMatchesUseCase(sl<MatchRepository>()));
-  sl.registerFactory<MatchCubit>(() => MatchCubit(sl<GetMatchesByDateUseCase>(), sl<GetLiveMatchesUseCase>()));
+  sl.registerLazySingleton<GetIncidentsUseCase>(() => GetIncidentsUseCase(sl<MatchRepository>()));
+  sl.registerLazySingleton<GetLineupsUseCase>(() => GetLineupsUseCase(sl<MatchRepository>()));
+  sl.registerLazySingleton<GetStatisticsUseCase>(() => GetStatisticsUseCase(sl<MatchRepository>()));
 
-  // Auth Feature
+  sl.registerFactory<MatchCubit>(() => MatchCubit(sl<GetMatchesByDateUseCase>(), sl<GetLiveMatchesUseCase>()));
+  sl.registerFactory<MatchDetailCubit>(() =>
+    MatchDetailCubit(
+      sl<GetIncidentsUseCase>(),
+      sl<GetLineupsUseCase>(),
+      sl<GetStatisticsUseCase>(),
+    )
+  );
+
+  // Auth
   sl.registerLazySingleton<AuthCubit>(() => AuthCubit(sl<AuthService>()));
 }

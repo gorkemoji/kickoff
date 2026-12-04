@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/feature/auth/cubit/auth_cubit.dart';
-import 'package:kickoff/app/feature/home/presentation/widget/search_button.dart';
+import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/profile/presentation/widget/logout_button.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';

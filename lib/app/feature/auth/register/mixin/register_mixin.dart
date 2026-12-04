@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/feature/auth/cubit/auth_cubit.dart';
-import 'package:kickoff/app/feature/auth/login/presentation/login_screen.dart';
+import 'package:kickoff/app/feature/auth/login/presentation/view/login_screen.dart';
+import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/register_screen.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:material_ui/material_ui.dart';
