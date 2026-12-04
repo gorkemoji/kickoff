@@ -10,8 +10,8 @@ class MatchRemoteDataSource {
       '/matches/v2/list-by-date',
       queryParameters: {
         'Category': 'soccer',
-        'Date': date, // YYYYMMDD şeklinde
-        'Timezone': '3', // utc+3
+        'Date': date,
+        'Timezone': '3',
       },
     );
     return response.data as Map<String, dynamic>;
@@ -24,6 +24,30 @@ class MatchRemoteDataSource {
         'Category': 'soccer',
         'Timezone': '3',
       },
+    );
+    return response.data as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> getIncidents(String matchId) async {
+    final response = await _client.dio.get(
+      '/matches/v2/get-incidents',
+      queryParameters: {'Eid': matchId, 'Category': 'soccer'},
+    );
+    return response.data as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> getLineups(String matchId) async {
+    final response = await _client.dio.get(
+      '/matches/v2/get-lineups',
+      queryParameters: {'Eid': matchId, 'Category': 'soccer'},
+    );
+    return response.data as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> getStatistics(String matchId) async {
+    final response = await _client.dio.get(
+      '/matches/v2/get-statistics',
+      queryParameters: {'Eid': matchId, 'Category': 'soccer'},
     );
     return response.data as Map<String, dynamic>;
   }
