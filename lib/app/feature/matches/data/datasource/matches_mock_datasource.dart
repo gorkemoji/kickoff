@@ -6,4 +6,5 @@ class MatchMockDataSource {
   Future<Map<String, dynamic>> getIncidents(String matchId) async => await FixtureReader.getJson('match_incidents.json');
   Future<Map<String, dynamic>> getLineups(String matchId) async => await FixtureReader.getJson('match_lineups.json');
   Future<Map<String, dynamic>> getStatistics(String matchId) async => await FixtureReader.getJson('match_statistics.json');
+  Future<Map<String, dynamic>> getPastMatches(String matchId) async => await FixtureReader.getJson('past_matches.json');
 }

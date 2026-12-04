@@ -1,10 +1,12 @@
 import 'package:kickoff/app/feature/matches/data/datasource/matches_local_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_mock_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_remote_datasource.dart';
+import 'package:kickoff/app/feature/matches/data/model/detail/h2h_match_model.dart';
 import 'package:kickoff/app/feature/matches/data/model/detail/incident_model.dart';
 import 'package:kickoff/app/feature/matches/data/model/detail/lineup_model.dart';
 import 'package:kickoff/app/feature/matches/data/model/detail/statistic_model.dart';
 import 'package:kickoff/app/feature/matches/data/model/match_group_model.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/incident_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/lineup_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
@@ -97,6 +99,18 @@ class MatchRepositoryImpl implements MatchRepository {
     }
 
     return StatisticModel.fromJson(rawJson);
+  }
+
+  @override
+  Future<List<H2hMatchItem>> getPastMatches(String matchId) async {
+    final Map<String, dynamic> rawJson;
+
+    switch (isMock) {
+      case true: rawJson = await mockDataSource!.getPastMatches(matchId);
+      default: rawJson = await remoteDataSource!.getPastMatches(matchId);
+    }
+
+    return H2hMatchModel.fromJson(rawJson);
   }
 
   List<MatchGroup> _parseStages(Map<String, dynamic> json) {
