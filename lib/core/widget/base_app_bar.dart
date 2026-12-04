@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
+  final Widget? titleWidget;
   final TextStyle? textStyle;
   final List<Widget>? actions;
   final Widget? leading;
@@ -13,7 +14,11 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
   final SystemUiOverlayStyle? systemOverlayStyle;
   final double actionsRightPadding;
 
-  const BaseAppBar({super.key, this.title, this.textStyle,
+  const BaseAppBar({
+    super.key,
+    this.title,
+    this.titleWidget,
+    this.textStyle,
     this.actions,
     this.leading,
     this.leadingWidth,
@@ -30,7 +35,7 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
-      title: title != null ? Text(title!) : null,
+      title: titleWidget ?? (title != null ? Text(title!) : null),
       leading: leading,
       leadingWidth: leadingWidth,
       actions: actions,

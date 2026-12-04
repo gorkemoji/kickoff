@@ -1,12 +1,8 @@
 import 'package:kickoff/app/feature/dashboard/presentation/view/dashboard_screen.dart';
 import 'package:kickoff/app/feature/home/presentation/mixin/home_mixin.dart';
-import 'package:kickoff/app/feature/home/presentation/widget/search_button.dart';
 import 'package:kickoff/app/feature/matches/presentation/view/match_list_screen.dart';
 import 'package:kickoff/app/feature/profile/presentation/view/profile_screen.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
-import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:kickoff/core/widget/base_tab_bar.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';

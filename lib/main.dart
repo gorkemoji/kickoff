@@ -19,6 +19,7 @@ Future<void> main() async {
   await Hive.initFlutter();
   await initDependencies();
   Firebase.initializeApp();
+
   runApp(const MyApp());
 }
 

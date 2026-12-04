@@ -14,10 +14,19 @@ class AppTypography {
   static TextStyle s32WBold = GoogleFonts.urbanist(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textPrimary);
   static TextStyle s36WBold = GoogleFonts.urbanist(fontSize: 36, fontWeight: FontWeight.bold, color: AppColors.textPrimary);
 
-  static TextStyle fS72W600 = TextStyle(
-    fontSize: 72,
-    fontWeight: FontWeight.w600,
-    color: Colors.white,
+  static TextStyle fS12W600 = TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textPrimary,
+      fontFamily: 'MrPalkerDadsonCond-DemiBold'
+  );
+
+  static TextStyle fS18W600 = TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary,
+      fontFamily: 'MrPalkerDadsonCond-DemiBold'
+  );
+
+  static TextStyle fS36W600 = TextStyle(fontSize: 36, fontWeight: FontWeight.w600, color: AppColors.textPrimary,
+      fontFamily: 'MrPalkerDadsonCond-DemiBold'
+  );
+
+  static TextStyle fS72W600 = TextStyle(fontSize: 72, fontWeight: FontWeight.w600, color: Colors.white,
     fontFamily: 'MrPalkerDadsonCond-DemiBold'
   );
 }
