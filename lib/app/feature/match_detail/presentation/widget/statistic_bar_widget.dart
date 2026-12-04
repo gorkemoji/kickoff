@@ -1,0 +1,37 @@
+import 'package:kickoff/app/feature/matches/domain/entity/statistic_item.dart';
+import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
+import 'package:material_ui/material_ui.dart';
+
+class StatisticBarWidget extends StatelessWidget {
+  final StatisticItem stat;
+
+  const StatisticBarWidget({super.key, required this.stat});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('${stat.homeValue}', style: AppTypography.s14W400.copyWith(fontWeight: FontWeight.bold)),
+            Text(stat.label, style: AppTypography.s12W400),
+            Text('${stat.awayValue}', style: AppTypography.s14W400.copyWith(fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: .circular(4),
+          child: Row(
+            children: [
+              Expanded(flex: (stat.homePercentage * 100).round(), child: Container(height: 6, color: AppColors.accent)),
+              const SizedBox(width: 2),
+              Expanded(flex: (stat.awayPercentage * 100).round(), child: Container(height: 6, color: Colors.grey.shade700)),
+            ],
+          ),
+        ),
+      ],
+    ).paddingSymmetric(vertical: 8);
+  }
+}
