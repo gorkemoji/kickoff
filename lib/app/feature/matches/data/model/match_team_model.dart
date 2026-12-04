@@ -4,13 +4,20 @@ class MatchTeamModel {
   final String id;
   final String name;
   final String? img;
+  final String? abr;
+  final String? fc;
 
-  MatchTeamModel({required this.id, required this.name, this.img});
+  MatchTeamModel({
+    required this.id,
+    required this.name,
+    this.img,
+    this.abr,
+    this.fc,
+  });
 
   factory MatchTeamModel.fromJson(dynamic json) {
     if (json == null) return MatchTeamModel(id: '', name: 'Unknown Team');
 
-    // api bazen t1 (takım 1) değerini doğrudan nesne, bazen liste şeklinde döndüğünden kontrollü çevirme yapılır
     Map<String, dynamic> map;
     if (json is List && json.isNotEmpty) {
       final first = json.first;
@@ -18,8 +25,17 @@ class MatchTeamModel {
     } else if (json is Map) { map = json is Map<String, dynamic> ? json : Map<String, dynamic>.from(json); }
     else { return MatchTeamModel(id: '', name: 'Unknown Team'); }
 
-    return MatchTeamModel(id: map['ID']?.toString() ?? '', name: map['Nm']?.toString() ?? '', img: map['Img']?.toString());
+    return MatchTeamModel(
+      id: map['ID']?.toString() ?? '',
+      name: map['Nm']?.toString() ?? '',
+      img: map['Img']?.toString(),
+      abr: map['Abr']?.toString(),
+      fc: map['Fc']?.toString(),
+    );
   }
 
-  MatchTeam toEntity() => MatchTeam(id: id, name: name, logoPath: img);
+  MatchTeam toEntity() => MatchTeam(id: id, name: name, logoPath: img,
+    abbreviation: abr,
+    firstColor: fc,
+  );
 }
