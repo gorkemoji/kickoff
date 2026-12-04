@@ -1,4 +1,5 @@
-import 'package:kickoff/core/util/media_query_util.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseNetworkImage extends StatelessWidget {
@@ -7,21 +8,23 @@ class BaseNetworkImage extends StatelessWidget {
   final double? width;
   final BoxFit fit;
   final Widget? errorWidget;
+  final Widget? placeholder;
 
   const BaseNetworkImage(
-    this.url, {
-      super.key, this.height, this.width, this.fit = BoxFit.cover, this.errorWidget,
-    }
+    this.url, { super.key, this.height, this.width, this.fit = BoxFit.cover, this.errorWidget, this.placeholder }
   );
 
   @override
   Widget build(BuildContext context) {
-    final devicePixelRatio = MediaQueryUtil.getDevicePixelRatio(context);
+    if (url.isEmpty) return errorWidget ?? const SizedBox.shrink();
 
-    return Image.network(url, width: width, height: height, fit: fit,
-      cacheHeight: height != null && height!.isFinite ? (height! * devicePixelRatio).toInt() : null,
-      cacheWidth: width != null && width!.isFinite ? (width! * devicePixelRatio).toInt() : null,
-      errorBuilder: (context, error, stackTrace) => errorWidget ?? const SizedBox.shrink(),
+    return CachedNetworkImage(imageUrl: url, width: width, height: height, fit: fit,
+      placeholder: (context, url) =>
+          placeholder ??
+          Container(width: width, height: height,
+            decoration: BoxDecoration(color: AppColors.darkGrey.withValues(alpha: 0.3), shape: .circle),
+          ),
+      errorWidget: (context, url, error) => errorWidget ?? const SizedBox.shrink(),
     );
   }
 }
