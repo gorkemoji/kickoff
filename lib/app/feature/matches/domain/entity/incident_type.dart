@@ -1,0 +1,1 @@
+enum IncidentType { goal, yellowCard, redCard, substitution, unknown }

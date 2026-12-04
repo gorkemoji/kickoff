@@ -1,7 +1,8 @@
 import 'package:kickoff/app/feature/matches/domain/entity/lineup_item.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/player_item.dart';
 
 class LineupModel {
-  static LineupData fromJson(Map<String, dynamic> json) {
+  static LineupItem fromJson(Map<String, dynamic> json) {
     final rawLu = json['Lu'] as List<dynamic>? ?? [];
 
     List<PlayerItem> homeStarting11 = [];
@@ -43,7 +44,7 @@ class LineupModel {
       }
     }
 
-    return LineupData(
+    return LineupItem(
       homeStarting11: homeStarting11,
       homeSubstitutes: homeSubstitutes,
       homeCoach: homeCoach,

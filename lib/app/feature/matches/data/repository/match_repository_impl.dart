@@ -76,7 +76,7 @@ class MatchRepositoryImpl implements MatchRepository {
   }
 
   @override
-  Future<LineupData> getLineups(String matchId) async {
+  Future<LineupItem> getLineups(String matchId) async {
     final Map<String, dynamic> rawJson;
 
     switch (isMock) {

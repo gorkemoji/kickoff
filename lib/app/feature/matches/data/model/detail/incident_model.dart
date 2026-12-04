@@ -1,4 +1,5 @@
 import 'package:kickoff/app/feature/matches/domain/entity/incident_item.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/incident_type.dart';
 
 class IncidentModel {
   static List<IncidentItem> fromJson(Map<String, dynamic> json) {
