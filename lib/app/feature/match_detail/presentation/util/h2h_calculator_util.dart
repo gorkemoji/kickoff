@@ -2,6 +2,14 @@ import 'package:kickoff/app/feature/match_detail/presentation/util/h2h_summary.d
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 
 class H2hCalculatorUtil {
+  // Takım kısaltmasını türetir (Varsa mevcut kısaltma, yoksa adının ilk 3 harfi)
+  static String getAbbreviation(String? abbr, String teamName) {
+    if (abbr != null && abbr.trim().isNotEmpty) return abbr.trim().toUpperCase();
+    final cleanName = teamName.trim();
+    if (cleanName.length >= 3) return cleanName.substring(0, 3).toUpperCase();
+    return cleanName.toUpperCase();
+  }
+
   static H2hSummary calculateSummary({required String homeName, required String awayName, required List<H2hMatchItem> pastMatches}) {
     if (pastMatches.isEmpty) {
       return const H2hSummary(homePercent: 33, awayPercent: 33, drawPercent: 34,

@@ -22,9 +22,7 @@ class FormGuideWidget extends StatelessWidget {
             if (res == 'W') dotColor = Colors.white;
             if (res == 'D') dotColor = AppColors.accent;
 
-            return Container(width: 10, height: 10, margin: const .only(right: 2),
-              decoration: BoxDecoration(color: dotColor),
-            );
+            return Container(width: 10, height: 10, margin: const .only(right: 2), decoration: BoxDecoration(color: dotColor));
           }),
         ),
       ],
