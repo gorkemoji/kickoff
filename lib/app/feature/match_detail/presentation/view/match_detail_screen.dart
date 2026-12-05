@@ -16,6 +16,7 @@ import 'package:kickoff/core/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class MatchDetailScreen extends StatefulWidget {
   final MatchItem match;
@@ -42,7 +43,7 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
               titleWidget: widget.match.isLive ? const LiveBadgeWidget() : null,
               actions: [
                 BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => openDetailsBottomSheet(context),
-                  icon: Icons.details_outlined, iconColor: AppColors.textPrimary,
+                  icon: PhosphorIcons.info, iconColor: AppColors.textPrimary,
                 ),
               ],
               actionsRightPadding: 16,
@@ -60,7 +61,7 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
                           Colors.black54,
                           Colors.transparent,
                         ],
-                        stops: [0.0, 0.35, 0.65, 1.0],
+                        stops: [0.0, 0.25, 0.75, 1.0],
                       ),
                     ),
                   ),

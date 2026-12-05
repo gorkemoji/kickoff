@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/di/service_locator.dart';
-import 'package:kickoff/app/feature/home/presentation/widget/search_button.dart';
+import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
 import 'package:kickoff/app/feature/matches/presentation/mixin/match_list_mixin.dart';
@@ -15,8 +15,10 @@ import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
+import 'package:kickoff/core/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class MatchListScreen extends StatefulWidget {
   const MatchListScreen({super.key});
@@ -38,7 +40,11 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
             extendBody: true,
             appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
               leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
-              actions: [SearchButton(onSearch: () {})],
+              actions: [
+                BaseCircleButton(onTap: () {}, bgColor: AppColors.darkGrey,
+                  icon: PhosphorIcons.magnifyingGlassBold, iconColor: AppColors.textPrimary,
+                )
+              ],
               actionsRightPadding: 20,
             ),
             backgroundColor: AppColors.bgDark,
