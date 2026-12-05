@@ -3,7 +3,6 @@ import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/mixin/match_detail_mixin.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/live_badge_widget.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_action_button.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_header_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/past_matches_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/play_button.dart';
@@ -12,8 +11,8 @@ import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
-import 'package:kickoff/core/widget/base_back_button.dart';
 import 'package:kickoff/core/widget/base_button.dart';
+import 'package:kickoff/core/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,10 +36,10 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
           return BaseScaffold(backgroundColor: Colors.black, withSafeArea: false,
             extendBodyBehindAppBar: true, extendBody: true,
             appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 56,
-              leading: const BaseBackButton(),
+              leading: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context)),
               titleWidget: widget.match.isLive ? const LiveBadgeWidget() : null,
               actions: [
-                MatchDetailActionButton(onTap: () => openDetailsBottomSheet(context)),
+                BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => openDetailsBottomSheet(context)),
               ],
               actionsRightPadding: 16,
             ),
