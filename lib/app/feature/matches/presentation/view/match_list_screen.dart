@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/di/service_locator.dart';
-import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
 import 'package:kickoff/app/feature/matches/presentation/mixin/match_list_mixin.dart';
@@ -9,6 +8,7 @@ import 'package:kickoff/app/feature/matches/presentation/widget/filter_segment_w
 import 'package:kickoff/app/feature/matches/presentation/widget/league_match_section_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_empty_state_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_error_state_widget.dart';
+import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimmer_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/constant/app_typography.dart';
@@ -54,8 +54,8 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
                 Text('Explore', style: AppTypography.s32WBold),
                 Text('MATCHES', style: AppTypography.fS72W600),
                 FilterSegmentWidget(onFilterChanged: (filter) => onSelectFilter(context, filter)),
-                BlocSelector<MatchCubit, MatchState, bool>(selector: (state) =>
-                      state is MatchLoaded && state.filter == MatchFilter.live,
+                BlocSelector<MatchCubit, MatchState, bool>(
+                  selector: (state) => state is MatchLoaded && state.filter == MatchFilter.live,
                   builder: (context, isLive) {
                     if (isLive) return const SizedBox.shrink();
                     return DateStripWidget(onDateSelected: (date) => onSelectDate(context, date));
@@ -69,7 +69,7 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
                     child: BlocBuilder<MatchCubit, MatchState>(
                       builder: (context, state) {
                         return switch (state) {
-                          MatchLoading() => const Center(child: CircularProgressIndicator(color: AppColors.accent)),
+                          MatchLoading() => const MatchListShimmerWidget(),
                           MatchError(:final message) => MatchErrorStateWidget(errorMessage: message, onRefresh: () => onRefresh(context)),
                           MatchLoaded(:final groups, :final filter) => groups.isEmpty
                               ? MatchEmptyStateWidget(filter: filter, onRefresh: () => onRefresh(context))

@@ -67,50 +67,52 @@ class MatchRepositoryImpl implements MatchRepository {
 
   @override
   Future<List<IncidentItem>> getIncidents(String matchId) async {
-    final Map<String, dynamic> rawJson;
-
-    switch (isMock) {
-      case true: rawJson = await mockDataSource!.getIncidents(matchId);
-      default: rawJson = await remoteDataSource!.getIncidents(matchId);
-    }
-
-    return IncidentModel.fromJson(rawJson);
+    try {
+      final Map<String, dynamic> rawJson;
+      switch (isMock) {
+        case true: rawJson = await mockDataSource!.getIncidents(matchId);
+        default: rawJson = await remoteDataSource!.getIncidents(matchId);
+      }
+      return IncidentModel.fromJson(rawJson);
+    } catch (_) { return []; }
   }
 
   @override
   Future<LineupItem> getLineups(String matchId) async {
-    final Map<String, dynamic> rawJson;
-
-    switch (isMock) {
-      case true: rawJson = await mockDataSource!.getLineups(matchId);
-      default: rawJson = await remoteDataSource!.getLineups(matchId);
+    try {
+      final Map<String, dynamic> rawJson;
+      switch (isMock) {
+        case true: rawJson = await mockDataSource!.getLineups(matchId);
+        default: rawJson = await remoteDataSource!.getLineups(matchId);
+      }
+      return LineupModel.fromJson(rawJson);
+    } catch (_) {
+      return const LineupItem(homeStarting11: [], homeSubstitutes: [], awayStarting11: [], awaySubstitutes: []);
     }
-
-    return LineupModel.fromJson(rawJson);
   }
 
   @override
   Future<List<StatisticItem>> getStatistics(String matchId) async {
-    final Map<String, dynamic> rawJson;
-
-    switch (isMock) {
-      case true: rawJson = await mockDataSource!.getStatistics(matchId);
-      default: rawJson = await remoteDataSource!.getStatistics(matchId);
-    }
-
-    return StatisticModel.fromJson(rawJson);
+    try {
+      final Map<String, dynamic> rawJson;
+      switch (isMock) {
+        case true: rawJson = await mockDataSource!.getStatistics(matchId);
+        default: rawJson = await remoteDataSource!.getStatistics(matchId);
+      }
+      return StatisticModel.fromJson(rawJson);
+    } catch (_) { return []; }
   }
 
   @override
   Future<List<H2hMatchItem>> getPastMatches(String matchId) async {
-    final Map<String, dynamic> rawJson;
-
-    switch (isMock) {
-      case true: rawJson = await mockDataSource!.getPastMatches(matchId);
-      default: rawJson = await remoteDataSource!.getPastMatches(matchId);
-    }
-
-    return H2hMatchModel.fromJson(rawJson);
+    try {
+      final Map<String, dynamic> rawJson;
+      switch (isMock) {
+        case true: rawJson = await mockDataSource!.getPastMatches(matchId);
+        default: rawJson = await remoteDataSource!.getPastMatches(matchId);
+      }
+      return H2hMatchModel.fromJson(rawJson);
+    } catch (_) { return []; }
   }
 
   List<MatchGroup> _parseStages(Map<String, dynamic> json) {
