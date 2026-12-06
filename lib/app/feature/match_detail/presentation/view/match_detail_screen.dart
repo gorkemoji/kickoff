@@ -34,16 +34,22 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
       create: (context) => sl<MatchDetailCubit>()..loadMatchDetail(widget.match.id),
       child: Builder(
         builder: (context) {
-          return BaseScaffold(backgroundColor: Colors.black, withSafeArea: false,
-            extendBodyBehindAppBar: true, extendBody: true,
-            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 56,
-              leading: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context),
-                icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary,
-              ),
+          return BaseScaffold(backgroundColor: Colors.black, withSafeArea: false, extendBodyBehindAppBar: true,
+            extendBody: true,
+            appBar: BaseAppBar(backgroundColor: Colors.transparent,
+              leadingWidth: 72,
+              leading: Center(
+                child: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context),
+                  icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary,
+                  size: 48,
+                ),
+              ).paddingOnly(left: 16),
               titleWidget: widget.match.isLive ? const LiveBadgeWidget() : null,
               actions: [
-                BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => openDetailsBottomSheet(context),
-                  icon: PhosphorIcons.info, iconColor: AppColors.textPrimary,
+                Center(
+                  child: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => openDetailsBottomSheet(context),
+                    icon: PhosphorIcons.info, iconColor: AppColors.textPrimary, size: 48,
+                  ),
                 ),
               ],
               actionsRightPadding: 16,

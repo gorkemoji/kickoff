@@ -52,6 +52,7 @@ class BaseButton extends StatelessWidget {
     Widget buttonWidget = ElevatedButton(
       onPressed: isLoading ? null : onTap,
       style: ElevatedButton.styleFrom(
+        minimumSize: const Size(64, 48),
         backgroundColor: isLoading ? color.withValues(alpha: 0.6) : color,
         disabledBackgroundColor: color.withValues(alpha: 0.6),
         foregroundColor: titleColor ?? Colors.white,
