@@ -37,10 +37,10 @@ class LeagueDetailScreen extends StatelessWidget {
       child: Builder(
         builder: (context) {
           return BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
-            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+            appBar: BaseAppBar(backgroundColor: Colors.transparent,
               leading: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context),
                 icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary,
-              ),
+              ).paddingOnly(left: 16),
             ),
             body: Column(crossAxisAlignment: CrossAxisAlignment.start,
               children: [

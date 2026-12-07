@@ -8,14 +8,13 @@ class BaseCircleButton extends StatelessWidget {
   final double size;
 
   const BaseCircleButton({super.key, required this.onTap, required this.bgColor,
-    required this.icon, required this.iconColor, this.size = 48,
+    required this.icon, required this.iconColor, this.size = 40,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(width: size, height: size,
-      decoration: BoxDecoration(color: bgColor, shape: .circle),
-      child: IconButton(padding: .zero, icon: Icon(icon, color: iconColor, size: 20), onPressed: onTap),
+    return Container(width: size, height: size, decoration: BoxDecoration(color: bgColor, shape: .circle),
+      child: IconButton(padding: .zero, icon: Icon(icon, color: iconColor, size: 18), onPressed: onTap),
     );
   }
 }

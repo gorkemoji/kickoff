@@ -37,18 +37,16 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
           return BaseScaffold(backgroundColor: Colors.black, withSafeArea: false, extendBodyBehindAppBar: true,
             extendBody: true,
             appBar: BaseAppBar(backgroundColor: Colors.transparent,
-              leadingWidth: 72,
               leading: Center(
                 child: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context),
-                  icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary,
-                  size: 48,
+                  icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary, size: 48,
                 ),
               ).paddingOnly(left: 16),
               titleWidget: widget.match.isLive ? const LiveBadgeWidget() : null,
               actions: [
                 Center(
                   child: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => openDetailsBottomSheet(context),
-                    icon: PhosphorIcons.info, iconColor: AppColors.textPrimary, size: 48,
+                    icon: PhosphorIcons.info, iconColor: AppColors.textPrimary, size: 40,
                   ),
                 ),
               ],

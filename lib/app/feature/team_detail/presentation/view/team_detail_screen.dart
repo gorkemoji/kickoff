@@ -7,6 +7,7 @@ import 'package:kickoff/app/feature/team_detail/presentation/widget/team_detail_
 import 'package:kickoff/app/feature/team_detail/presentation/widget/team_form_widget.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/widget/team_matches_list_widget.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_error_widget.dart';
@@ -27,10 +28,10 @@ class TeamDetailScreen extends StatelessWidget {
       child: Builder(
         builder: (context) {
           return BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
-            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+            appBar: BaseAppBar(backgroundColor: Colors.transparent,
               leading: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context),
                 icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary,
-              ),
+              ).paddingOnly(left: 16),
             ),
             body: BlocBuilder<TeamDetailCubit, TeamDetailState>(
               builder: (context, state) {

@@ -28,11 +28,11 @@ class DashboardScreen extends StatelessWidget {
         builder: (context) {
           return BaseScaffold(withSafeArea: false, withSafeAreaBottom: false,
             appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
-              leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
+              leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain, height: 100,).paddingOnly(left: 16),
               actions: [
                 BaseCircleButton(bgColor: AppColors.darkGrey, icon: PhosphorIcons.bellBold,
                   onTap: () => NavigatorUtil.push(context, const NotificationScreen()),
-                  iconColor: AppColors.textPrimary,
+                  iconColor: AppColors.textPrimary, size: 40,
                 ),
               ],
               actionsRightPadding: 20,
@@ -41,7 +41,7 @@ class DashboardScreen extends StatelessWidget {
             body: SingleChildScrollView(padding: const .only(bottom: 100),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const BaseHeaderWidget(title: 'HOME'),
+                  const BaseHeaderWidget(title: 'HOME').paddingSymmetric(horizontal: 16),
                   const SizedBox(height: 16),
 
                   BlocBuilder<DashboardCubit, DashboardState>(
