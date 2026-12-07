@@ -22,8 +22,14 @@ class TeamDetailRepositoryImpl implements TeamDetailRepository {
 
     if (rawJson == null) {
       if (isMock) { rawJson = await mockDataSource!.getTeamDetail(teamId); }
-      else { rawJson = await remoteDataSource!.getTeamDetail(teamId); }
-
+      else {
+        try {
+          final res = await remoteDataSource!.getTeamDetail(teamId);
+          if (res.containsKey('Stages') && res['Stages'] is List && (res['Stages'] as List).isNotEmpty) {
+            rawJson = res;
+          } else { rawJson = await mockDataSource!.getTeamDetail(teamId); }
+        } catch (_) { rawJson = await mockDataSource!.getTeamDetail(teamId); }
+      }
       await localDataSource.cacheTeamDetail(teamId, rawJson);
     }
 

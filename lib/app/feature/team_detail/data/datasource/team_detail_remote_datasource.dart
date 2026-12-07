@@ -5,8 +5,7 @@ class TeamDetailRemoteDataSource {
   TeamDetailRemoteDataSource(this._client);
 
   Future<Map<String, dynamic>> getTeamDetail(String teamId) async {
-    final response = await _client.dio.get('/teams/detail', queryParameters: {'ID': teamId},
-    );
+    final response = await _client.dio.get('/teams/detail', queryParameters: {'ID': teamId});
     return response.data as Map<String, dynamic>;
   }
 }

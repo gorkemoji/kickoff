@@ -20,11 +20,18 @@ class TeamDetailLocalDataSource {
     }
 
     final rawData = cachedRecord['data'];
-    if (rawData is Map) return Map<String, dynamic>.from(rawData);
+    if (rawData is Map && rawData.isNotEmpty && rawData.containsKey('Stages') &&
+        rawData['Stages'] is List && (rawData['Stages'] as List).isNotEmpty) {
+      return Map<String, dynamic>.from(rawData);
+    }
+
+    await box.delete(teamId);
     return null;
   }
 
   Future<void> cacheTeamDetail(String teamId, Map<String, dynamic> json) async {
+    if (json.isEmpty || !json.containsKey('Stages') || json['Stages'] is! List || (json['Stages'] as List).isEmpty) return;
+
     final box = await HiveClient.getBox(_boxName);
     await box.put(teamId, {
       'cached_at': DateTime.now().millisecondsSinceEpoch,

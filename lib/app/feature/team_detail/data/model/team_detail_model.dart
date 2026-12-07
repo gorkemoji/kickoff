@@ -5,25 +5,28 @@ import 'package:kickoff/app/feature/team_detail/domain/entity/team_detail_item.d
 import 'package:kickoff/core/extension/api_date_parsing_extension.dart';
 
 TeamDetailItem parseTeamDetailJson(Map<String, dynamic> json) {
-  final id = json['ID']?.toString() ?? '';
-  final name = json['Nm']?.toString() ?? 'Team';
-  final abbr = json['Abr']?.toString() ?? '';
-  final img = json['Img']?.toString();
-  final country = json['CoNm']?.toString() ?? '';
+  final map = Map<String, dynamic>.from(json);
+  final id = map['ID']?.toString() ?? '';
+  final name = map['Nm']?.toString() ?? 'Team';
+  final abbr = map['Abr']?.toString() ?? '';
+  final img = map['Img']?.toString();
+  final country = map['CoNm']?.toString() ?? '';
 
-  final stages = json['Stages'] as List<dynamic>? ?? [];
+  final stages = map['Stages'] as List<dynamic>? ?? [];
 
   final pastMatches = <MatchItem>[];
   final upcomingMatches = <MatchItem>[];
   final last5Form = <String>[];
 
   for (final s in stages) {
-    if (s is Map<String, dynamic>) {
-      final events = s['Events'] as List<dynamic>? ?? [];
+    if (s is Map) {
+      final sMap = Map<String, dynamic>.from(s);
+      final events = sMap['Events'] as List<dynamic>? ?? [];
 
       for (final e in events) {
-        if (e is Map<String, dynamic>) {
-          final match = _parseEventToMatchItem(e);
+        if (e is Map) {
+          final eMap = Map<String, dynamic>.from(e);
+          final match = _parseEventToMatchItem(eMap);
           if (match.status == MatchStatus.finished) {
             pastMatches.add(match);
 
@@ -46,8 +49,9 @@ TeamDetailItem parseTeamDetailJson(Map<String, dynamic> json) {
   pastMatches.sort((a, b) => (b.startTime ?? DateTime.now()).compareTo(a.startTime ?? DateTime.now()));
   upcomingMatches.sort((a, b) => (a.startTime ?? DateTime.now()).compareTo(b.startTime ?? DateTime.now()));
 
-  return TeamDetailItem(id: id, name: name, abbreviation: abbr,
-    logoUrl: img, country: country, last5Form: last5Form,
+  return TeamDetailItem(
+    id: id, name: name, abbreviation: abbr, logoUrl: img,
+    country: country, last5Form: last5Form,
     pastMatches: pastMatches.take(15).toList(),
     upcomingMatches: upcomingMatches.take(15).toList(),
   );
@@ -56,20 +60,22 @@ TeamDetailItem parseTeamDetailJson(Map<String, dynamic> json) {
 MatchItem _parseEventToMatchItem(Map<String, dynamic> e) {
   final eid = e['Eid']?.toString() ?? '';
   final eps = e['Eps']?.toString() ?? 'NS';
+  final epr = int.tryParse(e['Epr']?.toString() ?? '0') ?? 0;
+  final esid = int.tryParse(e['Esid']?.toString() ?? '0') ?? 0;
 
   MatchStatus status = MatchStatus.upcoming;
-  if (eps == 'FT') { status = MatchStatus.finished; }
-  else if (eps == 'NS') { status = MatchStatus.upcoming; }
+  if (eps == 'FT' || eps == 'AET' || eps == 'AP' || eps == 'FT_PEN' || epr == 2 || esid == 6) { status = MatchStatus.finished; }
+  else if (eps == 'NS' || (epr == 0 && esid == 1)) { status = MatchStatus.upcoming; }
   else { status = MatchStatus.live; }
 
   final t1List = e['T1'] as List<dynamic>? ?? [];
   final t2List = e['T2'] as List<dynamic>? ?? [];
 
-  final t1 = t1List.isNotEmpty && t1List.first is Map<String, dynamic>
-      ? t1List.first as Map<String, dynamic>
+  final t1 = t1List.isNotEmpty && t1List.first is Map
+      ? Map<String, dynamic>.from(t1List.first as Map)
       : <String, dynamic>{};
-  final t2 = t2List.isNotEmpty && t2List.first is Map<String, dynamic>
-      ? t2List.first as Map<String, dynamic>
+  final t2 = t2List.isNotEmpty && t2List.first is Map
+      ? Map<String, dynamic>.from(t2List.first as Map)
       : <String, dynamic>{};
 
   final homeTeam = MatchTeam(id: t1['ID']?.toString() ?? '', name: t1['Nm']?.toString() ?? 'Home Team',
@@ -90,8 +96,9 @@ MatchItem _parseEventToMatchItem(Map<String, dynamic> e) {
   final esd = e['Esd']?.toString();
   if (esd != null) startTime = esd.parseEsd();
 
-  return MatchItem(id: eid, status: status, statusDescription: eps,
-    homeTeam: homeTeam, awayTeam: awayTeam, homeScore: homeScore,
-    awayScore: awayScore, startTime: startTime,
+  return MatchItem(
+    id: eid, status: status, statusDescription: eps,
+    homeTeam: homeTeam, awayTeam: awayTeam,
+    homeScore: homeScore, awayScore: awayScore, startTime: startTime,
   );
 }
