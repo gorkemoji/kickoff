@@ -13,6 +13,7 @@ import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_circle_button.dart';
+import 'package:kickoff/core/widget/base_header_widget.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -40,18 +41,12 @@ class DashboardScreen extends StatelessWidget {
             body: SingleChildScrollView(padding: const .only(bottom: 100),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Column(crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Explore', style: AppTypography.s32WBold),
-                      Text('HOME', style: AppTypography.fS72W600),
-                    ],
-                  ).paddingSymmetric(horizontal: 20),
+                  const BaseHeaderWidget(title: 'HOME'),
                   const SizedBox(height: 16),
 
                   BlocBuilder<DashboardCubit, DashboardState>(
                     builder: (context, state) {
                       if (state is DashboardLoaded && state.newsList.isNotEmpty) return DashboardNewsWidget(newsList: state.newsList);
-
                       return const SizedBox.shrink();
                     },
                   ),
@@ -83,7 +78,10 @@ class DashboardScreen extends StatelessWidget {
                           children: [
                             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(group.leagueName, style: AppTypography.s16W600),
+                                Expanded(
+                                  child: Text(group.leagueName, style: AppTypography.s16W600, overflow: TextOverflow.ellipsis),
+                                ),
+                                const SizedBox(width: 12),
                                 InkWell(onTap: () => NavigatorUtil.push(context, LeagueDetailScreen(group: group)),
                                   child: Text('Tümünü Gör ➔', style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
                                 ),

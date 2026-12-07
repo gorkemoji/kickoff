@@ -11,11 +11,11 @@ import 'package:kickoff/app/feature/matches/presentation/widget/match_error_stat
 import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimmer_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_circle_button.dart';
+import 'package:kickoff/core/widget/base_header_widget.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -36,14 +36,21 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
         builder: (context) {
           matchCubit = context.read<MatchCubit>();
 
-          return BaseScaffold(withSafeArea: true, withSafeAreaBottom: false,
+          return BaseScaffold(
+            withSafeArea: true,
+            withSafeAreaBottom: false,
             extendBody: true,
-            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+            appBar: BaseAppBar(
+              backgroundColor: Colors.transparent,
+              leadingWidth: 72,
               leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
               actions: [
-                BaseCircleButton(onTap: () {}, bgColor: AppColors.darkGrey,
-                  icon: PhosphorIcons.magnifyingGlassBold, iconColor: AppColors.textPrimary,
-                )
+                BaseCircleButton(
+                  onTap: () {},
+                  bgColor: AppColors.darkGrey,
+                  icon: PhosphorIcons.magnifyingGlassBold,
+                  iconColor: AppColors.textPrimary,
+                ),
               ],
               actionsRightPadding: 20,
             ),
@@ -51,8 +58,7 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Explore', style: AppTypography.s32WBold),
-                Text('MATCHES', style: AppTypography.fS72W600),
+                const BaseHeaderWidget(title: 'MATCHES'),
                 FilterSegmentWidget(onFilterChanged: (filter) => onSelectFilter(context, filter)),
                 BlocSelector<MatchCubit, MatchState, bool>(
                   selector: (state) => state is MatchLoaded && state.filter == MatchFilter.live,
@@ -73,10 +79,11 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
                           MatchError(:final message) => MatchErrorStateWidget(errorMessage: message, onRefresh: () => onRefresh(context)),
                           MatchLoaded(:final groups, :final filter) => groups.isEmpty
                               ? MatchEmptyStateWidget(filter: filter, onRefresh: () => onRefresh(context))
-                              : MatchRefreshContainer(onRefresh: () => onRefresh(context),
+                              : MatchRefreshContainer(
+                                  onRefresh: () => onRefresh(context),
                                   child: ListView.builder(
                                     physics: const AlwaysScrollableScrollPhysics(),
-                                    padding: const .only(bottom: 100),
+                                    padding: const EdgeInsets.only(bottom: 100),
                                     itemCount: groups.length,
                                     itemBuilder: (context, index) {
                                       return LeagueMatchSectionWidget(group: groups[index]);
