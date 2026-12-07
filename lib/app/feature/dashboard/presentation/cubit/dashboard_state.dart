@@ -15,15 +15,19 @@ class DashboardLoaded extends DashboardState {
   final List<NewsItem> newsList;
   final int selectedLeagueIndex;
 
-  const DashboardLoaded({
-    required this.leagueGroups,
-    this.newsList = const [],
-    this.selectedLeagueIndex = 0,
-  });
+  const DashboardLoaded({required this.leagueGroups, this.newsList = const [], this.selectedLeagueIndex = 0});
 
   MatchGroup? get selectedGroup => leagueGroups.isNotEmpty && selectedLeagueIndex < leagueGroups.length
           ? leagueGroups[selectedLeagueIndex]
           : null;
+
+  MatchItem? get priorityMatch {
+    if (selectedGroup == null || selectedGroup!.matches.isEmpty) return null;
+    return selectedGroup!.matches.firstWhere(
+      (m) => m.isLive,
+      orElse: () => selectedGroup!.matches.first,
+    );
+  }
 
   DashboardLoaded copyWith({List<MatchGroup>? leagueGroups, List<NewsItem>? newsList, int? selectedLeagueIndex}) {
     return DashboardLoaded(leagueGroups: leagueGroups ?? this.leagueGroups,
