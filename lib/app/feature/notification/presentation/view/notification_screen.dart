@@ -11,34 +11,18 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BaseScaffold(
-      backgroundColor: AppColors.bgDark,
-      withSafeArea: true,
-      appBar: BaseAppBar(
-        title: 'Notifications',
-        backgroundColor: Colors.transparent,
-        leadingWidth: 72,
-        leading: BaseCircleButton(
-          bgColor: AppColors.darkGrey,
-          onTap: () => Navigator.pop(context),
-          icon: Icons.arrow_back_ios_new_outlined,
-          iconColor: AppColors.textPrimary,
+    return BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
+      appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+        leading: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context),
+          icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary,
         ),
       ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Column(mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              PhosphorIcons.bellSlash,
-              size: 48,
-              color: Colors.white38,
-            ),
+            const Icon(PhosphorIcons.bellSlash, size: 48, color: AppColors.textPrimary),
             const SizedBox(height: 12),
-            Text(
-              'No new notifications right now.',
-              style: AppTypography.s14W400.copyWith(color: Colors.white54),
-            ),
+            Text('No new notifications right now.', style: AppTypography.s14W400),
           ],
         ),
       ),

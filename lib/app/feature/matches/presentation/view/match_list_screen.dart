@@ -36,21 +36,14 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
         builder: (context) {
           matchCubit = context.read<MatchCubit>();
 
-          return BaseScaffold(
-            withSafeArea: true,
-            withSafeAreaBottom: false,
+          return BaseScaffold(withSafeArea: true, withSafeAreaBottom: false,
             extendBody: true,
-            appBar: BaseAppBar(
-              backgroundColor: Colors.transparent,
-              leadingWidth: 72,
+            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
               leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
               actions: [
-                BaseCircleButton(
-                  onTap: () {},
-                  bgColor: AppColors.darkGrey,
-                  icon: PhosphorIcons.magnifyingGlassBold,
-                  iconColor: AppColors.textPrimary,
-                ),
+                BaseCircleButton(onTap: () {}, bgColor: AppColors.darkGrey,
+                  icon: PhosphorIcons.magnifyingGlassBold, iconColor: AppColors.textPrimary,
+                )
               ],
               actionsRightPadding: 20,
             ),
@@ -79,11 +72,10 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
                           MatchError(:final message) => MatchErrorStateWidget(errorMessage: message, onRefresh: () => onRefresh(context)),
                           MatchLoaded(:final groups, :final filter) => groups.isEmpty
                               ? MatchEmptyStateWidget(filter: filter, onRefresh: () => onRefresh(context))
-                              : MatchRefreshContainer(
-                                  onRefresh: () => onRefresh(context),
+                              : MatchRefreshContainer(onRefresh: () => onRefresh(context),
                                   child: ListView.builder(
                                     physics: const AlwaysScrollableScrollPhysics(),
-                                    padding: const EdgeInsets.only(bottom: 100),
+                                    padding: const .only(bottom: 100),
                                     itemCount: groups.length,
                                     itemBuilder: (context, index) {
                                       return LeagueMatchSectionWidget(group: groups[index]);

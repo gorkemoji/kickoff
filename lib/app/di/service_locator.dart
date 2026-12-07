@@ -25,6 +25,13 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usec
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
+import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_local_datasource.dart';
+import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_mock_datasource.dart';
+import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_remote_datasource.dart';
+import 'package:kickoff/app/feature/team_detail/data/repository/team_detail_repository_impl.dart';
+import 'package:kickoff/app/feature/team_detail/domain/repository/team_detail_repository.dart';
+import 'package:kickoff/app/feature/team_detail/domain/usecase/get_team_detail_usecase.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/cubit/team_detail_cubit.dart';
 import 'package:kickoff/core/constant/app_config.dart';
 import 'package:kickoff/core/network/dio_client.dart';
 import 'package:kickoff/core/service/auth_service.dart';
@@ -94,6 +101,23 @@ Future<void> initDependencies() async {
 
   sl.registerLazySingleton<GetLeagueTableUseCase>(() => GetLeagueTableUseCase(sl<LeagueDetailRepository>()));
   sl.registerFactory<LeagueDetailCubit>(() => LeagueDetailCubit(sl<GetLeagueTableUseCase>()));
+
+  // Team Detail
+  sl.registerLazySingleton<TeamDetailLocalDataSource>(() => TeamDetailLocalDataSource());
+  sl.registerLazySingleton<TeamDetailMockDataSource>(() => TeamDetailMockDataSource());
+  sl.registerLazySingleton<TeamDetailRemoteDataSource>(() => TeamDetailRemoteDataSource(sl<DioClient>()));
+
+  sl.registerLazySingleton<TeamDetailRepository>(() =>
+    TeamDetailRepositoryImpl(
+      localDataSource: sl<TeamDetailLocalDataSource>(),
+      mockDataSource: sl<TeamDetailMockDataSource>(),
+      remoteDataSource: sl<TeamDetailRemoteDataSource>(),
+      isMock: AppConfig.isMockMode,
+    ),
+  );
+
+  sl.registerLazySingleton<GetTeamDetailUseCase>(() => GetTeamDetailUseCase(sl<TeamDetailRepository>()));
+  sl.registerFactory<TeamDetailCubit>(() => TeamDetailCubit(sl<GetTeamDetailUseCase>()));
 
   // Auth
   sl.registerLazySingleton<AuthCubit>(() => AuthCubit(sl<AuthService>()));
