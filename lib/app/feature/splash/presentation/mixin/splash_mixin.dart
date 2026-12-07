@@ -25,8 +25,8 @@ mixin SplashMixin on State<SplashScreen> {
       if (!mounted) return;
 
       switch (isOnboardingCompleted) {
-        case true: NavigatorUtil.pushReplacement(context, const AuthWrapper());
-        default: NavigatorUtil.pushReplacement(context, const OnboardingScreen());
+        case true: NavigatorUtil.pushReplacementCircularReveal(context, const AuthWrapper());
+        default:NavigatorUtil.pushReplacementCircularReveal(context, const OnboardingScreen());
       }
     });
   }
