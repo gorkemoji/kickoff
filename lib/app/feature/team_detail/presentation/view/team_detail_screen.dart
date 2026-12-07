@@ -1,0 +1,67 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/di/service_locator.dart';
+import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimmer_widget.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/cubit/team_detail_cubit.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/widget/team_detail_header_widget.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/widget/team_detail_tab_segment.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/widget/team_form_widget.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/widget/team_matches_list_widget.dart';
+import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/widget/base_app_bar.dart';
+import 'package:kickoff/core/widget/base_circle_button.dart';
+import 'package:kickoff/core/widget/base_error_widget.dart';
+import 'package:kickoff/core/widget/base_scaffold.dart';
+import 'package:material_ui/material_ui.dart';
+
+class TeamDetailScreen extends StatelessWidget {
+  final String teamId;
+  final String teamName;
+  final String? teamLogo;
+
+  const TeamDetailScreen({super.key, required this.teamId, required this.teamName, this.teamLogo});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => sl<TeamDetailCubit>()..loadTeamDetail(teamId),
+      child: Builder(
+        builder: (context) {
+          return BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
+            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+              leading: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => Navigator.pop(context),
+                icon: Icons.arrow_back_ios_new_outlined, iconColor: AppColors.textPrimary,
+              ),
+            ),
+            body: BlocBuilder<TeamDetailCubit, TeamDetailState>(
+              builder: (context, state) {
+                return switch (state) {
+                  TeamDetailLoading() => const MatchListShimmerWidget(),
+                  TeamDetailError(:final message) => BaseErrorWidget(error: message, color: AppColors.textPrimary,),
+                  TeamDetailLoaded(:final teamDetail, :final selectedTabIndex) =>
+                    Column(crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TeamDetailHeaderWidget(teamName: teamDetail.name, country: teamDetail.country, logoUrl: teamDetail.logoUrl),
+                        const SizedBox(height: 8),
+                        TeamFormWidget(formList: teamDetail.last5Form),
+                        const SizedBox(height: 16),
+                        const TeamDetailTabSegment(),
+                        const SizedBox(height: 12),
+                        Expanded(
+                          child: TeamMatchesListWidget(
+                            matches: selectedTabIndex == 0
+                                ? teamDetail.pastMatches
+                                : teamDetail.upcomingMatches,
+                          ),
+                        ),
+                      ],
+                    ),
+                  _ => const SizedBox.shrink(),
+                };
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
