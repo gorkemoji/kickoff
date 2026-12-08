@@ -9,8 +9,10 @@ import 'package:kickoff/app/feature/matches/domain/entity/statistic_item.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_incidents_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_lineups_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_live_matches_usecase.dart';
+import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
+import 'package:kickoff/core/extension/date_extension.dart';
 import 'package:kickoff/core/service/live_activity_service.dart';
 import 'package:kickoff/core/service/notification_service.dart';
 
@@ -22,6 +24,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
   final GetStatisticsUseCase _getStatisticsUseCase;
   final GetPastMatchesUseCase _getPastMatchesUseCase;
   final GetLiveMatchesUseCase _getLiveMatchesUseCase;
+  final GetMatchesByDateUseCase _getMatchesByDateUseCase;
   final LiveActivityService _liveActivityService;
   final NotificationService _notificationService;
 
@@ -31,6 +34,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
     this._getStatisticsUseCase,
     this._getPastMatchesUseCase,
     this._getLiveMatchesUseCase,
+    this._getMatchesByDateUseCase,
     this._liveActivityService,
     this._notificationService,
   ) : super(const MatchDetailInitial());
@@ -40,7 +44,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
     try {
       MatchItem? currentMatch = initialMatch;
 
-      if (currentMatch == null || currentMatch.homeTeam.name == 'Home') {
+      if (currentMatch == null || currentMatch.homeTeam.name == 'Home' || currentMatch.homeTeam.name.isEmpty) {
         try {
           final liveGroups = await _getLiveMatchesUseCase();
           for (final group in liveGroups) {
@@ -48,6 +52,22 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
               if (m.id == matchId) {
                 currentMatch = m;
                 break;
+              }
+            }
+          }
+
+          // 2. Canlıda yoksa günün maçlarında ara
+          if (currentMatch == null ||
+              currentMatch.homeTeam.name == 'Home' ||
+              currentMatch.homeTeam.name == 'Takım') {
+            final todayStr = DateTime.now().toApiDateString();
+            final dateGroups = await _getMatchesByDateUseCase(todayStr);
+            for (final group in dateGroups) {
+              for (final m in group.matches) {
+                if (m.id == matchId) {
+                  currentMatch = m;
+                  break;
+                }
               }
             }
           }

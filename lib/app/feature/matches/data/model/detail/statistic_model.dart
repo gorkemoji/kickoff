@@ -25,14 +25,14 @@ class StatisticModel {
       }
     }
 
-    addStat('Topla Oynama (%)', 'Pss');
-    addStat('İsabetli Şut', 'Shon');
-    addStat('İsabetsiz Şut', 'Shof');
-    addStat('Engellenen Şut', 'Shbl');
-    addStat('Korner', 'Cos');
-    addStat('Faul', 'Fls');
-    addStat('Sarı Kart', 'Ycs');
-    addStat('Kırmızı Kart', 'Rcs');
+    addStat('Possession (%)', 'Pss');
+    addStat('Shots on Target', 'Shon');
+    addStat('Shots off Target', 'Shof');
+    addStat('Blocked Shots', 'Shbl');
+    addStat('Corners', 'Cos');
+    addStat('Fouls', 'Fls');
+    addStat('Yellow Cards', 'Ycs');
+    addStat('Red Cards', 'Rcs');
 
     return items;
   }

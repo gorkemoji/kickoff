@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/cubit/dashboard_cubit.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_league_chip_widget.dart';
+import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_news_shimmer_widget.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_news_widget.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_stacked_match_card_widget.dart';
 import 'package:kickoff/app/feature/league_detail/presentation/view/league_detail_screen.dart';
@@ -46,6 +47,7 @@ class DashboardScreen extends StatelessWidget {
 
                   BlocBuilder<DashboardCubit, DashboardState>(
                     builder: (context, state) {
+                      if (state is DashboardLoading) return const DashboardNewsShimmerWidget();
                       if (state is DashboardLoaded && state.newsList.isNotEmpty) return DashboardNewsWidget(newsList: state.newsList);
                       return const SizedBox.shrink();
                     },

@@ -77,6 +77,7 @@ Future<void> initDependencies() async {
       sl<GetStatisticsUseCase>(),
       sl<GetPastMatchesUseCase>(),
       sl<GetLiveMatchesUseCase>(),
+      sl<GetMatchesByDateUseCase>(),
       sl<LiveActivityService>(),
       sl<NotificationService>(),
     )

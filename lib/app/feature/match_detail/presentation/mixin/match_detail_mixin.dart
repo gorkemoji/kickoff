@@ -18,10 +18,12 @@ mixin MatchDetailMixin on State<MatchDetailScreen> {
     if (!mounted) return;
 
     if (success) {
-      SnackBarUtil.showSuccess(this.context, 'Live Activity kilit ekranınızda başlatıldı: ${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name}',
+      SnackBarUtil.showSuccess(this.context,
+        'Live Activity kilit ekranınızda başlatıldı: ${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name}',
       );
     } else {
-      SnackBarUtil.showSuccess(this.context, 'Live Activity takibi başlatıldı: ${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name}',
+      SnackBarUtil.showSuccess(this.context,
+        'Live Activity takibi başlatıldı: ${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name}',
       );
     }
   }
@@ -33,9 +35,15 @@ mixin MatchDetailMixin on State<MatchDetailScreen> {
     if (!mounted) return;
 
     if (granted) {
-      SnackBarUtil.showSuccess(this.context, '${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name} match notification activated!');
+      SnackBarUtil.showSuccess(
+        this.context,
+        '${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name} match notification activated!',
+      );
     } else {
-      SnackBarUtil.showError(this.context, 'Notificaiton permission could not granted. Please check it in settings.');
+      SnackBarUtil.showError(
+        this.context,
+        'Notificaiton permission could not granted. Please check it in settings.',
+      );
     }
   }
 
@@ -44,8 +52,14 @@ mixin MatchDetailMixin on State<MatchDetailScreen> {
     final match = widget.match;
 
     final id = match.id.hashCode;
-    await notificationService.scheduleMatchStartNotification(id: id, matchId: match.id,
-      homeTeamName: match.homeTeam.name, awayTeamName: match.awayTeam.name, matchStartTime: match.startTime ?? DateTime.now(),
+    await notificationService.scheduleMatchStartNotification(
+      id: id,
+      matchId: match.id,
+      homeTeamName: match.homeTeam.name,
+      awayTeamName: match.awayTeam.name,
+      homeLogo: match.homeTeam.logoPath,
+      awayLogo: match.awayTeam.logoPath,
+      matchStartTime: match.startTime ?? DateTime.now(),
     );
 
     if (!mounted) return;

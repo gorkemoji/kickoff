@@ -2,28 +2,23 @@ import 'package:kickoff/app/feature/auth/auth_wrapper.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
-import 'package:kickoff/core/storage/app_storage.dart';
+import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_button.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
+import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
-
-  Future<void> _completeOnboarding(BuildContext context) async {
-    await AppStorage.setOnboardingCompleted();
-    if (!context.mounted) return;
-    NavigatorUtil.pushReplacement(context, const AuthWrapper());
-  }
 
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(backgroundColor: AppColors.bgDark, extendBodyBehindAppBar: true,
       appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
         leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
-        actions: const [], // dil değiştirme
+        actions: const [],
       ),
       body: Stack(
         children: [
@@ -33,36 +28,47 @@ class OnboardingScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
                   colors: [
+                    Colors.black,
+                    Colors.black87,
+                    Colors.black54,
                     Colors.transparent,
-                    AppColors.bgDark.withValues(alpha: 0.25),
-                    AppColors.bgDark.withValues(alpha: 0.75),
-                    AppColors.bgDark,
                   ],
-                  stops: const [0.0, 0.4, 0.75, 1.0],
+                  stops: [0.0, 0.25, 0.75, 1.0],
                 ),
               ),
             ),
           ),
-          SafeArea(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Spacer(),
-                Text('Canlı Skorlar &\nDetaylı Maç Takibi',
-                  style: AppTypography.s32WBold.copyWith(color: Colors.white, height: 1.2),
-                ),
-                const SizedBox(height: 12),
-                Text('Favori takımlarınızın maçlarını ve canlı skorları anlık takip edin, kilit ekranı kartı ile hiçbir golü kaçırmayın ve güncel kalın.',
-                  style: AppTypography.s14W400.copyWith(color: AppColors.textPrimary),
-                ),
-                const SizedBox(height: 32),
-                SizedBox(width: double.infinity,
-                  child: BaseButton(borderRadius: 24, title: 'Kayıt Olun', color: AppColors.accent, titleColor: AppColors.textSecondary,
-                    onTap: () => _completeOnboarding(context),
-                    shadowColor: AppColors.accent,
-                  ),
-                ),
-              ],
-            ).paddingAll(20),
+          Align(alignment: .bottomCenter,
+            child: IgnorePointer(
+              child: LiquidGlassScrollEdge(
+                edge: .bottom,
+                height: MediaQueryUtil.getDeviceHeight(context) * 0.35,
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: SafeArea(
+              child: Column(
+                children: [
+                  Center(child: Image.asset('assets/images/app_icon.png', width: 64, height: 64)).paddingOnly(top: 24),
+                  const Spacer(),
+                  Text('Live Scores &\nDetailed Match Tracking', textAlign: TextAlign.center, style: AppTypography.s24W800),
+                  const SizedBox(height: 12),
+                  Text('Track matches and live scores for your favorite teams instantly with lock screen Live Activities.',
+                    textAlign: TextAlign.center, style: AppTypography.s14W400,
+                  ).paddingSymmetric(horizontal: 24),
+                  const Spacer(),
+                  SizedBox(width: double.infinity,
+                    child: BaseButton(
+                      color: AppColors.accent, titleColor: Colors.black,
+                      enableGlow: true, shadowColor: AppColors.accent, borderRadius: 16, title: 'Get Started',
+                      onTap: () => NavigatorUtil.pushReplacementCircularReveal(context, const AuthWrapper()),
+                    ),
+                  ).paddingSymmetric(horizontal: 20),
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
           ),
         ],
       ),

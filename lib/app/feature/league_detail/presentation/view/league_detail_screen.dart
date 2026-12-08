@@ -57,16 +57,14 @@ class LeagueDetailScreen extends StatelessWidget {
                   builder: (context, state) {
                     final selectedIndex = state is LeagueDetailLoaded ? state.selectedTabIndex : 0;
 
-                    return SizedBox(
-                      width: double.infinity,
-                      child: LiquidGlassSegmented(
-                        segments: const ['Puan Durumu', 'Maçlar'], selectedIndex: selectedIndex,
+                    return SizedBox(width: double.infinity,
+                      child: LiquidGlassSegmented(segments: const ['Standings', 'Fixtures'], selectedIndex: selectedIndex,
                         onChanged: (index) => context.read<LeagueDetailCubit>().changeTab(index),
                         width: double.infinity, height: 48,
                         pillStyle: const LiquidGlassSegmentedPillStyle(glass: true, animated: true, duration: Duration(milliseconds: 280)),
-                        labelStyle: const LiquidGlassSegmentedLabelStyle(selectedColor: Colors.white, unselectedColor: AppColors.textPrimary,),
+                        labelStyle: const LiquidGlassSegmentedLabelStyle(selectedColor: Colors.white, unselectedColor: AppColors.textPrimary),
                         segmentBuilder: (context, index, selected, color) {
-                          final title = const ['Puan Durumu', 'Maçlar'][index];
+                          final title = const ['Standings', 'Fixtures'][index];
                           return Text(title,
                             style: AppTypography.s12W400.copyWith(color: selected ? Colors.white : AppColors.textPrimary),
                           );
