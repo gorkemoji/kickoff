@@ -25,9 +25,9 @@ class DashboardMatchCardWidget extends StatelessWidget {
         : '';
 
     return InkWell(borderRadius: .circular(24),
-      onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match)),
+      onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match, leagueName: leagueName)),
       child: Container(margin: const .symmetric(vertical: 10, horizontal: 16),
-        decoration: BoxDecoration(color: AppColors.accent, borderRadius: .circular(24)),
+        decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(24)),
         child: Column(
           children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -36,10 +36,10 @@ class DashboardMatchCardWidget extends StatelessWidget {
                   child: Column(
                     children: [
                       Container(width: 48, height: 48,
-                        decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
-                        child: BaseNetworkImage(homeLogo, width: 48, height: 48, fit: BoxFit.contain,
+                        decoration: const BoxDecoration(color: Colors.black26, shape: .circle),
+                        child: BaseNetworkImage(homeLogo, width: 48, height: 48, fit: .contain,
                           errorWidget: Center(
-                            child: Text(match.homeTeam.name.isNotEmpty ? match.homeTeam.name[0].toUpperCase() : 'T',
+                            child: Text(match.homeTeam.name.isNotEmpty ? match.homeTeam.name[0].toUpperCase() : 'Home',
                               style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary),
                             ),
                           ),
@@ -47,8 +47,8 @@ class DashboardMatchCardWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(match.homeTeam.name.toUpperCase(), textAlign: TextAlign.center,
-                        style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary), maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary),
+                        maxLines: 2, overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
@@ -57,13 +57,11 @@ class DashboardMatchCardWidget extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      Container(width: 48, height: 48,
-                        decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
-                        child: BaseNetworkImage(awayLogo, width: 48, height: 48,
-                          fit: BoxFit.contain,
+                      Container(width: 48, height: 48, decoration: const BoxDecoration(color: Colors.black26, shape: .circle),
+                        child: BaseNetworkImage(awayLogo, width: 48, height: 48, fit: BoxFit.contain,
                           errorWidget: Center(
-                            child: Text(match.awayTeam.name.isNotEmpty ? match.awayTeam.name[0].toUpperCase() : 'T',
-                              style: AppTypography.fS72W600.copyWith(fontSize: 18, color: Colors.black),
+                            child: Text(match.awayTeam.name.isNotEmpty ? match.awayTeam.name[0].toUpperCase() : 'Away',
+                              style: AppTypography.fS18W600.copyWith(color: Colors.black),
                             ),
                           ),
                         ),
@@ -78,15 +76,14 @@ class DashboardMatchCardWidget extends StatelessWidget {
                 ),
               ],
             ).paddingOnly(left: 16, top: 20, right: 16, bottom: 16),
-
-            Container(padding: const .symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(color: Colors.white,
-                borderRadius: const .vertical(bottom: .circular(24), top: .circular(20)),
+            Container(
+              padding: const.symmetric(horizontal: 16, vertical: 14),
+              decoration: const BoxDecoration(color: Colors.white,
+                borderRadius: .vertical(bottom: .circular(24), top: .circular(20)),
               ),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    padding: const .symmetric(horizontal: 12, vertical: 6),
+                  Container(padding: const .symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(color: AppColors.lightGrey, borderRadius: .circular(12)),
                     child: Text(leagueName.toUpperCase(), style: AppTypography.fS12W600.copyWith(color: AppColors.textSecondary)),
                   ),
@@ -96,10 +93,10 @@ class DashboardMatchCardWidget extends StatelessWidget {
                         : '${match.homeScore ?? 0}:${match.awayScore ?? 0}',
                     style: AppTypography.fS18W600.copyWith(fontSize: 26, color: AppColors.textSecondary),
                   ),
-                  Container(padding: const .symmetric(horizontal: 12, vertical: 6),
+                  Container(
+                    padding: const .symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(color: AppColors.lightGrey, borderRadius: .circular(12)),
-                    child: Text(
-                      match.startTime != null ? match.startTime!.toFormattedShortDate() : match.statusDescription,
+                    child: Text(match.startTime != null ? match.startTime!.toFormattedShortDate() : match.statusDescription,
                       style: AppTypography.fS12W600.copyWith(color: AppColors.textSecondary),
                     ),
                   ),

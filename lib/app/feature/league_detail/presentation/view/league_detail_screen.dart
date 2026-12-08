@@ -62,7 +62,7 @@ class LeagueDetailScreen extends StatelessWidget {
                         onChanged: (index) => context.read<LeagueDetailCubit>().changeTab(index),
                         width: double.infinity, height: 48,
                         pillStyle: const LiquidGlassSegmentedPillStyle(glass: true, animated: true, duration: Duration(milliseconds: 280)),
-                        labelStyle: const LiquidGlassSegmentedLabelStyle(selectedColor: Colors.white, unselectedColor: AppColors.textPrimary,),
+                        labelStyle: const LiquidGlassSegmentedLabelStyle(selectedColor: Colors.white, unselectedColor: AppColors.textPrimary),
                         segmentBuilder: (context, index, selected, color) {
                           final title = const ['Puan Durumu', 'Maçlar', 'Lig Bilgisi'][index];
                           return Text(title,
@@ -80,7 +80,7 @@ class LeagueDetailScreen extends StatelessWidget {
                         LeagueDetailLoading() => const MatchDetailShimmerWidget(),
                         LeagueDetailError(:final message) => BaseErrorWidget(error: message, color: AppColors.textPrimary,),
                         LeagueDetailLoaded(:final standings, :final selectedTabIndex) => switch (selectedTabIndex) {
-                            1 => LeagueFixturesTabWidget(matches: group.matches),
+                            1 => LeagueFixturesTabWidget(matches: group.matches, leagueName: group.leagueName),
                             2 => LeagueInfoTabWidget(group: group),
                             _ => StandingsTabWidget(standings: standings),
                           },

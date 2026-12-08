@@ -9,16 +9,19 @@ import 'package:material_ui/material_ui.dart';
 
 class MatchCardWidget extends StatelessWidget {
   final MatchItem match;
+  final String leagueName;
 
-  const MatchCardWidget({super.key, required this.match});
+  const MatchCardWidget({
+    super.key,
+    required this.match,
+    this.leagueName = 'LEAGUE',
+  });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: .circular(12),
-      onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match)),
-      child: Container(
-        margin: const .symmetric(vertical: 4),
+    return InkWell(borderRadius: .circular(12),
+      onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match, leagueName: leagueName)),
+      child: Container(margin: const .symmetric(vertical: 4),
         padding: const .all(12),
         decoration: BoxDecoration(color: AppColors.darkGrey, borderRadius: .circular(12)),
         child: Stack(

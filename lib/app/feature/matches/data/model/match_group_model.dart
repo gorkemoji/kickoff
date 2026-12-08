@@ -10,8 +10,13 @@ class MatchGroupModel {
   final String? badgeUrl;
   final List<MatchItemModel> events;
 
-  MatchGroupModel({required this.sid, required this.snm, required this.cnm,
-    required this.ccd, required this.scd, this.badgeUrl,
+  MatchGroupModel({
+    required this.sid,
+    required this.snm,
+    required this.cnm,
+    required this.ccd,
+    required this.scd,
+    this.badgeUrl,
     required this.events,
   });
 

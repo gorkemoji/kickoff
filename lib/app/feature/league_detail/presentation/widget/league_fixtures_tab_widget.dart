@@ -5,15 +5,21 @@ import 'package:material_ui/material_ui.dart';
 
 class LeagueFixturesTabWidget extends StatelessWidget {
   final List<MatchItem> matches;
+  final String leagueName;
 
-  const LeagueFixturesTabWidget({super.key, required this.matches});
+  const LeagueFixturesTabWidget({super.key, required this.matches, required this.leagueName});
 
   @override
   Widget build(BuildContext context) {
     if (matches.isEmpty) return const BaseNotFoundWidget();
 
-    return ListView.builder(padding: const .only(top: 8, bottom: 8), itemCount: matches.length,
-      itemBuilder: (context, index) => MatchCardWidget(match: matches[index]),
+    return ListView.builder(
+      padding: const EdgeInsets.only(top: 8, bottom: 8),
+      itemCount: matches.length,
+      itemBuilder: (context, index) => MatchCardWidget(
+        match: matches[index],
+        leagueName: leagueName,
+      ),
     );
   }
 }

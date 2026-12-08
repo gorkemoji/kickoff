@@ -38,7 +38,7 @@ class LeagueMatchSectionWidget extends StatelessWidget {
             Text(group.country, style: AppTypography.s12W400),
           ],
         ).paddingOnly(top: 16),
-        ...group.matches.map((m) => MatchCardWidget(match: m)),
+        ...group.matches.map((m) => MatchCardWidget(match: m, leagueName: group.leagueName)),
       ],
     );
   }

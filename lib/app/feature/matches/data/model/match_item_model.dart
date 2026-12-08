@@ -43,9 +43,10 @@ class MatchItemModel {
     );
   }
 
-  MatchItem toEntity() {
+  MatchItem toEntity({String? leagueName}) {
     return MatchItem(
       id: eid,
+      leagueName: leagueName,
       homeTeam: homeTeam.toEntity(),
       awayTeam: awayTeam.toEntity(),
       homeScore: tr1,

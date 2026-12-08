@@ -52,6 +52,7 @@ class TeamDetailScreen extends StatelessWidget {
                             matches: selectedTabIndex == 0
                                 ? teamDetail.pastMatches
                                 : teamDetail.upcomingMatches,
+                            leagueName: teamDetail.country.isNotEmpty ? teamDetail.country : 'SUPER LIG',
                           ),
                         ),
                       ],
