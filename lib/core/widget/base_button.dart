@@ -41,10 +41,17 @@ class BaseButton extends StatelessWidget {
         children: [
           if (icon != null) ...[
             Icon(icon, color: iconColor),
-            const SizedBox(width: 8),
+            const SizedBox(width: 6),
           ],
           if (title != null)
-            Text(title!, style: titleColor != null ? TextStyle(color: titleColor) : null),
+            Flexible(
+              child: Text(
+                title!,
+                style: titleColor != null ? TextStyle(color: titleColor) : null,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+            ),
         ],
       );
     }
@@ -56,7 +63,7 @@ class BaseButton extends StatelessWidget {
         backgroundColor: isLoading ? color.withValues(alpha: 0.6) : color,
         disabledBackgroundColor: color.withValues(alpha: 0.6),
         foregroundColor: titleColor ?? Colors.white,
-        padding: const .symmetric(horizontal: 24, vertical: 12),
+        padding: const .symmetric(horizontal: 12, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: .circular(borderRadius)),
         side: borderColor != null ? BorderSide(color: borderColor!, width: 1) : null,
         shadowColor: shadowColor,

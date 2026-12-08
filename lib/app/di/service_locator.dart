@@ -35,6 +35,7 @@ import 'package:kickoff/app/feature/team_detail/presentation/cubit/team_detail_c
 import 'package:kickoff/core/constant/app_config.dart';
 import 'package:kickoff/core/network/dio_client.dart';
 import 'package:kickoff/core/service/auth_service.dart';
+import 'package:kickoff/core/service/live_activity_service.dart';
 
 final sl = GetIt.instance;
 
@@ -42,6 +43,7 @@ Future<void> initDependencies() async {
   // Services
   sl.registerLazySingleton<DioClient>(() => DioClient());
   sl.registerLazySingleton<AuthService>(() => AuthService());
+  sl.registerLazySingleton<LiveActivityService>(() => LiveActivityService());
 
   // Matches
   sl.registerLazySingleton<MatchesLocalDataSource>(() => MatchLocalDataSourceImpl());
@@ -49,8 +51,7 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<MatchRemoteDataSource>(() => MatchRemoteDataSource(sl<DioClient>()));
 
   sl.registerLazySingleton<MatchRepository>(() =>
-    MatchRepositoryImpl(
-      isMock: AppConfig.isMockMode,
+    MatchRepositoryImpl(isMock: AppConfig.isMockMode,
       localDataSource: sl<MatchesLocalDataSource>(),
       mockDataSource: sl<MatchMockDataSource>(),
       remoteDataSource: sl<MatchRemoteDataSource>(),
@@ -65,20 +66,22 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<GetPastMatchesUseCase>(() => GetPastMatchesUseCase(sl<MatchRepository>()));
 
   sl.registerFactory<MatchCubit>(() => MatchCubit(sl<GetMatchesByDateUseCase>(), sl<GetLiveMatchesUseCase>()));
-  sl.registerFactory<MatchDetailCubit>(() => MatchDetailCubit(
-        sl<GetIncidentsUseCase>(),
-        sl<GetLineupsUseCase>(),
-        sl<GetStatisticsUseCase>(),
-        sl<GetPastMatchesUseCase>(),
-      ));
+  sl.registerFactory<MatchDetailCubit>(() =>
+    MatchDetailCubit(
+      sl<GetIncidentsUseCase>(),
+      sl<GetLineupsUseCase>(),
+      sl<GetStatisticsUseCase>(),
+      sl<GetPastMatchesUseCase>(),
+      sl<GetLiveMatchesUseCase>(),
+    )
+  );
 
   // Dashboard News
   sl.registerLazySingleton<DashboardNewsMockDataSource>(() => DashboardNewsMockDataSource());
   sl.registerLazySingleton<DashboardNewsRemoteDataSource>(() => DashboardNewsRemoteDataSource(sl<DioClient>()));
 
   sl.registerLazySingleton<DashboardNewsRepository>(() =>
-    DashboardNewsRepositoryImpl(
-      isMock: AppConfig.isMockMode,
+    DashboardNewsRepositoryImpl(isMock: AppConfig.isMockMode,
       mockDataSource: sl<DashboardNewsMockDataSource>(),
       remoteDataSource: sl<DashboardNewsRemoteDataSource>(),
     ),
@@ -92,8 +95,7 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<LeagueDetailRemoteDataSource>(() => LeagueDetailRemoteDataSource(sl<DioClient>()));
 
   sl.registerLazySingleton<LeagueDetailRepository>(() =>
-    LeagueDetailRepositoryImpl(
-      isMock: AppConfig.isMockMode,
+    LeagueDetailRepositoryImpl(isMock: AppConfig.isMockMode,
       mockDataSource: sl<LeagueDetailMockDataSource>(),
       remoteDataSource: sl<LeagueDetailRemoteDataSource>(),
     ),
@@ -108,11 +110,10 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<TeamDetailRemoteDataSource>(() => TeamDetailRemoteDataSource(sl<DioClient>()));
 
   sl.registerLazySingleton<TeamDetailRepository>(() =>
-    TeamDetailRepositoryImpl(
+    TeamDetailRepositoryImpl(isMock: AppConfig.isMockMode,
       localDataSource: sl<TeamDetailLocalDataSource>(),
       mockDataSource: sl<TeamDetailMockDataSource>(),
       remoteDataSource: sl<TeamDetailRemoteDataSource>(),
-      isMock: AppConfig.isMockMode,
     ),
   );
 
