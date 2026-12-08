@@ -7,13 +7,7 @@ class MatchTeamModel {
   final String? abr;
   final String? fc;
 
-  MatchTeamModel({
-    required this.id,
-    required this.name,
-    this.img,
-    this.abr,
-    this.fc,
-  });
+  MatchTeamModel({required this.id, required this.name, this.img, this.abr, this.fc});
 
   factory MatchTeamModel.fromJson(dynamic json) {
     if (json == null) return MatchTeamModel(id: '', name: 'Unknown Team');
@@ -30,12 +24,12 @@ class MatchTeamModel {
       name: map['Nm']?.toString() ?? '',
       img: map['Img']?.toString(),
       abr: map['Abr']?.toString(),
-      fc: map['Fc']?.toString(),
+      fc: map['firstColor']?.toString() ?? map['Fc']?.toString(),
     );
   }
 
-  MatchTeam toEntity() => MatchTeam(id: id, name: name, logoPath: img,
-    abbreviation: abr,
-    firstColor: fc,
+  MatchTeam toEntity() => MatchTeam(
+    id: id, name: name, logoPath: img,
+    abbreviation: abr, firstColor: fc,
   );
 }
