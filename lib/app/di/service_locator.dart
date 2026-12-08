@@ -69,7 +69,14 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<GetStatisticsUseCase>(() => GetStatisticsUseCase(sl<MatchRepository>()));
   sl.registerLazySingleton<GetPastMatchesUseCase>(() => GetPastMatchesUseCase(sl<MatchRepository>()));
 
-  sl.registerFactory<MatchCubit>(() => MatchCubit(sl<GetMatchesByDateUseCase>(), sl<GetLiveMatchesUseCase>()));
+  sl.registerFactory<MatchCubit>(() =>
+    MatchCubit(
+      sl<GetMatchesByDateUseCase>(),
+      sl<GetLiveMatchesUseCase>(),
+      sl<LiveActivityService>(),
+    )
+  );
+
   sl.registerFactory<MatchDetailCubit>(() =>
     MatchDetailCubit(
       sl<GetIncidentsUseCase>(),

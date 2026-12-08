@@ -117,7 +117,17 @@ struct KickoffWidgetLiveActivity: Widget {
                     .frame(maxWidth: .infinity)
                 }
 
-                if !lastEvent.isEmpty {
+                if context.isStale {
+                    HStack(spacing: 4) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.caption2)
+                            .foregroundColor(.yellow)
+                        Text("Tap to update")
+                            .font(.caption2)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.yellow)
+                    }
+                } else if !lastEvent.isEmpty {
                     Text(lastEvent)
                         .font(.caption2)
                         .foregroundColor(Color.green)

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,19 +11,25 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_live_matches_usec
 import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usecase.dart';
 import 'package:kickoff/core/constant/app_config.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
+import 'package:kickoff/core/service/live_activity_service.dart';
 
 part 'match_state.dart';
 
 class MatchCubit extends Cubit<MatchState> {
   final GetMatchesByDateUseCase _getMatchesByDateUseCase;
   final GetLiveMatchesUseCase _getLiveMatchesUseCase;
+  final LiveActivityService _liveActivityService;
 
   DateTime _currentDate = DateTime.now();
   MatchFilter _currentFilter = MatchFilter.all;
   Timer? _liveRefreshTimer;
   bool _isFetching = false;
 
-  MatchCubit(this._getMatchesByDateUseCase, this._getLiveMatchesUseCase) : super(const MatchInitial());
+  MatchCubit(
+    this._getMatchesByDateUseCase,
+    this._getLiveMatchesUseCase,
+    this._liveActivityService,
+  ) : super(const MatchInitial());
 
   Future<void> fetchMatches({DateTime? date, MatchFilter? filter}) async {
     if (date != null) _currentDate = date;
@@ -53,21 +60,25 @@ class MatchCubit extends Cubit<MatchState> {
     try {
       List<MatchGroup> groups;
 
-      if (_currentFilter == MatchFilter.live) { groups = await _getLiveMatchesUseCase(); }
-      else if (_currentFilter == MatchFilter.finished) {
+      if (_currentFilter == MatchFilter.live) {
+        groups = await _getLiveMatchesUseCase();
+      } else if (_currentFilter == MatchFilter.finished) {
         final dateQuery = _currentDate.toApiDateString();
         final rawGroups = await _getMatchesByDateUseCase(dateQuery);
-        groups = rawGroups.map((g) =>
-          MatchGroup(
-            stageId: g.stageId,
-            leagueName: g.leagueName,
-            country: g.country,
-            countryCode: g.countryCode,
-            stageCode: g.stageCode,
-            badgeUrl: g.badgeUrl,
-            matches: g.matches.where((m) => m.status == MatchStatus.finished).toList(),
-          )
-        ).where((g) => g.matches.isNotEmpty).toList();
+        groups = rawGroups
+            .map(
+              (g) => MatchGroup(
+                stageId: g.stageId,
+                leagueName: g.leagueName,
+                country: g.country,
+                countryCode: g.countryCode,
+                stageCode: g.stageCode,
+                badgeUrl: g.badgeUrl,
+                matches: g.matches.where((m) => m.status == MatchStatus.finished).toList(),
+              ),
+            )
+            .where((g) => g.matches.isNotEmpty)
+            .toList();
       } else {
         final dateQuery = _currentDate.toApiDateString();
         groups = await _getMatchesByDateUseCase(dateQuery);
@@ -77,13 +88,14 @@ class MatchCubit extends Cubit<MatchState> {
             final liveGroups = await _getLiveMatchesUseCase();
             groups = _mergeAllAndLiveGroups(groups, liveGroups);
           } catch (e) {
-            // Live isteği başarısız olursa sayfa patlamaz, ana tarih listesi ile devam eder
             debugPrint('Live matches merge fallback: $e');
           }
         }
       }
 
       emit(MatchLoaded(groups: groups, selectedDate: _currentDate, filter: _currentFilter));
+
+      await _updateActiveLiveActivities(groups);
 
       _checkAndStartLiveTimer(groups);
     } catch (e) {
@@ -93,8 +105,33 @@ class MatchCubit extends Cubit<MatchState> {
           filter: current.filter,
           errorMessage: 'Could not update matches. Showing cached data.',
         ));
-      } else { emit(MatchError(e.toString())); }
-    } finally { _isFetching = false; }
+      } else {
+        emit(MatchError(e.toString()));
+      }
+    } finally {
+      _isFetching = false;
+    }
+  }
+
+  Future<void> _updateActiveLiveActivities(List<MatchGroup> groups) async {
+    if (!Platform.isIOS) return;
+
+    try {
+      final activeIds = await _liveActivityService.getAllActivitiesIds();
+      if (activeIds.isEmpty) return;
+
+      for (final group in groups) {
+        for (final match in group.matches) {
+          if (activeIds.contains(match.id)) {
+            if (match.status == MatchStatus.finished) {
+              await _liveActivityService.endMatchActivity(match.id);
+            } else {
+              await _liveActivityService.updateMatchActivity(match, leagueName: group.leagueName);
+            }
+          }
+        }
+      }
+    } catch (e) { debugPrint('Live activity foreground update error: $e'); }
   }
 
   List<MatchGroup> _mergeAllAndLiveGroups(List<MatchGroup> dateGroups, List<MatchGroup> liveGroups) {
@@ -148,21 +185,28 @@ class MatchCubit extends Cubit<MatchState> {
     if (liveMatches.isEmpty) return allCombinedGroups;
 
     final liveNowGroup = MatchGroup(
-      stageId: 'live_now_section', leagueName: 'LIVE NOW', country: 'LIVE',
-      countryCode: 'live', stageCode: 'live-now', matches: liveMatches,
+      stageId: 'live_now_section',
+      leagueName: 'LIVE NOW',
+      country: 'LIVE',
+      countryCode: 'live',
+      stageCode: 'live-now',
+      matches: liveMatches,
     );
 
-    final filteredLeagueGroups = allCombinedGroups.map((g) =>
-      MatchGroup(
-        stageId: g.stageId,
-        leagueName: g.leagueName,
-        country: g.country,
-        countryCode: g.countryCode,
-        stageCode: g.stageCode,
-        badgeUrl: g.badgeUrl,
-        matches: g.matches.where((m) => !liveMatchIds.contains(m.id)).toList(),
-      )
-    ).where((g) => g.matches.isNotEmpty).toList();
+    final filteredLeagueGroups = allCombinedGroups
+        .map(
+          (g) => MatchGroup(
+            stageId: g.stageId,
+            leagueName: g.leagueName,
+            country: g.country,
+            countryCode: g.countryCode,
+            stageCode: g.stageCode,
+            badgeUrl: g.badgeUrl,
+            matches: g.matches.where((m) => !liveMatchIds.contains(m.id)).toList(),
+          ),
+        )
+        .where((g) => g.matches.isNotEmpty)
+        .toList();
 
     return [liveNowGroup, ...filteredLeagueGroups];
   }
@@ -170,13 +214,18 @@ class MatchCubit extends Cubit<MatchState> {
   void _checkAndStartLiveTimer(List<MatchGroup> groups) {
     final hasLiveMatches = groups.any((g) => g.matches.any((m) => m.isLive));
 
-    if (hasLiveMatches || _currentFilter == MatchFilter.live) { _startLiveTimer(); }
-    else { _stopLiveTimer(); }
+    if (hasLiveMatches || _currentFilter == MatchFilter.live) {
+      _startLiveTimer();
+    } else {
+      _stopLiveTimer();
+    }
   }
 
   void _startLiveTimer() {
     _stopLiveTimer();
-    _liveRefreshTimer = Timer.periodic(AppConfig.liveRefreshInterval, (_) { refresh(); });
+    _liveRefreshTimer = Timer.periodic(AppConfig.liveRefreshInterval, (_) {
+      refresh();
+    });
   }
 
   void pauseLiveTimer() => _stopLiveTimer();

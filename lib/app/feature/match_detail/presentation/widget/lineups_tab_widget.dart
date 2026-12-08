@@ -17,16 +17,16 @@ class LineupsTabWidget extends StatelessWidget {
     return SingleChildScrollView(padding: const .all(16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('İlk 11', style: AppTypography.s16W600.copyWith(color: AppColors.accent)),
+          Text('Lineup 11', style: AppTypography.s16W600.copyWith(color: AppColors.accent)),
           const SizedBox(height: 10),
           LineupPlayerListWidget(homePlayers: lineups.homeStarting11, awayPlayers: lineups.awayStarting11),
           const SizedBox(height: 24),
-          Text('Yedekler', style: AppTypography.s16W600.copyWith(color: AppColors.accent)),
+          Text('Backups', style: AppTypography.s16W600.copyWith(color: AppColors.accent)),
           const SizedBox(height: 10),
           LineupPlayerListWidget(homePlayers: lineups.homeSubstitutes, awayPlayers: lineups.awaySubstitutes),
           if (lineups.homeCoach != null || lineups.awayCoach != null) ...[
             const SizedBox(height: 24),
-            Text('Teknik Direktör', style: AppTypography.s16W600.copyWith(color: AppColors.accent)),
+            Text('Director', style: AppTypography.s16W600.copyWith(color: AppColors.accent)),
             const SizedBox(height: 10),
             Row(
               children: [

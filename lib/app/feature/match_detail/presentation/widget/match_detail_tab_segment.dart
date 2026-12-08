@@ -16,7 +16,7 @@ class MatchDetailTabSegment extends StatelessWidget {
         final selectedIndex = state is MatchDetailLoaded ? state.selectedTabIndex : 0;
 
         return SizedBox(width: double.infinity,
-          child: LiquidGlassSegmented(segments: const ['Olaylar', 'Kadro', 'İstatistik'],
+          child: LiquidGlassSegmented(segments: const ['Incidents', 'Lineups', 'Statistics'],
             selectedIndex: selectedIndex,
             onChanged: (index) => context.read<MatchDetailCubit>().changeTab(index),
             width: double.infinity,
@@ -26,7 +26,7 @@ class MatchDetailTabSegment extends StatelessWidget {
               fontSize: 14, selectedFontWeight: FontWeight.bold, unselectedFontWeight: FontWeight.w500,
             ),
             segmentBuilder: (context, index, selected, color) {
-              final title = const ['Olaylar', 'Kadro', 'İstatistik'][index];
+              final title = const ['Incidents', 'Lineups', 'Statistics'][index];
               return Text(title,
                 style: AppTypography.s14W400.copyWith(color: selected ? Colors.black : AppColors.textPrimary,
                   fontWeight: selected ? FontWeight.bold : FontWeight.w500,

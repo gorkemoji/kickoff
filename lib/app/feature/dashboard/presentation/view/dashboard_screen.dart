@@ -85,7 +85,7 @@ class DashboardScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 12),
                                 InkWell(onTap: () => NavigatorUtil.push(context, LeagueDetailScreen(group: group)),
-                                  child: Text('Tümünü Gör ➔', style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
+                                  child: Text('See All ➔', style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
                                 ),
                               ],
                             ).paddingSymmetric(horizontal: 16, vertical: 4),

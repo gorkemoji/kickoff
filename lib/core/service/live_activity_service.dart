@@ -21,7 +21,55 @@ class LiveActivityService {
     try {
       await _liveActivities.init(appGroupId: _appGroupId, urlScheme: 'kickoff');
       _initialized = true;
-    } catch (e) { debugPrint('Live Activity service init error: $e'); }
+    } catch (e) {
+      debugPrint('Live Activity service init error: $e');
+    }
+  }
+
+  Future<bool> areActivitiesEnabled() async {
+    if (!Platform.isIOS) return false;
+    try {
+      await init();
+      return await _liveActivities.areActivitiesEnabled();
+    } catch (e) { return false; }
+  }
+
+  Future<void> cleanOrphanActivities(List<String> validLiveMatchIds) async {
+    if (!Platform.isIOS) return;
+
+    try {
+      final activeIds = await getAllActivitiesIds();
+      for (final id in activeIds) {
+        if (!validLiveMatchIds.contains(id)) await endMatchActivity(id);
+      }
+    } catch (e) { debugPrint('Orphan activities clean error: $e'); }
+  }
+
+  Future<List<String>> getAllActivitiesIds() async {
+    if (!Platform.isIOS) return [];
+    try {
+      await init();
+      return await _liveActivities.getAllActivitiesIds();
+    } catch (e) {
+      return [];
+    }
+  }
+
+  /// Canlı dakikaya göre sayacın başlangıç zamanını (periodStartedAt) hesaplar
+  DateTime _calculatePeriodStartedAt(MatchItem match) {
+    final now = DateTime.now().toUtc();
+    final rawStatus = match.statusDescription.replaceAll(RegExp(r'[^0-9]'), '');
+    final currentMin = int.tryParse(rawStatus);
+
+    if (currentMin != null && currentMin > 0 && currentMin <= 120) {
+      return now.subtract(Duration(minutes: currentMin));
+    }
+
+    if (match.statusDescription.toUpperCase() == 'HT') {
+      return now.subtract(const Duration(minutes: 45));
+    }
+
+    return match.startTime?.toUtc() ?? now;
   }
 
   void listenToDeepLinks(BuildContext Function() getContext) {
@@ -40,26 +88,31 @@ class LiveActivityService {
         final context = getContext();
         if (!context.mounted) return;
 
-        final targetMatch = MatchItem(
-          id: matchId,
-          status: MatchStatus.live,
+        final targetMatch = MatchItem(id: matchId, status: MatchStatus.live,
           statusDescription: 'LIVE',
           homeTeam: const MatchTeam(id: '', name: 'Home'),
           awayTeam: const MatchTeam(id: '', name: 'Away'),
         );
 
         NavigatorUtil.push(context, MatchDetailScreen(match: targetMatch));
-      } catch (e) {
-        debugPrint('Deep link error: $e');
-      }
+      } catch (e) { debugPrint('Deep link error: $e'); }
     });
   }
 
-  Future<bool> startMatchActivity(MatchItem match, {String? leagueName, String? lastEvent}) async {
+  Future<bool> startMatchActivity(
+    MatchItem match, {
+    String? leagueName,
+    String? lastEvent,
+  }) async {
     if (!Platform.isIOS) return false;
 
     try {
       await init();
+
+      final enabled = await areActivitiesEnabled();
+      if (!enabled) {
+        debugPrint('Live Activities permissions are disabled by user.');
+      }
 
       final String candidateLeague = (leagueName != null && leagueName.isNotEmpty) ? leagueName : (match.leagueName ?? '');
       final String upperLeague = candidateLeague.toUpperCase().trim();
@@ -82,6 +135,8 @@ class LiveActivityService {
           ? lastEvent
           : '${match.homeScore ?? 0} - ${match.awayScore ?? 0} LIVE TRACKING';
 
+      final periodStartedAt = _calculatePeriodStartedAt(match);
+
       final Map<String, dynamic> activityData = {
         'matchId': match.id,
         'leagueName': validLeagueName,
@@ -103,7 +158,7 @@ class LiveActivityService {
         'awayScore': '${match.awayScore ?? 0}',
         'statusLabel': match.statusDescription.isNotEmpty ? match.statusDescription : 'LIVE',
         'phase': match.statusDescription,
-        'periodStartedAt': (match.startTime ?? DateTime.now()).toUtc().toIso8601String(),
+        'periodStartedAt': periodStartedAt.toIso8601String(),
         'lastEvent': eventText,
       };
 
@@ -123,7 +178,11 @@ class LiveActivityService {
     }
   }
 
-  Future<void> updateMatchActivity(MatchItem match, {String? leagueName, String? lastEvent}) async {
+  Future<void> updateMatchActivity(
+    MatchItem match, {
+    String? leagueName,
+    String? lastEvent,
+  }) async {
     if (!Platform.isIOS) return;
 
     try {
@@ -148,6 +207,8 @@ class LiveActivityService {
           ? lastEvent
           : 'SCORE: ${match.homeScore ?? 0} - ${match.awayScore ?? 0}';
 
+      final periodStartedAt = _calculatePeriodStartedAt(match);
+
       final Map<String, dynamic> activityData = {
         'matchId': match.id,
         'leagueName': validLeagueName,
@@ -159,11 +220,16 @@ class LiveActivityService {
         'awayScore': '${match.awayScore ?? 0}',
         'statusLabel': match.statusDescription,
         'phase': match.statusDescription,
+        'periodStartedAt': periodStartedAt.toIso8601String(),
         'lastEvent': eventText,
       };
 
       await _liveActivities.updateActivity(match.id, activityData);
       debugPrint('Live Activity updated for match: ${match.id}');
+
+      if (match.status == MatchStatus.finished) {
+        await endMatchActivity(match.id);
+      }
     } catch (e) { debugPrint('Live Activity Service update error: $e'); }
   }
 
