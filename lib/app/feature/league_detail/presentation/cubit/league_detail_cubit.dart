@@ -10,10 +10,10 @@ class LeagueDetailCubit extends Cubit<LeagueDetailState> {
 
   LeagueDetailCubit(this._getLeagueTableUseCase) : super(const LeagueDetailInitial());
 
-  Future<void> loadLeagueDetail(String compId) async {
+  Future<void> loadLeagueDetail({required String compId, String? ccd, String? scd}) async {
     emit(const LeagueDetailLoading());
     try {
-      final standings = await _getLeagueTableUseCase(compId);
+      final standings = await _getLeagueTableUseCase(compId: compId, ccd: ccd, scd: scd);
       emit(LeagueDetailLoaded(standings: standings));
     } catch (e) { emit(LeagueDetailError(e.toString())); }
   }

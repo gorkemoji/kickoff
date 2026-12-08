@@ -5,5 +5,6 @@ class GetLeagueTableUseCase {
   final LeagueDetailRepository _repository;
   const GetLeagueTableUseCase(this._repository);
 
-  Future<List<StandingItem>> call(String compId) => _repository.getLeagueTable(compId);
+  Future<List<StandingItem>> call({required String compId, String? ccd, String? scd}) =>
+      _repository.getLeagueTable(compId: compId, ccd: ccd, scd: scd);
 }

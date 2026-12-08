@@ -12,11 +12,11 @@ class LeagueDetailRepositoryImpl implements LeagueDetailRepository {
   LeagueDetailRepositoryImpl({this.mockDataSource, this.remoteDataSource, required this.isMock});
 
   @override
-  Future<List<StandingItem>> getLeagueTable(String compId) async {
+  Future<List<StandingItem>> getLeagueTable({required String compId, String? ccd, String? scd}) async {
     try {
       final Map<String, dynamic> rawJson;
       if (isMock) { rawJson = await mockDataSource!.getLeagueTable(compId); }
-      else { rawJson = await remoteDataSource!.getLeagueTable(compId); }
+      else { rawJson = await remoteDataSource!.getLeagueTable(compId: compId, ccd: ccd, scd: scd); }
       return StandingModel.fromJson(rawJson);
     } catch (_) { return []; }
   }
