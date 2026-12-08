@@ -7,10 +7,10 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/match_heade
 import 'package:kickoff/app/feature/match_detail/presentation/widget/past_matches_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/play_button.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
-import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_button.dart';
 import 'package:kickoff/core/widget/base_circle_button.dart';
@@ -39,6 +39,7 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
           return BlocBuilder<MatchDetailCubit, MatchDetailState>(
             builder: (context, state) {
               final activeMatch = (state is MatchDetailLoaded && state.match != null) ? state.match! : widget.match;
+              final showNotificationButton = activeMatch.status != MatchStatus.finished;
 
               return BaseScaffold(backgroundColor: Colors.black, withSafeArea: false,
                 extendBodyBehindAppBar: true, extendBody: true,
@@ -91,23 +92,22 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
                               PastMatchesWidget(homeTeam: activeMatch.homeTeam, awayTeam: activeMatch.awayTeam, pastMatches: state.pastMatches),
                             Row(
                               children: [
-                                if (activeMatch.isLive) ...[
-                                  Expanded(
-                                    child: BaseButton(color: AppColors.darkGrey, titleColor: Colors.white,
-                                      onTap: () => startLiveActivity(context), title: 'Track Live', borderRadius: 24,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                ],
                                 Expanded(
-                                  child: BaseButton(color: AppColors.darkGrey, titleColor: AppColors.accent,
-                                    icon: PhosphorIcons.bellBold, iconColor: AppColors.accent,
-                                    onTap: () => SnackBarUtil.showSuccess(context, 'Started notifications.'), title: 'Get Notifications',
-                                    borderRadius: 24,
+                                  child: BaseButton(color: AppColors.darkGrey, titleColor: Colors.white, onTap: () => startLiveActivity(context),
+                                    title: 'Track Live', borderRadius: 24,
                                   ),
                                 ),
+                                if (showNotificationButton) ...[
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: BaseButton(color: AppColors.darkGrey, titleColor: AppColors.accent, icon: PhosphorIcons.bellBold,
+                                      iconColor: AppColors.accent, onTap: () => enableNotification(context),
+                                      title: 'Get Notifications', borderRadius: 24,
+                                    ),
+                                  ),
+                                ],
                               ],
-                            ).paddingAll(16)
+                            ).paddingAll(16),
                           ],
                         ),
                       ),

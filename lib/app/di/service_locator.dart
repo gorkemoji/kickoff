@@ -35,7 +35,9 @@ import 'package:kickoff/app/feature/team_detail/presentation/cubit/team_detail_c
 import 'package:kickoff/core/constant/app_config.dart';
 import 'package:kickoff/core/network/dio_client.dart';
 import 'package:kickoff/core/service/auth_service.dart';
+import 'package:kickoff/core/service/favorite_service.dart';
 import 'package:kickoff/core/service/live_activity_service.dart';
+import 'package:kickoff/core/service/notification_service.dart';
 
 final sl = GetIt.instance;
 
@@ -44,6 +46,8 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<DioClient>(() => DioClient());
   sl.registerLazySingleton<AuthService>(() => AuthService());
   sl.registerLazySingleton<LiveActivityService>(() => LiveActivityService());
+  sl.registerLazySingleton<FavoriteService>(() => FavoriteService());
+  sl.registerLazySingleton<NotificationService>(() => NotificationService());
 
   // Matches
   sl.registerLazySingleton<MatchesLocalDataSource>(() => MatchLocalDataSourceImpl());
@@ -73,6 +77,8 @@ Future<void> initDependencies() async {
       sl<GetStatisticsUseCase>(),
       sl<GetPastMatchesUseCase>(),
       sl<GetLiveMatchesUseCase>(),
+      sl<LiveActivityService>(),
+      sl<NotificationService>(),
     )
   );
 
@@ -118,7 +124,13 @@ Future<void> initDependencies() async {
   );
 
   sl.registerLazySingleton<GetTeamDetailUseCase>(() => GetTeamDetailUseCase(sl<TeamDetailRepository>()));
-  sl.registerFactory<TeamDetailCubit>(() => TeamDetailCubit(sl<GetTeamDetailUseCase>()));
+  sl.registerFactory<TeamDetailCubit>(() =>
+    TeamDetailCubit(
+      sl<GetTeamDetailUseCase>(),
+      sl<FavoriteService>(),
+      sl<NotificationService>(),
+    )
+  );
 
   // Auth
   sl.registerLazySingleton<AuthCubit>(() => AuthCubit(sl<AuthService>()));
