@@ -4,6 +4,7 @@ import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail
 import 'package:kickoff/app/feature/match_detail/presentation/mixin/match_detail_mixin.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/live_badge_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_header_widget.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/widget/past_matches_shimmer_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/past_matches_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/play_button.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
@@ -52,6 +53,12 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
                   titleWidget: activeMatch.isLive ? const LiveBadgeWidget() : null,
                   actions: [
                     Center(
+                      child: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => sendTestNotification(context),
+                        icon: PhosphorIcons.bellRingingBold, iconColor: AppColors.accent, size: 40,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Center(
                       child: BaseCircleButton(bgColor: AppColors.darkGrey, onTap: () => openDetailsBottomSheet(context),
                         icon: PhosphorIcons.info, iconColor: AppColors.textPrimary, size: 40,
                       ),
@@ -88,13 +95,15 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
                           children: [
                             MatchHeaderWidget(match: activeMatch).paddingSymmetric(horizontal: 16),
                             Expanded(child: Center(child: PlayButton(onPlay: () {}))),
-                            if (state is MatchDetailLoaded && state.pastMatches.isNotEmpty)
+                            if (state is MatchDetailLoading)
+                              const PastMatchesShimmerWidget()
+                            else if (state is MatchDetailLoaded && state.pastMatches.isNotEmpty)
                               PastMatchesWidget(homeTeam: activeMatch.homeTeam, awayTeam: activeMatch.awayTeam, pastMatches: state.pastMatches),
                             Row(
                               children: [
                                 Expanded(
-                                  child: BaseButton(color: AppColors.darkGrey, titleColor: Colors.white, onTap: () => startLiveActivity(context),
-                                    title: 'Track Live', borderRadius: 24,
+                                  child: BaseButton(color: AppColors.darkGrey, titleColor: Colors.white,
+                                    onTap: () => startLiveActivity(context), title: 'Live Activity', borderRadius: 24,
                                   ),
                                 ),
                                 if (showNotificationButton) ...[
