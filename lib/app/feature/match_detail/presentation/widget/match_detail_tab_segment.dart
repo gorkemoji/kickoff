@@ -28,8 +28,7 @@ class MatchDetailTabSegment extends StatelessWidget {
             segmentBuilder: (context, index, selected, color) {
               final title = const ['Incidents', 'Lineups', 'Statistics'][index];
               return Text(title,
-                style: AppTypography.s14W400.copyWith(color: selected ? Colors.black : AppColors.textPrimary,
-                  fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+                style: AppTypography.s14W400.copyWith(color: Colors.white,
                 ),
               );
             },

@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 class LoggingInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    debugPrint('REQUEST [${options.method}] -> ${options.uri}');
+    //debugPrint('REQUEST [${options.method}] -> ${options.uri}');
     handler.next(options);
   }
 

@@ -20,8 +20,11 @@ class MatchRepositoryImpl implements MatchRepository {
   final MatchesLocalDataSource localDataSource;
   final bool isMock;
 
-  MatchRepositoryImpl({this.mockDataSource, this.remoteDataSource,
-    required this.localDataSource, required this.isMock,
+  MatchRepositoryImpl({
+    this.mockDataSource,
+    this.remoteDataSource,
+    required this.localDataSource,
+    required this.isMock,
   });
 
   @override
@@ -54,44 +57,65 @@ class MatchRepositoryImpl implements MatchRepository {
   Future<List<MatchGroup>> getLiveMatches() async {
     Map<String, dynamic>? rawJson;
 
-    if (isMock) { rawJson = await mockDataSource!.getLiveMatches(); }
-    else {
-      try { rawJson = await remoteDataSource!.getLiveMatches(); }
-      catch (_) { rawJson = await mockDataSource!.getLiveMatches(); }
+    if (isMock) {
+      rawJson = await mockDataSource!.getLiveMatches();
+    } else {
+      try {
+        rawJson = await remoteDataSource!.getLiveMatches();
+      } catch (_) {
+        rawJson = await mockDataSource!.getLiveMatches();
+      }
     }
 
     final groups = _parseStages(rawJson);
-    return groups.map((g) =>
-      MatchGroup(
-        stageId: g.stageId,
-        leagueName: g.leagueName,
-        country: g.country,
-        countryCode: g.countryCode,
-        stageCode: g.stageCode,
-        badgeUrl: g.badgeUrl,
-        matches: g.matches.where((m) => m.isLive).toList(),
-      )).where((g) => g.matches.isNotEmpty).toList();
+    return groups
+        .map(
+          (g) => MatchGroup(
+            stageId: g.stageId,
+            leagueName: g.leagueName,
+            country: g.country,
+            countryCode: g.countryCode,
+            stageCode: g.stageCode,
+            badgeUrl: g.badgeUrl,
+            matches: g.matches.where((m) => m.isLive).toList(),
+          ),
+        )
+        .where((g) => g.matches.isNotEmpty)
+        .toList();
   }
 
   @override
   Future<List<IncidentItem>> getIncidents(String matchId) async {
     try {
       final Map<String, dynamic> rawJson;
-      if (isMock) { rawJson = await mockDataSource!.getIncidents(matchId); }
-      else { rawJson = await remoteDataSource!.getIncidents(matchId); }
+      if (isMock) {
+        rawJson = await mockDataSource!.getIncidents(matchId);
+      } else {
+        rawJson = await remoteDataSource!.getIncidents(matchId);
+      }
       return IncidentModel.fromJson(rawJson);
-    } catch (_) { return []; }
+    } catch (_) {
+      return [];
+    }
   }
 
   @override
   Future<LineupItem> getLineups(String matchId) async {
     try {
       final Map<String, dynamic> rawJson;
-      if (isMock) { rawJson = await mockDataSource!.getLineups(matchId); }
-      else { rawJson = await remoteDataSource!.getLineups(matchId); }
+      if (isMock) {
+        rawJson = await mockDataSource!.getLineups(matchId);
+      } else {
+        rawJson = await remoteDataSource!.getLineups(matchId);
+      }
       return LineupModel.fromJson(rawJson);
     } catch (_) {
-      return const LineupItem(homeStarting11: [], homeSubstitutes: [], awayStarting11: [], awaySubstitutes: []);
+      return const LineupItem(
+        homeStarting11: [],
+        homeSubstitutes: [],
+        awayStarting11: [],
+        awaySubstitutes: [],
+      );
     }
   }
 
@@ -99,20 +123,30 @@ class MatchRepositoryImpl implements MatchRepository {
   Future<List<StatisticItem>> getStatistics(String matchId) async {
     try {
       final Map<String, dynamic> rawJson;
-      if (isMock) { rawJson = await mockDataSource!.getStatistics(matchId); }
-      else { rawJson = await remoteDataSource!.getStatistics(matchId); }
+      if (isMock) {
+        rawJson = await mockDataSource!.getStatistics(matchId);
+      } else {
+        rawJson = await remoteDataSource!.getStatistics(matchId);
+      }
       return StatisticModel.fromJson(rawJson);
-    } catch (_) { return []; }
+    } catch (_) {
+      return [];
+    }
   }
 
   @override
   Future<List<H2hMatchItem>> getPastMatches(String matchId) async {
     try {
       final Map<String, dynamic> rawJson;
-      if (isMock) { rawJson = await mockDataSource!.getPastMatches(matchId); }
-      else { rawJson = await remoteDataSource!.getPastMatches(matchId); }
+      if (isMock) {
+        rawJson = await mockDataSource!.getPastMatches(matchId);
+      } else {
+        rawJson = await remoteDataSource!.getPastMatches(matchId);
+      }
       return H2hMatchModel.fromJson(rawJson);
-    } catch (_) { return []; }
+    } catch (_) {
+      return [];
+    }
   }
 
   List<MatchGroup> _parseStages(Map<String, dynamic> json) {
