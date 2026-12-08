@@ -13,7 +13,8 @@ class MatchItemModel {
   final int? trp2; // penaltı skor 2
   final String eps; // durum kodu
   final int? esid;
-  final String? esd; // estimated başlangıç zamanı
+  final String? esd;
+  final String? ernInf;
 
   MatchItemModel({
     required this.eid,
@@ -26,6 +27,7 @@ class MatchItemModel {
     required this.eps,
     this.esid,
     this.esd,
+    this.ernInf,
   });
 
   factory MatchItemModel.fromJson(Map<String, dynamic> json) {
@@ -40,6 +42,7 @@ class MatchItemModel {
       eps: json['Eps']?.toString() ?? 'NS',
       esid: json['Esid'] as int?,
       esd: json['Esd']?.toString(),
+      ernInf: json['ErnInf']?.toString(),
     );
   }
 
@@ -47,6 +50,7 @@ class MatchItemModel {
     return MatchItem(
       id: eid,
       leagueName: leagueName,
+      roundInfo: ernInf,
       homeTeam: homeTeam.toEntity(),
       awayTeam: awayTeam.toEntity(),
       homeScore: tr1,

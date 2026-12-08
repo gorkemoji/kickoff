@@ -11,36 +11,48 @@ class MatchCardWidget extends StatelessWidget {
   final MatchItem match;
   final String leagueName;
 
-  const MatchCardWidget({
-    super.key,
-    required this.match,
-    this.leagueName = 'LEAGUE',
-  });
+  const MatchCardWidget({super.key, required this.match, this.leagueName = 'LEAGUE'});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(borderRadius: .circular(12),
-      onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match, leagueName: leagueName)),
-      child: Container(margin: const .symmetric(vertical: 4),
+      onTap: () => NavigatorUtil.push(context,
+        MatchDetailScreen(match: match,
+          leagueName: (leagueName.isNotEmpty && leagueName != 'LEAGUE')
+              ? leagueName
+              : (match.leagueName ?? 'LEAGUE'),
+        ),
+      ),
+      child: Container(
+        margin: const .symmetric(vertical: 4),
         padding: const .all(12),
         decoration: BoxDecoration(color: AppColors.darkGrey, borderRadius: .circular(12)),
         child: Stack(
           children: [
-            Row(
+            Column(crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Expanded(
-                  child: Text(match.homeTeam.name, textAlign: TextAlign.end, style: AppTypography.s14W400, overflow: TextOverflow.ellipsis),
-                ),
-                const SizedBox(width: 12),
-                MatchScoreContainer(match: match),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(match.awayTeam.name, textAlign: TextAlign.start, style: AppTypography.s14W400, overflow: TextOverflow.ellipsis),
+                if (match.weekTitle.isNotEmpty) ...[
+                  Text(match.weekTitle, style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
+                  const SizedBox(height: 4),
+                ],
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(match.homeTeam.name, textAlign: TextAlign.end, style: AppTypography.s14W400, overflow: TextOverflow.ellipsis),
+                    ),
+                    const SizedBox(width: 12),
+                    MatchScoreContainer(match: match),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(match.awayTeam.name, textAlign: TextAlign.start, style: AppTypography.s14W400, overflow: TextOverflow.ellipsis),
+                    ),
+                  ],
                 ),
               ],
             ),
             if (match.isLive)
-              Align(alignment: Alignment.topRight, child: CommonLiveCircle()),
+              Align(alignment: .topRight, child: CommonLiveCircle()),
           ],
         ),
       ),

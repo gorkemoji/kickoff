@@ -7,19 +7,19 @@ class MatchItem extends Equatable { // bir maçın verileri
   final MatchTeam homeTeam;
   final MatchTeam awayTeam;
   final String? leagueName;
-  final int? homeScore; // Tr1
-  final int? awayScore; // Tr2
-  final int? homePenaltyScore; // Trp1
-  final int? awayPenaltyScore; // Trp2
+  final String? roundInfo;
+  final int? homeScore;
+  final int? awayScore;
+  final int? homePenaltyScore;
+  final int? awayPenaltyScore;
   final MatchStatus status;
   final String statusDescription; // '45'', 'HT', 'FT', '19:45' (Eps)
   final DateTime? startTime; // Esd
 
-  const MatchItem({
-    required this.id,
-    this.leagueName,
-    required this.homeTeam,
+  const MatchItem({required this.id, required this.homeTeam,
     required this.awayTeam,
+    this.leagueName,
+    this.roundInfo,
     this.homeScore,
     this.awayScore,
     this.homePenaltyScore,
@@ -31,18 +31,14 @@ class MatchItem extends Equatable { // bir maçın verileri
 
   bool get isLive => status == MatchStatus.live;
 
+  String get weekTitle => (roundInfo != null && roundInfo!.trim().isNotEmpty)
+      ? 'Week ${roundInfo!.trim()}'
+      : '';
+
   @override
   List<Object?> get props => [
-    id,
-    leagueName,
-    homeTeam,
-    awayTeam,
-    homeScore,
-    awayScore,
-    homePenaltyScore,
-    awayPenaltyScore,
-    status,
-    statusDescription,
-    startTime,
+    id, leagueName, roundInfo, homeTeam, awayTeam,
+    homeScore, awayScore, homePenaltyScore, awayPenaltyScore,
+    status, statusDescription, startTime,
   ];
 }
