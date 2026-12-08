@@ -10,64 +10,51 @@ class MatchScoreContainer extends StatelessWidget {
   final MatchItem match;
   final bool showDate;
 
-  const MatchScoreContainer({
-    super.key,
-    required this.match,
-    this.showDate = false,
-  });
+  const MatchScoreContainer({super.key, required this.match, this.showDate = false});
 
   @override
   Widget build(BuildContext context) {
-    final Color textColor = match.isLive ? AppColors.textSecondary : AppColors.textPrimary;
+    Color containerColor = Colors.red;
+    Color textColor = Colors.white;
+
+    if (match.isLive) {
+      containerColor = AppColors.accent;
+      textColor = AppColors.textSecondary;
+    } else if (match.status == MatchStatus.upcoming) {
+      containerColor = AppColors.lightGrey;
+      textColor = AppColors.textSecondary;
+    }
+
     final String? statusNote = MatchScoreHelper.formatStatusNote(match);
 
     if (match.status == MatchStatus.upcoming && showDate && match.startTime != null) {
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppColors.accent,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      return Container(padding: const .symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(color: containerColor, borderRadius: .circular(8),),
+        child: Column(mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              match.startTime!.toFormattedShortDate().toUpperCase(),
-              style: AppTypography.s10W400.copyWith(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.bold,
-                fontSize: 10,
-              ),
-            ),
+            Text(match.startTime!.toFormattedShortDate().toUpperCase(), style: AppTypography.s10W400.copyWith(color: textColor)),
             const SizedBox(height: 2),
-            Text(
-              match.startTime!.toFormattedTime(),
-              style: AppTypography.s14W400.copyWith(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            Text(match.startTime!.toFormattedTime(), style: AppTypography.s14W400.copyWith(color: textColor)),
           ],
         ),
       );
     }
 
     final String scoreText = MatchScoreHelper.formatScoreText(match, showDate: false);
+    final String? dateSubtitle = (showDate && match.startTime != null && match.status == MatchStatus.finished)
+        ? match.startTime!.toFormattedShortDate()
+        : statusNote;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: match.isLive ? AppColors.accent : Colors.red,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      padding: const .symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(color: containerColor, borderRadius: .circular(8)),
+      child: Column(mainAxisSize: MainAxisSize.min,
         children: [
-          Text(scoreText, style: AppTypography.s14W400.copyWith(color: textColor)),
-          if (statusNote != null && statusNote.isNotEmpty) ...[
+          if (dateSubtitle != null && dateSubtitle.isNotEmpty) ...[
+            Text(dateSubtitle.toUpperCase(), style: AppTypography.s10W400.copyWith(color: textColor)),
             const SizedBox(height: 2),
-            Text(statusNote, style: AppTypography.s10W400.copyWith(color: textColor)),
           ],
+          Text(scoreText, style: AppTypography.s14W400.copyWith(color: textColor)),
         ],
       ),
     );

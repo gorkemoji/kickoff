@@ -21,20 +21,24 @@ class ProbabilityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double cardHeight = (percentage * 2).toDouble();
+    final double computedHeight = (percentage * 0.55) + 22.0;
+    final double cardHeight = computedHeight.clamp(20.0, 75.0);
 
     return Container(height: cardHeight,
-      padding: const .only(bottom: 8),
-      decoration: BoxDecoration(color: color, borderRadius: .circular(16)),
-      child: Align(alignment: Alignment.bottomCenter,
-        child: Row(mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.baseline,
-          textBaseline: TextBaseline.alphabetic,
-          children: [
-            Text(percentageText, style: AppTypography.fS18W600.copyWith(color: textColor)),
-            const SizedBox(width: 4),
-            Text(labelText, style: AppTypography.fS12W600.copyWith(color: labelColor)),
-          ],
+      padding: const .symmetric(horizontal: 4, vertical: 4),
+      decoration: BoxDecoration(color: color, borderRadius: .circular(12),),
+      child: Center(
+        child: FittedBox(fit: BoxFit.scaleDown,
+          child: Row(mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(percentageText, style: AppTypography.fS12W600.copyWith(color: textColor)),
+              const SizedBox(width: 3),
+              Text(labelText,
+                style: AppTypography.fS12W600.copyWith(color: labelColor),
+              ),
+            ],
+          ),
         ),
       ),
     );
