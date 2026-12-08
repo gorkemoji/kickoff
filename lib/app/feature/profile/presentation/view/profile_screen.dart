@@ -1,9 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/profile/presentation/cubit/profile_cubit.dart';
+import 'package:kickoff/app/feature/profile/presentation/widget/favorite_teams_widget.dart';
+import 'package:kickoff/app/feature/profile/presentation/widget/profile_header_widget.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
+import 'package:kickoff/core/service/favorite_service.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_circle_button.dart';
+import 'package:kickoff/core/widget/base_header_widget.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
@@ -13,18 +20,48 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BaseScaffold(
-      appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
-        leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
-        actions: [
-          BaseCircleButton(onTap: () => context.read<AuthCubit>().logout(), bgColor: AppColors.darkGrey,
-            icon: PhosphorIcons.signOutBold, iconColor: Colors.red,
-          )
-        ],
-        actionsRightPadding: 20,
+    return BlocProvider(
+      create: (context) => ProfileCubit(sl<FavoriteService>()),
+      child: Builder(
+        builder: (context) {
+          return BaseScaffold(
+            appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
+              leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
+              actions: [
+                BaseCircleButton(bgColor: AppColors.darkGrey, icon: PhosphorIcons.signOutBold,
+                  onTap: () => context.read<AuthCubit>().logout(),
+                  iconColor: Colors.red, size: 40,
+                ),
+              ],
+              actionsRightPadding: 20,
+            ),
+            backgroundColor: AppColors.bgDark,
+            body: BlocBuilder<ProfileCubit, ProfileState>(
+              builder: (context, state) {
+                final email = state is ProfileLoaded ? state.email : '';
+                final favoriteTeams = state is ProfileLoaded ? state.favoriteTeams : <Map<String, dynamic>>[];
+
+                return SingleChildScrollView(
+                  padding: const .only(bottom: 100),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const BaseHeaderWidget(title: 'PROFILE').paddingSymmetric(horizontal: 16),
+                      const SizedBox(height: 16),
+                      ProfileHeaderWidget(email: email).paddingSymmetric(horizontal: 16),
+                      const SizedBox(height: 24),
+                      Text('Favorite Teams',
+                        style: AppTypography.s16W600.copyWith(color: AppColors.accent),
+                      ).paddingSymmetric(horizontal: 16),
+                      const SizedBox(height: 12),
+                      FavoriteTeamsWidget(favoriteTeams: favoriteTeams).paddingSymmetric(horizontal: 16),
+                    ],
+                  ),
+                );
+              },
+            ),
+          );
+        },
       ),
-      backgroundColor: AppColors.bgDark,
-      body: Column(),
     );
   }
 }

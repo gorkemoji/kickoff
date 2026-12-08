@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/incident_item.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/incident_type.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/lineup_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/statistic_item.dart';
@@ -10,6 +11,8 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_lineups_usecase.d
 import 'package:kickoff/app/feature/matches/domain/usecase/get_live_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
+import 'package:kickoff/core/service/live_activity_service.dart';
+import 'package:kickoff/core/service/notification_service.dart';
 
 part 'match_detail_state.dart';
 
@@ -19,10 +22,17 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
   final GetStatisticsUseCase _getStatisticsUseCase;
   final GetPastMatchesUseCase _getPastMatchesUseCase;
   final GetLiveMatchesUseCase _getLiveMatchesUseCase;
+  final LiveActivityService _liveActivityService;
+  final NotificationService _notificationService;
 
-  MatchDetailCubit(this._getIncidentsUseCase, this._getLineupsUseCase, this._getStatisticsUseCase,
+  MatchDetailCubit(
+    this._getIncidentsUseCase,
+    this._getLineupsUseCase,
+    this._getStatisticsUseCase,
     this._getPastMatchesUseCase,
     this._getLiveMatchesUseCase,
+    this._liveActivityService,
+    this._notificationService,
   ) : super(const MatchDetailInitial());
 
   Future<void> loadMatchDetail(String matchId, {MatchItem? initialMatch}) async {
@@ -59,7 +69,38 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
       emit(MatchDetailLoaded(match: currentMatch, incidents: incidents,
         lineups: lineups, statistics: statistics, pastMatches: pastMatches,
       ));
-    } catch (e) { emit(MatchDetailError(e.toString())); }
+    } catch (e) {
+      emit(MatchDetailError(e.toString()));
+    }
+  }
+
+  Future<bool> startLiveActivity(MatchItem match, {String leagueName = 'LEAGUE'}) async {
+    String? lastEventText;
+    if (state is MatchDetailLoaded) {
+      final loadedState = state as MatchDetailLoaded;
+      if (loadedState.incidents.isNotEmpty) {
+        final lastIncident = loadedState.incidents.last;
+        final min = "${lastIncident.minute}'";
+        switch (lastIncident.type) {
+          case IncidentType.goal:
+            final scoreText = lastIncident.score != null ? ' (${lastIncident.score})' : '';
+            lastEventText = "$min Goal: ${lastIncident.playerName}$scoreText";
+          case IncidentType.yellowCard: lastEventText = "$min Yellow Card: ${lastIncident.playerName}";
+          case IncidentType.redCard: lastEventText = "$min Red Card: ${lastIncident.playerName}";
+          case IncidentType.substitution: lastEventText = "$min Substitution: ${lastIncident.playerName}";
+          default: lastEventText = "$min Event: ${lastIncident.playerName}";
+        }
+      }
+    }
+
+    return await _liveActivityService.startMatchActivity(match, leagueName: leagueName,
+      lastEvent: lastEventText,
+    );
+  }
+
+  Future<bool> enableMatchNotification(MatchItem match) async {
+    final granted = await _notificationService.requestPermission();
+    return granted;
   }
 
   void changeTab(int tabIndex) {
