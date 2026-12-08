@@ -1,15 +1,15 @@
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
+import 'package:kickoff/core/extension/date_extension.dart';
 
 class MatchScoreHelper {
-  /// Maçın durumuna göre ekranda gösterilecek skor metnini üretir (Örn: "2 - 1", "19:45", "İptal", "2 - 2 (5 - 4)")
-  static String formatScoreText(MatchItem match) {
+  /// Maçın durumuna göre ekranda gösterilecek skor ve tarih/saat metnini üretir
+  static String formatScoreText(MatchItem match, {bool showDate = false}) {
     switch (match.status) {
       case MatchStatus.upcoming:
         if (match.startTime != null) {
-          final h = match.startTime!.hour.toString().padLeft(2, '0');
-          final m = match.startTime!.minute.toString().padLeft(2, '0');
-          return '$h:$m';
+          if (showDate) return match.startTime!.toFormattedDateTime(); // Örn: "29 Kas 18:00"
+          return match.startTime!.toFormattedTime(); // Örn: "18:00"
         }
         return match.statusDescription;
 

@@ -20,6 +20,7 @@ class StandingModel {
     for (final raw in teamList) {
       if (raw is Map<String, dynamic>) {
         final rnk = raw['rnk'] as int? ?? 0;
+        final tid = raw['Tid']?.toString() ?? raw['TID']?.toString() ?? '189';
         final tnm = raw['Tnm']?.toString() ?? raw['Snm']?.toString() ?? 'Team';
         final img = raw['Img']?.toString();
         final pld = raw['pld'] as int? ?? 0;
@@ -29,9 +30,11 @@ class StandingModel {
         final gd = raw['gd'] as int? ?? 0;
         final pts = raw['pts'] as int? ?? 0;
 
-        items.add(StandingItem(rank: rnk, teamName: tnm, teamLogo: img,
-          played: pld, win: win, draw: drw, loss: lst, goalDifference: gd, points: pts,
-        ));
+        items.add(
+          StandingItem(rank: rnk, teamId: tid, teamName: tnm, teamLogo: img, played: pld, win: win,
+            draw: drw, loss: lst, goalDifference: gd, points: pts,
+          ),
+        );
       }
     }
 

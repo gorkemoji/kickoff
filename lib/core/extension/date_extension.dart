@@ -12,6 +12,9 @@ extension DateTimeExtension on DateTime {
   // saati hh:mm şeklinde formatlar
   String toFormattedTime() => DateFormat('HH:mm').format(this);
 
+  // tarih ve saati birlikte formatlar (29 Kas 18:00)
+  String toFormattedDateTime({String locale = 'tr_TR'}) => DateFormat('d MMM HH:mm', locale).format(this);
+
   // tam tarih şeklinde formatlar (29 Kasım 2026)
   String toFormattedFullDate({String locale = 'tr_TR'}) => DateFormat('d MMMM yyyy', locale).format(this);
 

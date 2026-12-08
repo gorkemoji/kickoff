@@ -13,13 +13,8 @@ class LeagueFixturesTabWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (matches.isEmpty) return const BaseNotFoundWidget();
 
-    return ListView.builder(
-      padding: const EdgeInsets.only(top: 8, bottom: 8),
-      itemCount: matches.length,
-      itemBuilder: (context, index) => MatchCardWidget(
-        match: matches[index],
-        leagueName: leagueName,
-      ),
+    return ListView.builder(padding: const .only(top: 8, bottom: 8), itemCount: matches.length,
+      itemBuilder: (context, index) => MatchCardWidget(match: matches[index], leagueName: leagueName, showDate: true),
     );
   }
 }

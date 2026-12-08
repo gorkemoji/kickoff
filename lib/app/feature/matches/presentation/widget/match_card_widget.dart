@@ -10,8 +10,9 @@ import 'package:material_ui/material_ui.dart';
 class MatchCardWidget extends StatelessWidget {
   final MatchItem match;
   final String leagueName;
+  final bool showDate;
 
-  const MatchCardWidget({super.key, required this.match, this.leagueName = 'LEAGUE'});
+  const MatchCardWidget({super.key, required this.match, this.leagueName = 'LEAGUE', this.showDate = false});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +43,7 @@ class MatchCardWidget extends StatelessWidget {
                       child: Text(match.homeTeam.name, textAlign: TextAlign.end, style: AppTypography.s14W400, overflow: TextOverflow.ellipsis),
                     ),
                     const SizedBox(width: 12),
-                    MatchScoreContainer(match: match),
+                    MatchScoreContainer(match: match, showDate: showDate),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(match.awayTeam.name, textAlign: TextAlign.start, style: AppTypography.s14W400, overflow: TextOverflow.ellipsis),

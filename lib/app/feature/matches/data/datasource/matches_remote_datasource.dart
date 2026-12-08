@@ -54,7 +54,7 @@ class MatchRemoteDataSource {
 
   Future<Map<String, dynamic>> getPastMatches(String matchId) async {
     final response = await _client.dio.get(
-      '/matches/v2/get-past-matches',
+      '/matches/v2/get-h2h',
       queryParameters: {'Eid': matchId, 'Category': 'soccer'},
     );
     return response.data as Map<String, dynamic>;

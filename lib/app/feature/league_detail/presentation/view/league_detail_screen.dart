@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/league_detail/presentation/cubit/league_detail_cubit.dart';
 import 'package:kickoff/app/feature/league_detail/presentation/widget/league_fixtures_tab_widget.dart';
-import 'package:kickoff/app/feature/league_detail/presentation/widget/league_info_tab_widget.dart';
 import 'package:kickoff/app/feature/league_detail/presentation/widget/standings_tab_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_shimmer_widget.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
@@ -34,11 +33,7 @@ class LeagueDetailScreen extends StatelessWidget {
 
     return BlocProvider(
       create: (context) => sl<LeagueDetailCubit>()
-        ..loadLeagueDetail(
-          compId: group.stageId,
-          ccd: group.countryCode,
-          scd: group.stageCode,
-        ),
+        ..loadLeagueDetail(compId: group.stageId, ccd: group.countryCode, scd: group.stageCode),
       child: Builder(
         builder: (context) {
           return BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
@@ -62,16 +57,18 @@ class LeagueDetailScreen extends StatelessWidget {
                   builder: (context, state) {
                     final selectedIndex = state is LeagueDetailLoaded ? state.selectedTabIndex : 0;
 
-                    return SizedBox(width: double.infinity,
-                      child: LiquidGlassSegmented(segments: const ['Puan Durumu', 'Maçlar', 'Lig Bilgisi'], selectedIndex: selectedIndex,
+                    return SizedBox(
+                      width: double.infinity,
+                      child: LiquidGlassSegmented(
+                        segments: const ['Puan Durumu', 'Maçlar'], selectedIndex: selectedIndex,
                         onChanged: (index) => context.read<LeagueDetailCubit>().changeTab(index),
                         width: double.infinity, height: 48,
                         pillStyle: const LiquidGlassSegmentedPillStyle(glass: true, animated: true, duration: Duration(milliseconds: 280)),
                         labelStyle: const LiquidGlassSegmentedLabelStyle(selectedColor: Colors.white, unselectedColor: AppColors.textPrimary,),
                         segmentBuilder: (context, index, selected, color) {
-                          final title = const ['Puan Durumu', 'Maçlar', 'Lig Bilgisi'][index];
+                          final title = const ['Puan Durumu', 'Maçlar'][index];
                           return Text(title,
-                            style: AppTypography.s12W400.copyWith(color: selected ? Colors.white: AppColors.textPrimary),
+                            style: AppTypography.s12W400.copyWith(color: selected ? Colors.white : AppColors.textPrimary),
                           );
                         },
                       ),
@@ -86,7 +83,6 @@ class LeagueDetailScreen extends StatelessWidget {
                         LeagueDetailError(:final message) => BaseErrorWidget(error: message, color: AppColors.textPrimary,),
                         LeagueDetailLoaded(:final standings, :final selectedTabIndex) => switch (selectedTabIndex) {
                             1 => LeagueFixturesTabWidget(matches: group.matches, leagueName: group.leagueName),
-                            2 => LeagueInfoTabWidget(group: group),
                             _ => StandingsTabWidget(standings: standings),
                           },
                         _ => const SizedBox.shrink(),

@@ -14,8 +14,7 @@ class TeamMatchesListWidget extends StatelessWidget {
     if (matches.isEmpty) return const BaseNotFoundWidget();
 
     return ListView.builder(padding: const .only(bottom: 16), itemCount: matches.length,
-      itemBuilder: (context, index) => MatchCardWidget(
-        match: matches[index], leagueName: leagueName ?? 'LEAGUE',
+      itemBuilder: (context, index) => MatchCardWidget(match: matches[index], leagueName: leagueName ?? 'LEAGUE', showDate: true,
       ),
     );
   }

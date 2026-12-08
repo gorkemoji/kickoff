@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class StandingItem extends Equatable {
   final int rank;
+  final String teamId;
   final String teamName;
   final String? teamLogo;
   final int played;
@@ -13,6 +14,7 @@ class StandingItem extends Equatable {
 
   const StandingItem({
     required this.rank,
+    required this.teamId,
     required this.teamName,
     this.teamLogo,
     required this.played,
@@ -25,7 +27,7 @@ class StandingItem extends Equatable {
 
   @override
   List<Object?> get props => [
-    rank, teamName, teamLogo, played, win,
-    draw, loss, goalDifference, points,
+    rank, teamId, teamName, teamLogo, played,
+    win, draw, loss, goalDifference, points,
   ];
 }

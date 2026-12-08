@@ -14,9 +14,10 @@ class TeamFormWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: List.generate(5, (index) {
         final res = index < formList.length ? formList[index] : 'D';
-        Color dotColor = Colors.white.withValues(alpha: 0.25);
-        if (res == 'W') dotColor = Colors.white;
-        if (res == 'D') dotColor = AppColors.accent;
+        Color dotColor = Colors.white;
+        if (res == 'W') dotColor = AppColors.accent;
+        if (res == 'L') dotColor = Colors.red;
+        if (res == 'D') dotColor = Colors.white;
 
         return Container(width: 10, height: 10, margin: const .only(right: 2), decoration: BoxDecoration(color: dotColor));
       }),
