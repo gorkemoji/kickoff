@@ -1,4 +1,6 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -33,6 +35,23 @@ class AuthService {
   Future<void> reloadUser() async {
     final user = _auth.currentUser;
     if (user != null) await user.reload();
+  }
+
+  Future<void> deleteAccount() async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+
+    final uid = user.uid;
+
+    try {
+      final favoriteDocs = await FirebaseFirestore.instance.collection('users').doc(uid).collection('favorite_teams').get();
+
+      for (final doc in favoriteDocs.docs) { await doc.reference.delete(); }
+      await FirebaseFirestore.instance.collection('users').doc(uid).delete();
+    } catch (e) { debugPrint('Firestore user data deletion warning: $e'); }
+
+    try { await user.delete(); }
+    on FirebaseAuthException { rethrow; }
   }
 
   Future<void> signOut() async => await _auth.signOut();

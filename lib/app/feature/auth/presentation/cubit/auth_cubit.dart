@@ -56,9 +56,18 @@ class AuthCubit extends Cubit<AuthState> {
     emit(const AuthLoading());
     try {
       await _authService.sendPasswordResetEmail(email: email.trim());
-      emit(const AuthSuccess(
-        message: 'If an account exists for this email, a reset link has been sent.',
-      ));
+      emit(const AuthSuccess(message: 'If an account exists for this email, a reset link has been sent.'));
+    } catch (e) {
+      final appException = FirebaseExceptionMapper.map(e);
+      emit(AuthError(appException.message));
+    }
+  }
+
+  Future<void> deleteAccount() async {
+    emit(const AuthLoading());
+    try {
+      await _authService.deleteAccount();
+      emit(const Unauthenticated());
     } catch (e) {
       final appException = FirebaseExceptionMapper.map(e);
       emit(AuthError(appException.message));

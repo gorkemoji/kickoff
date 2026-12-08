@@ -22,6 +22,10 @@ class FirebaseExceptionMapper {
           return const AppException('Too many unsuccessful attempts. Please try again later.', code: 'too-many-requests');
         case 'network-request-failed':
           return const AppException('Network error. Please check your internet connection.', code: 'network-request-failed');
+        case 'requires-recent-login':
+          return const AppException('Account deletion requires you to re-login for security reasons. Please login again.',
+            code: 'requires-recent-login',
+          );
         default:
           return AppException(error.message ?? 'An authentication error occurred.', code: error.code);
       }

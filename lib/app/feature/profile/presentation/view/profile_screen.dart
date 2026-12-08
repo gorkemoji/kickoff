@@ -8,7 +8,9 @@ import 'package:kickoff/core/constant/app_colors.dart';
 import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/service/favorite_service.dart';
+import 'package:kickoff/core/util/dialog_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
+import 'package:kickoff/core/widget/base_button.dart';
 import 'package:kickoff/core/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_header_widget.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
@@ -28,9 +30,13 @@ class ProfileScreen extends StatelessWidget {
             appBar: BaseAppBar(backgroundColor: Colors.transparent, leadingWidth: 72,
               leading: Image.asset('assets/images/app_icon.png', fit: BoxFit.contain).paddingOnly(left: 16),
               actions: [
-                BaseCircleButton(bgColor: AppColors.darkGrey, icon: PhosphorIcons.signOutBold,
-                  onTap: () => context.read<AuthCubit>().logout(),
+                BaseCircleButton(bgColor: AppColors.darkGrey, icon: PhosphorIcons.trash,
+                  onTap: () => DialogUtil.showDeleteAccountDialog(context, onConfirm: () => context.read<AuthCubit>().deleteAccount()),
                   iconColor: Colors.red, size: 40,
+                ),
+                const SizedBox(width: 8,),
+                BaseCircleButton(bgColor: AppColors.darkGrey, icon: PhosphorIcons.signOutBold,
+                  onTap: () => context.read<AuthCubit>().logout(), iconColor: Colors.red, size: 40,
                 ),
               ],
               actionsRightPadding: 20,
@@ -41,17 +47,14 @@ class ProfileScreen extends StatelessWidget {
                 final email = state is ProfileLoaded ? state.email : '';
                 final favoriteTeams = state is ProfileLoaded ? state.favoriteTeams : <Map<String, dynamic>>[];
 
-                return SingleChildScrollView(
-                  padding: const .only(bottom: 100),
+                return SingleChildScrollView(padding: const .only(bottom: 120),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const BaseHeaderWidget(title: 'PROFILE').paddingSymmetric(horizontal: 16),
                       const SizedBox(height: 16),
                       ProfileHeaderWidget(email: email).paddingSymmetric(horizontal: 16),
                       const SizedBox(height: 24),
-                      Text('Favorite Teams',
-                        style: AppTypography.s16W600.copyWith(color: AppColors.accent),
-                      ).paddingSymmetric(horizontal: 16),
+                      Text('Favorite Teams', style: AppTypography.s16W600.copyWith(color: AppColors.accent),).paddingSymmetric(horizontal: 16),
                       const SizedBox(height: 12),
                       FavoriteTeamsWidget(favoriteTeams: favoriteTeams).paddingSymmetric(horizontal: 16),
                     ],
