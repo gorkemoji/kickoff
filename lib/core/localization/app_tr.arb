@@ -5,7 +5,6 @@
   "profile": "Profil",
   "matches": "Maçlar",
   "league": "Lig",
-
   "welcomeBack": "Tekrar Hoş Geldiniz!",
   "signInDescription": "Favori maçlarınıza ve takımlarınıza erişmek için giriş yapın.",
   "createAccount": "Hesap Oluştur",
@@ -91,5 +90,23 @@
 
   "noDataAvailable": "Veri bulunamadı.",
   "unexpectedError": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
-  "networkError": "Şebeke hatası. Lütfen internet bağlantınızı kontrol edin."
+  "networkError": "Şebeke hatası. Lütfen internet bağlantınızı kontrol edin.",
+  "registerSuccess": "Kayıt başarılı!",
+  "loginSuccess": "Giriş başarılı!",
+  "password_confirm": "Lütfen şifrenizi onaylayın",
+  "password_not_match": "Şifreler uyuşmuyor",
+
+  "fillAllFields": "Lütfen tüm alanları doldurun.",
+  "passwordsDontMatch": "Şifreler uyuşmuyor.",
+  "loginFailed": "Giriş yapılamadı. Lütfen tekrar deneyin.",
+  "registrationFailed": "Kayıt oluşturulurken bir hata oluştu.",
+  "enterEmail": "Lütfen e-posta adresinizi girin.",
+  "userNotFound": "Bu e-posta adresiyle eşleşen hesap bulunamadı.",
+  "wrongPassword": "E-posta veya şifre hatalı. Lütfen tekrar deneyin.",
+  "emailInUse": "Bu e-posta adresi zaten kullanımda.",
+  "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+  "weakPassword": "Şifre en az 6 karakter olmalıdır.",
+  "tooManyRequests": "Çok fazla başarısız deneme. Lütfen daha sonra deneyin.",
+  "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor.",
+  "send": "Gönder"
 }

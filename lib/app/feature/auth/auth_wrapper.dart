@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
-import 'package:kickoff/app/feature/auth/register/presentation/register_screen.dart';
+import 'package:kickoff/app/feature/auth/register/presentation/view/register_view.dart';
 import 'package:kickoff/app/feature/home/presentation/view/home_screen.dart';
 import 'package:kickoff/core/constant/app_assets.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
@@ -18,7 +18,7 @@ class AuthWrapper extends StatelessWidget {
       buildWhen: (previous, current) => current is Authenticated || current is Unauthenticated || current is AuthInitial,
       builder: (context, state) {
         if (state is Authenticated) return const HomeScreen();
-        if (state is Unauthenticated) return const RegisterScreen();
+        if (state is Unauthenticated) return const RegisterView();
 
         return BaseScaffold(backgroundColor: AppColors.bgDark,
           body: Center(

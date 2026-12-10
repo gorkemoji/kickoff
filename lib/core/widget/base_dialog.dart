@@ -1,4 +1,7 @@
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_sizes.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,18 +34,17 @@ class BaseDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: bgColor,
-      shape: RoundedRectangleBorder(borderRadius: .circular(16)),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      shape: RoundedRectangleBorder(borderRadius: AppBorderRadius.medium.radius),
+      child: Column(mainAxisSize: .min,
         children: [
-          Icon(icon, color: iconColor, size: 60),
-          const SizedBox(height: 16),
+          Icon(icon, color: iconColor, size: AppSizes.displayMedium.value),
+          AppSpacing.md.vertical,
           Text(title, textAlign: TextAlign.center, style: AppTypography.s24W800.copyWith(color: titleColor)),
           if (description != null) ...[
-            const SizedBox(height: 12),
+            AppSpacing.md.vertical,
             Text(description!, style: AppTypography.s14W400, textAlign: TextAlign.center),
           ],
-          const SizedBox(height: 16),
+          AppSpacing.md.vertical,
           BaseButton(color: buttonColor, onTap: onButtonTap, icon: Icons.refresh_rounded,
             iconColor: Colors.white,
             title: buttonTitle,

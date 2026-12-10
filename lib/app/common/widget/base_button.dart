@@ -1,3 +1,4 @@
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseButton extends StatelessWidget {
@@ -12,11 +13,12 @@ class BaseButton extends StatelessWidget {
   final double? elevation;
   final bool isLoading;
 
-  const BaseButton({super.key, required this.onTap, required this.color,
+  const BaseButton({super.key, required this.onTap,
+    this.color = AppColors.accent,
     this.icon,
     this.iconColor,
     this.title,
-    this.titleColor,
+    this.titleColor = Colors.black,
     this.borderColor,
     this.borderRadius = 24,
     this.elevation,

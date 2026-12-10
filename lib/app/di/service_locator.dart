@@ -1,5 +1,8 @@
 import 'package:get_it/get_it.dart';
+import 'package:kickoff/app/feature/auth/login/presentation/cubit/login_cubit.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/auth/register/presentation/cubit/register_cubit.dart';
+import 'package:kickoff/app/feature/auth/reset_password/presentation/cubit/reset_password_cubit.dart';
 import 'package:kickoff/app/common/cubit/locale_cubit.dart';
 import 'package:kickoff/app/feature/dashboard/data/datasource/dashboard_news_mock_datasource.dart';
 import 'package:kickoff/app/feature/dashboard/data/datasource/dashboard_news_remote_datasource.dart';
@@ -146,4 +149,7 @@ Future<void> initDependencies() async {
 
   // Auth
   sl.registerLazySingleton<AuthCubit>(() => AuthCubit(sl<AuthService>()));
+  sl.registerFactory<LoginCubit>(() => LoginCubit(sl<AuthService>()));
+  sl.registerFactory<RegisterCubit>(() => RegisterCubit(sl<AuthService>()));
+  sl.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(sl<AuthService>()));
 }

@@ -20,49 +20,6 @@ class AuthCubit extends Cubit<AuthState> {
     });
   }
 
-  Future<void> login({required String email, required String password}) async {
-    emit(const AuthLoading());
-    try {
-      final credential = await _authService.signInWithEmailAndPassword(email: email.trim(), password: password.trim());
-      if (credential?.user != null) { emit(Authenticated(credential!.user!)); }
-      else {
-        final user = _authService.currentUser;
-        if (user != null) { emit(Authenticated(user)); }
-        else { emit(const Unauthenticated()); }
-      }
-    } catch (e) {
-      final appException = FirebaseExceptionMapper.map(e);
-      emit(AuthError(appException.message));
-    }
-  }
-
-  Future<void> register({required String email, required String password}) async {
-    emit(const AuthLoading());
-    try {
-      final credential = await _authService.createUserWithEmailAndPassword(email: email.trim(), password: password.trim());
-      if (credential?.user != null) { emit(Authenticated(credential!.user!)); }
-      else {
-        final user = _authService.currentUser;
-        if (user != null) { emit(Authenticated(user)); }
-        else { emit(const Unauthenticated()); }
-      }
-    } catch (e) {
-      final appException = FirebaseExceptionMapper.map(e);
-      emit(AuthError(appException.message));
-    }
-  }
-
-  Future<void> sendPasswordReset({required String email}) async {
-    emit(const AuthLoading());
-    try {
-      await _authService.sendPasswordResetEmail(email: email.trim());
-      emit(const AuthSuccess(message: 'If an account exists for this email, a reset link has been sent.'));
-    } catch (e) {
-      final appException = FirebaseExceptionMapper.map(e);
-      emit(AuthError(appException.message));
-    }
-  }
-
   Future<void> deleteAccount() async {
     emit(const AuthLoading());
     try {

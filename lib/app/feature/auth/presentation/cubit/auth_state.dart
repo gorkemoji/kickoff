@@ -9,28 +9,30 @@ abstract class AuthState extends Equatable {
 
 class AuthInitial extends AuthState { const AuthInitial(); }
 class AuthLoading extends AuthState { const AuthLoading(); }
+class Unauthenticated extends AuthState { const Unauthenticated(); }
 
 class Authenticated extends AuthState {
   final User user;
+
   const Authenticated(this.user);
 
   @override
   List<Object?> get props => [user];
 }
 
-class Unauthenticated extends AuthState { const Unauthenticated(); }
+class AuthError extends AuthState {
+  final String message;
 
-class AuthSuccess extends AuthState {
-  final String? message;
-  const AuthSuccess({this.message});
+  const AuthError(this.message);
 
   @override
   List<Object?> get props => [message];
 }
 
-class AuthError extends AuthState {
-  final String message;
-  const AuthError(this.message);
+class AuthSuccess extends AuthState {
+  final String? message;
+
+  const AuthSuccess({this.message});
 
   @override
   List<Object?> get props => [message];

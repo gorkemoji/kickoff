@@ -5,7 +5,6 @@
   "profile": "Profile",
   "matches": "Matches",
   "league": "League",
-
   "welcomeBack": "Welcome Back!",
   "signInDescription": "Sign in to access your favorite matches and teams.",
   "createAccount": "Create Account",
@@ -23,11 +22,9 @@
   "onboardingSubtitle": "Track matches and live scores for your favorite teams instantly with lock screen Live Activities.",
   "getStarted": "Get Started",
   "passwordResetSent": "If an account exists for this email, a reset link has been sent.",
-
   "popularLeagues": "Popular Leagues",
   "seeAll": "See All ➔",
   "liveNow": "LIVE NOW",
-
   "filterAll": "All",
   "filterLive": "Live",
   "filterFinished": "Finished",
@@ -66,7 +63,6 @@
   "statFouls": "Fouls",
   "trackLive": "Live Activity",
   "getNotifications": "Get Notifications",
-
   "standings": "Standings",
   "fixtures": "Fixtures",
   "tablePlayed": "P",
@@ -122,5 +118,23 @@
 
   "noDataAvailable": "No data available.",
   "unexpectedError": "An unexpected error occurred. Please try again.",
-  "networkError": "Network error. Please check your internet connection."
+  "networkError": "Network error. Please check your internet connection.",
+  "registerSuccess": "Register successful!",
+  "loginSuccess": "Login successful!",
+  "password_confirm": "Please confirm your password",
+  "password_not_match": "Passwords do not match",
+
+  "fillAllFields": "Please fill in all fields.",
+  "passwordsDontMatch": "Passwords do not match.",
+  "loginFailed": "Failed to sign in. Please try again.",
+  "registrationFailed": "An error occurred during registration.",
+  "enterEmail": "Please enter your email address.",
+  "userNotFound": "No account found with this email address.",
+  "wrongPassword": "Incorrect email or password. Please try again.",
+  "emailInUse": "An account already exists with this email address.",
+  "invalidEmail": "Please enter a valid email address.",
+  "weakPassword": "Password should be at least 6 characters long.",
+  "tooManyRequests": "Too many unsuccessful attempts. Please try again later.",
+  "requiresRecentLogin": "Account deletion requires you to re-login for security reasons. Please login again.",
+  "send": "Send"
 }
