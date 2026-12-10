@@ -1,3 +1,4 @@
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/email_extension.dart';
 import 'package:kickoff/core/widget/base_textfield.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,8 +22,8 @@ class BaseEmailTextField extends StatelessWidget {
       prefixIcon: Icons.email_outlined,
       keyboardType: TextInputType.emailAddress,
       validator: (value) {
-        if (value == null || value.trim().isEmpty) return 'Please enter your email';
-        if (!value.trim().isValidEmail()) return 'Please enter a valid email address';
+        if (value == null || value.trim().isEmpty) return context.locale.enterEmail;
+        if (!value.trim().isValidEmail()) return context.locale.invalidEmail;
         return null;
       },
     );

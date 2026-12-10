@@ -1,3 +1,4 @@
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/widget/base_textfield.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,8 +30,8 @@ class BasePasswordTextField extends StatelessWidget {
         icon: Icon(isObscure ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: Colors.grey),
       ),
       validator: validator ?? (value) {
-        if (value == null || value.trim().isEmpty) return 'Please enter your password';
-        if (value.trim().length < 6) return 'Password must be at least 6 characters long';
+        if (value == null || value.trim().isEmpty) return context.locale.invalidPassword;
+        if (value.trim().length < 6) return context.locale.weakPassword;
         return null;
       },
     );

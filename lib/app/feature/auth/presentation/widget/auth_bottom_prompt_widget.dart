@@ -15,7 +15,7 @@ class AuthBottomPromptWidget extends StatelessWidget {
       children: [
         Text(promptText, style: AppTypography.s14W400),
         GestureDetector(onTap: onTap,
-          child: Text(actionText, style: AppTypography.s14W400.copyWith(color: AppColors.accent)),
+          child: Text(" $actionText", style: AppTypography.s14W400.copyWith(color: AppColors.accent)),
         ),
       ],
     );

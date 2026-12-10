@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/app/common/widget/base_email_textfield.dart';
 import 'package:kickoff/app/common/widget/base_password_textfield.dart';
@@ -7,6 +8,7 @@ import 'package:kickoff/app/feature/auth/presentation/widget/auth_bottom_prompt_
 import 'package:kickoff/app/feature/auth/presentation/widget/auth_header_widget.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/cubit/register_cubit.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_ratios.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
@@ -81,7 +83,7 @@ class RegisterBody extends StatelessWidget {
               onTap: () => NavigatorUtil.push(context, const LoginView()),
             ),
           ],
-        ).paddingAll(AppSpacing.xl.value),
+        ).paddingSymmetric(horizontal: AppSpacing.sm.value),
       ),
     );
   }

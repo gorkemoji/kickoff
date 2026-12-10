@@ -55,7 +55,7 @@ class LoginBody extends StatelessWidget {
                 ),
               ),
             ),
-            AppSpacing.xl.vertical,
+            AppSpacing.sm.vertical,
             BlocBuilder<LoginCubit, LoginState>(
               builder: (context, state) {
                 return SizedBox(width: .infinity,
@@ -75,10 +75,10 @@ class LoginBody extends StatelessWidget {
             AppSpacing.xl.vertical,
             AuthBottomPromptWidget(promptText: context.locale.dontHaveAccount,
               actionText: context.locale.signUp,
-              onTap: () => NavigatorUtil.push(context, const RegisterView()),
+              onTap: () => Navigator.pop(context),
             ),
           ],
-        ).paddingAll(AppSpacing.xl.value),
+        ).paddingAll(AppSpacing.sm.value),
       ),
     );
   }

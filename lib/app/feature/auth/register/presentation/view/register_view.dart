@@ -23,6 +23,7 @@ class RegisterView extends StatelessWidget with MapMixin {
             switch (state) {
               case RegisterSuccess():
                 SnackBarUtil.showSuccess(context, context.locale.registerSuccess);
+                Navigator.of(context).popUntil((route) => route.isFirst);
               case RegisterError(:final errorCode):
                 SnackBarUtil.showError(context, mapCodeToMessage(context, errorCode));
             }

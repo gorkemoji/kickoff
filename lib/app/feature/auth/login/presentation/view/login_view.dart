@@ -24,6 +24,7 @@ class LoginView extends StatelessWidget with MapMixin {
             switch (state) {
               case LoginSuccess():
                 SnackBarUtil.showSuccess(context, context.locale.loginSuccess);
+                Navigator.of(context).popUntil((route) => route.isFirst);
               case LoginError(:final errorCode):
                 SnackBarUtil.showError(context, mapCodeToMessage(context, errorCode));
             }
