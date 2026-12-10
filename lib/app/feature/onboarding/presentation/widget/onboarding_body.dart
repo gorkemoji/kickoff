@@ -15,7 +15,7 @@ class OnboardingBody extends StatelessWidget {
           child: Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(begin: .topCenter, end: .bottomCenter,
-                colors: [Colors.black87, Colors.black54, Colors.transparent],
+                colors: [Colors.transparent, Colors.black45, Colors.black87],
                 stops: [0.0, 0.5, 1.0],
               ),
             ),
@@ -24,7 +24,7 @@ class OnboardingBody extends StatelessWidget {
         Align(alignment: .bottomCenter,
           child: IgnorePointer(
             child: LiquidGlassScrollEdge(edge: .bottom,
-              height: MediaQueryUtil.getDeviceHeight(context) * AppRatios.mdSm.value,
+              height: MediaQueryUtil.getDeviceHeight(context) * AppRatios.md.value,
             ),
           ),
         ),

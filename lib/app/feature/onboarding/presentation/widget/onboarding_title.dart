@@ -17,10 +17,10 @@ class OnboardingTitle extends StatelessWidget {
     return SafeArea(
       child: Column(mainAxisAlignment: .end, crossAxisAlignment: .start,
         children: [
-          Text(context.locale.onboardingTitle, textAlign: .start, style: AppTypography.s24W800),
+          Text(context.locale.onboardingTitle, textAlign: .start, style: AppTypography.s32WBold),
           AppSpacing.md.vertical,
-          Text(context.locale.onboardingSubtitle, textAlign: .start, style: AppTypography.s14W400),
-          AppSpacing.xxl.vertical,
+          Text(context.locale.onboardingSubtitle, textAlign: .start, style: AppTypography.s16W600),
+          AppSpacing.xl.vertical,
           SizedBox(width: .infinity,
             child: BaseButton(color: AppColors.accent, titleColor: Colors.black,
               borderRadius: AppBorderRadius.medium.value, title: context.locale.getStarted,
