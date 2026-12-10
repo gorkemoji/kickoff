@@ -1,14 +1,17 @@
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseCircleButton extends StatelessWidget {
   final VoidCallback onTap;
-  final Color bgColor;
+  final Color? bgColor;
   final IconData icon;
-  final Color iconColor;
+  final Color? iconColor;
   final double size;
 
-  const BaseCircleButton({super.key, required this.onTap, required this.bgColor,
-    required this.icon, required this.iconColor, this.size = 40,
+  const BaseCircleButton({super.key, required this.onTap,
+    this.bgColor = AppColors.darkGrey,
+    required this.icon, this.size = 40,
+    this.iconColor = AppColors.textPrimary,
   });
 
   @override

@@ -137,5 +137,10 @@
   "weakPassword": "Password should be at least 6 characters long.",
   "tooManyRequests": "Too many unsuccessful attempts. Please try again later.",
   "requiresRecentLogin": "Account deletion requires you to re-login for security reasons. Please login again.",
-  "send": "Send"
+  "send": "Send",
+  "explore": "Explore",
+  "home": "Home",
+  "matches": "Matches",
+  "profile": "Profile",
+  "latestNews": "Latest News"
 }

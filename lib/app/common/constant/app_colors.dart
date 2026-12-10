@@ -7,7 +7,7 @@ class AppColors {
   static const Color bgDark = Colors.black;
   static const Color bgLight = Colors.black;
 
-  static Color darkGrey = Colors.grey.shade900;
+  static const Color darkGrey = Color(0xFF303030);
   static Color lightGrey = Colors.grey.shade200;
 
   // Text colors

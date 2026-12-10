@@ -13,6 +13,7 @@ import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimm
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
 import 'package:kickoff/core/constant/app_assets.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
@@ -54,7 +55,9 @@ class _MatchListScreenState extends State<MatchListScreen> with WidgetsBindingOb
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const BaseHeaderWidget(title: 'MATCHES'),
+                BaseHeaderWidget(title: context.locale.explore,
+                  subtitle: context.locale.matches
+                ),
                 FilterSegmentWidget(onFilterChanged: (filter) => onSelectFilter(context, filter)),
                 BlocSelector<MatchCubit, MatchState, bool>(
                   selector: (state) => state is MatchLoaded && state.filter == MatchFilter.live,

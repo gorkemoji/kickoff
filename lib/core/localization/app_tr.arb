@@ -109,5 +109,10 @@
   "weakPassword": "Şifre en az 6 karakter olmalıdır.",
   "tooManyRequests": "Çok fazla başarısız deneme. Lütfen daha sonra deneyin.",
   "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor.",
-  "send": "Gönder"
-}
+  "send": "Gönder",
+  "explore": "Keşfet",
+  "home": "Ana Sayfa",
+  "matches": "Maçlar",
+  "profile": "Profil",
+  "latestNews": "Son Haberler"
+  }

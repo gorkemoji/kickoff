@@ -19,8 +19,8 @@ class TeamDetailHeaderWidget extends StatelessWidget {
       children: [
         Expanded(
           child: BaseHeaderWidget(
-            subtitle: country.isNotEmpty ? country : 'Explore',
-            title: teamName,
+            title: country.isNotEmpty ? country : 'Explore',
+            subtitle: teamName,
           ),
         ),
         if (fullLogoUrl.isNotEmpty) ...[

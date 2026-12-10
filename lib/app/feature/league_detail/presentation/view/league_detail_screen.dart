@@ -9,6 +9,7 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/app/common/widget/base_circle_button.dart';
@@ -44,7 +45,9 @@ class LeagueDetailScreen extends StatelessWidget {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(child: BaseHeaderWidget(title: group.leagueName)),
+                    Expanded(child: BaseHeaderWidget(title: context.locale.explore,
+                        subtitle: group.leagueName)
+                    ),
                     if (fullBadgeUrl.isNotEmpty) ...[
                       BaseNetworkImage(fullBadgeUrl, width: 44, height: 44, fit: BoxFit.contain),
                     ],

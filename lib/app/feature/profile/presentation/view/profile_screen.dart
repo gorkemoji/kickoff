@@ -9,6 +9,7 @@ import 'package:kickoff/app/feature/profile/presentation/widget/profile_header_w
 import 'package:kickoff/core/constant/app_assets.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/service/favorite_service.dart';
 import 'package:kickoff/core/util/dialog_util.dart';
@@ -68,7 +69,7 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const BaseHeaderWidget(title: 'PROFILE').paddingSymmetric(horizontal: 16),
+                      BaseHeaderWidget(subtitle: context.locale.profile, title: '',).paddingSymmetric(horizontal: 16),
                       const SizedBox(height: 16),
                       ProfileHeaderWidget(email: email).paddingSymmetric(horizontal: 16),
                       const SizedBox(height: 24),

@@ -1,4 +1,4 @@
-import 'package:kickoff/app/feature/dashboard/presentation/view/dashboard_screen.dart';
+import 'package:kickoff/app/feature/dashboard/presentation/view/dashboard_view.dart';
 import 'package:kickoff/app/feature/home/presentation/mixin/home_mixin.dart';
 import 'package:kickoff/app/feature/matches/presentation/view/match_list_screen.dart';
 import 'package:kickoff/app/feature/profile/presentation/view/profile_screen.dart';
@@ -18,7 +18,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with HomeMixin {
   final List<Widget> _tabs = [
-    const DashboardScreen(),
+    const DashboardView(),
     const MatchListScreen(),
     const ProfileScreen(),
   ];

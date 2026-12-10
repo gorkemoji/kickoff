@@ -5,14 +5,14 @@ class BaseHeaderWidget extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const BaseHeaderWidget({super.key, required this.title, this.subtitle = 'Explore'});
+  const BaseHeaderWidget({super.key, required this.title, required this.subtitle});
 
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(subtitle, style: AppTypography.s24W800),
-        Text(title.toUpperCase(), style: AppTypography.fS36W600.copyWith(color: Colors.white), overflow: TextOverflow.ellipsis,),
+        Text(title, style: AppTypography.s24W800),
+        Text(subtitle.toUpperCase(), style: AppTypography.fS36W600.copyWith(color: Colors.white), overflow: TextOverflow.ellipsis,),
       ],
     );
   }
