@@ -21,11 +21,11 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.textStyle,
     this.actions,
     this.leading,
-    this.leadingWidth,
+    this.leadingWidth = 72,
     this.backgroundColor = Colors.transparent,
     this.iconColor,
     this.systemOverlayStyle,
-    this.actionsRightPadding = 8,
+    this.actionsRightPadding = 16,
   });
 
   @override

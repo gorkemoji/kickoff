@@ -1,6 +1,9 @@
 import 'package:kickoff/app/feature/auth/auth_wrapper.dart';
 import 'package:kickoff/core/constant/app_assets.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_ratios.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/constant/app_typography.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
@@ -19,74 +22,51 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      backgroundColor: AppColors.bgDark,
+      backgroundImage: const DecorationImage(image: AssetImage(AppAssets.onboardingImage), fit: BoxFit.cover),
       extendBodyBehindAppBar: true,
-      appBar: BaseAppBar(
-        backgroundColor: Colors.transparent,
-        leadingWidth: 72,
-        leading: Image.asset(AppAssets.appIcon, fit: BoxFit.contain).paddingOnly(left: 16),
-        actions: const [
-          LanguageSwitchWidget(),
-        ],
-        actionsRightPadding: 16,
+      appBar: BaseAppBar(actions: const [LanguageSwitchWidget()],
+        leading: Image.asset(AppAssets.appIcon, fit: BoxFit.contain).paddingOnly(left: AppSpacing.md.value),
       ),
       body: Stack(
         children: [
-          Positioned.fill(child: Image.asset(AppAssets.onboardingImage, fit: BoxFit.cover)),
           Positioned.fill(
             child: Container(
               decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black,
-                    Colors.black87,
-                    Colors.black54,
-                    Colors.transparent,
-                  ],
-                  stops: [0.0, 0.25, 0.75, 1.0],
+                gradient: LinearGradient(begin: .topCenter, end: .bottomCenter,
+                  colors: [Colors.black87, Colors.black54, Colors.transparent],
+                  stops: [0.0, 0.5, 1.0],
                 ),
               ),
             ),
           ),
           Align(
-            alignment: .bottomCenter,
+            alignment: Alignment.bottomCenter,
             child: IgnorePointer(
-              child: LiquidGlassScrollEdge(
-                edge: .bottom,
-                height: MediaQueryUtil.getDeviceHeight(context) * 0.35,
+              child: LiquidGlassScrollEdge(edge: .bottom,
+                height: MediaQueryUtil.getDeviceHeight(context) * AppRatios.mdSm.value,
               ),
             ),
           ),
           Positioned.fill(
             child: SafeArea(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Column(mainAxisAlignment: .end, crossAxisAlignment: .start,
                 children: [
-                  Text(context.locale.onboardingTitle, textAlign: TextAlign.start, style: AppTypography.s24W800),
-                  const SizedBox(height: 12),
-                  Text(context.locale.onboardingSubtitle,
-                    textAlign: TextAlign.start,
+                  Text(context.locale.onboardingTitle, textAlign: .start,
+                    style: AppTypography.s24W800,
+                  ),
+                  AppSpacing.md.vertical,
+                  Text(context.locale.onboardingSubtitle, textAlign: .start,
                     style: AppTypography.s14W400,
                   ),
-                  const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    child: BaseButton(
-                      color: AppColors.accent,
-                      titleColor: Colors.black,
-                      enableGlow: true,
-                      shadowColor: AppColors.accent,
-                      borderRadius: 16,
-                      title: context.locale.getStarted,
+                  AppSpacing.xxl.vertical,
+                  SizedBox(width: .infinity,
+                    child: BaseButton(color: AppColors.accent, titleColor: Colors.black,
+                      borderRadius: AppBorderRadius.medium.value, title: context.locale.getStarted,
                       onTap: () => NavigatorUtil.pushReplacementCircularReveal(context, const AuthWrapper()),
                     ),
                   ),
-                  const SizedBox(height: 20),
                 ],
-              ).paddingSymmetric(horizontal: 20),
+              ).paddingSymmetric(horizontal: AppSpacing.xl.value),
             ),
           ),
         ],
