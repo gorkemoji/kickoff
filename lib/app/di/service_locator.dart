@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
+import 'package:kickoff/app/feature/common/cubit/locale_cubit.dart';
 import 'package:kickoff/app/feature/dashboard/data/datasource/dashboard_news_mock_datasource.dart';
 import 'package:kickoff/app/feature/dashboard/data/datasource/dashboard_news_remote_datasource.dart';
 import 'package:kickoff/app/feature/dashboard/data/repository/dashboard_news_repository_impl.dart';
@@ -37,6 +38,7 @@ import 'package:kickoff/core/network/dio_client.dart';
 import 'package:kickoff/core/service/auth_service.dart';
 import 'package:kickoff/core/service/favorite_service.dart';
 import 'package:kickoff/core/service/live_activity_service.dart';
+import 'package:kickoff/core/service/locale_service.dart';
 import 'package:kickoff/core/service/notification_service.dart';
 
 final sl = GetIt.instance;
@@ -48,6 +50,8 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<LiveActivityService>(() => LiveActivityService());
   sl.registerLazySingleton<FavoriteService>(() => FavoriteService());
   sl.registerLazySingleton<NotificationService>(() => NotificationService());
+  sl.registerLazySingleton<LocaleService>(() => LocaleService());
+  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl<LocaleService>()));
 
   // Matches
   sl.registerLazySingleton<MatchesLocalDataSource>(() => MatchLocalDataSourceImpl());

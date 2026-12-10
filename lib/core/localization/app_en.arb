@@ -1,0 +1,126 @@
+{
+  "@@locale": "en",
+  "appTitle": "Kickoff",
+  "home": "Home",
+  "profile": "Profile",
+  "matches": "Matches",
+  "league": "League",
+
+  "welcomeBack": "Welcome Back!",
+  "signInDescription": "Sign in to access your favorite matches and teams.",
+  "createAccount": "Create Account",
+  "signUpDescription": "Sign up to get started with Kickoff.",
+  "email": "Email",
+  "emailHint": "Enter your email",
+  "password": "Password",
+  "passwordHint": "Enter your password",
+  "signIn": "Sign In",
+  "signUp": "Sign Up",
+  "forgotPassword": "Forgot Password?",
+  "dontHaveAccount": "Don't have an account? Sign Up",
+  "alreadyHaveAccount": "Already have an account? Sign In",
+  "onboardingTitle": "Live Scores &\nDetailed Match Tracking",
+  "onboardingSubtitle": "Track matches and live scores for your favorite teams instantly with lock screen Live Activities.",
+  "getStarted": "Get Started",
+  "passwordResetSent": "If an account exists for this email, a reset link has been sent.",
+
+  "popularLeagues": "Popular Leagues",
+  "seeAll": "See All ➔",
+  "liveNow": "LIVE NOW",
+
+  "filterAll": "All",
+  "filterLive": "Live",
+  "filterFinished": "Finished",
+  "statusLive": "LIVE",
+  "statusUpcoming": "NS",
+  "statusPostponed": "Postponed",
+  "statusCanceled": "Canceled",
+  "statusExtraTime": "Extra Time",
+  "statusPenalties": "Penalties",
+  "statusWalkover": "Walkover",
+  "weekTitle": "Week {week}",
+  "@weekTitle": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+
+  "tabIncidents": "Incidents",
+  "tabLineups": "Lineups",
+  "tabStatistics": "Statistics",
+  "pastGames": "Past Games",
+  "lineupStarting11": "Starting 11",
+  "lineupSubstitutes": "Substitutes",
+  "lineupCoach": "Coach",
+  "incidentGoal": "Goal",
+  "incidentYellowCard": "Yellow Card",
+  "incidentRedCard": "Red Card",
+  "incidentSubstitution": "Substitution",
+  "statPossession": "Possession (%)",
+  "statShotsOnTarget": "Shots on Target",
+  "statShotsOffTarget": "Shots off Target",
+  "statBlockedShots": "Blocked Shots",
+  "statCorners": "Corners",
+  "statFouls": "Fouls",
+  "trackLive": "Live Activity",
+  "getNotifications": "Get Notifications",
+
+  "standings": "Standings",
+  "fixtures": "Fixtures",
+  "tablePlayed": "P",
+  "tableWin": "W",
+  "tableDraw": "D",
+  "tableLoss": "L",
+  "tableGD": "GD",
+  "tablePoints": "PTS",
+
+  "tabLastMatches": "Last Matches",
+  "tabUpcomingMatches": "Upcoming",
+  "teamAddedFavorites": "{teamName} added to favorites. Match notifications enabled!",
+  "@teamAddedFavorites": {
+    "placeholders": {
+      "teamName": {
+        "type": "String"
+      }
+    }
+  },
+  "teamRemovedFavorites": "{teamName} removed from favorites.",
+  "@teamRemovedFavorites": {
+    "placeholders": {
+      "teamName": {
+        "type": "String"
+      }
+    }
+  },
+
+  "favoriteTeams": "Favorite Teams",
+  "noFavoriteTeams": "No favorite teams added yet.",
+  "deleteAccount": "Delete Account",
+  "deleteAccountDialogTitle": "Delete Account",
+  "deleteAccountDialogMessage": "Are you sure you want to permanently delete your account and all data? This action cannot be undone.",
+  "cancel": "Cancel",
+  "signOut": "Sign Out",
+
+  "notificationTitle": "Notifications",
+  "noNotifications": "No new notifications right now.",
+  "notificationPermissionWarningTitle": "Notification Permission Required",
+  "notificationPermissionWarningMessage": "Allow notifications permission to get your favorite match's notifications.",
+  "matchStartNotificationTitle": "Match Starting!",
+  "matchStartNotificationBody": "{homeTeam} vs {awayTeam} is starting now. Touch to view live details.",
+  "@matchStartNotificationBody": {
+    "placeholders": {
+      "homeTeam": {
+        "type": "String"
+      },
+      "awayTeam": {
+        "type": "String"
+      }
+    }
+  },
+
+  "noDataAvailable": "No data available.",
+  "unexpectedError": "An unexpected error occurred. Please try again.",
+  "networkError": "Network error. Please check your internet connection."
+}
