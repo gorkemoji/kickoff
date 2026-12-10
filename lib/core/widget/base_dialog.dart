@@ -1,6 +1,6 @@
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
-import 'package:kickoff/core/widget/base_button.dart';
+import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseDialog extends StatelessWidget {

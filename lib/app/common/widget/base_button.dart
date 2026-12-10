@@ -9,9 +9,7 @@ class BaseButton extends StatelessWidget {
   final Color? titleColor;
   final Color? borderColor;
   final double borderRadius;
-  final Color? shadowColor;
   final double? elevation;
-  final bool enableGlow;
   final bool isLoading;
 
   const BaseButton({super.key, required this.onTap, required this.color,
@@ -20,10 +18,8 @@ class BaseButton extends StatelessWidget {
     this.title,
     this.titleColor,
     this.borderColor,
-    this.borderRadius = 8,
-    this.shadowColor,
+    this.borderRadius = 24,
     this.elevation,
-    this.enableGlow = false,
     this.isLoading = false,
   });
 
@@ -66,27 +62,9 @@ class BaseButton extends StatelessWidget {
         padding: const .symmetric(horizontal: 12, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: .circular(borderRadius)),
         side: borderColor != null ? BorderSide(color: borderColor!, width: 1) : null,
-        shadowColor: shadowColor,
-        elevation: elevation ?? (shadowColor != null && !enableGlow ? 6 : 0),
       ),
       child: buttonContent,
     );
-
-    if (enableGlow || shadowColor != null) {
-      final glowColor = shadowColor ?? color;
-
-      buttonWidget = Container(
-        decoration: BoxDecoration(borderRadius: .circular(borderRadius),
-          boxShadow: [
-            BoxShadow(color: glowColor.withValues(alpha: isLoading ? 0.15 : 0.35),
-              blurRadius: 1, spreadRadius: 1, offset: const Offset(0, 0),
-            ),
-          ],
-        ),
-        child: buttonWidget,
-      );
-    }
-
     return buttonWidget;
   }
 }

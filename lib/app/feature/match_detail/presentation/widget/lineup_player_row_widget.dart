@@ -1,5 +1,5 @@
 import 'package:kickoff/app/feature/matches/domain/entity/player_item.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 

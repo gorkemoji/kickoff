@@ -1,6 +1,6 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:kickoff/app/feature/auth/auth_wrapper.dart';
-import 'package:kickoff/app/feature/onboarding/presentation/view/onboarding_screen.dart';
+import 'package:kickoff/app/feature/onboarding/presentation/view/onboarding_view.dart';
 import 'package:kickoff/app/feature/splash/presentation/view/splash_screen.dart';
 import 'package:kickoff/core/storage/app_storage.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
@@ -26,7 +26,7 @@ mixin SplashMixin on State<SplashScreen> {
 
       switch (isOnboardingCompleted) {
         case true: NavigatorUtil.pushReplacementCircularReveal(context, const AuthWrapper());
-        default:NavigatorUtil.pushReplacementCircularReveal(context, const OnboardingScreen());
+        default:NavigatorUtil.pushReplacementCircularReveal(context, const OnboardingView());
       }
     });
   }

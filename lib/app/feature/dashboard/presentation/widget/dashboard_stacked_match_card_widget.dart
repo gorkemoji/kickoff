@@ -1,6 +1,6 @@
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_match_card_widget.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:kickoff/core/constant/app_config.dart';
+import 'package:kickoff/app/common/constant/app_config.dart';
 
 class RetryInterceptor extends Interceptor {
   final Dio dio;

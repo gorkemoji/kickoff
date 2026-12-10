@@ -3,13 +3,13 @@ import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/auth/presentation/widget/auth_bottom_prompt_widget.dart';
 import 'package:kickoff/app/feature/auth/presentation/widget/auth_header_widget.dart';
 import 'package:kickoff/app/feature/auth/register/mixin/register_mixin.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/widget/base_email_textfield.dart';
+import 'package:kickoff/app/common/widget/base_password_textfield.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
-import 'package:kickoff/core/widget/base_button.dart';
-import 'package:kickoff/core/widget/base_email_textfield.dart';
-import 'package:kickoff/core/widget/base_password_textfield.dart';
+import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -62,7 +62,7 @@ class _RegisterScreenState extends State<RegisterScreen> with RegisterMixin {
                     final isLoading = state is AuthLoading;
                     return SizedBox(width: double.infinity,
                       child: BaseButton(borderRadius: 24, title: 'Register', isLoading: isLoading,
-                        color: AppColors.accent, titleColor: Colors.black, shadowColor: AppColors.accent,
+                        color: AppColors.accent, titleColor: Colors.black,
                         onTap: () => onRegisterPressed(context),
                       ),
                     );

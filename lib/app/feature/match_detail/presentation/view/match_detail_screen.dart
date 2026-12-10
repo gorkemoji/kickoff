@@ -9,12 +9,13 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/past_matche
 import 'package:kickoff/app/feature/match_detail/presentation/widget/play_button.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_assets.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
-import 'package:kickoff/core/widget/base_button.dart';
-import 'package:kickoff/core/widget/base_circle_button.dart';
+import 'package:kickoff/app/common/widget/base_button.dart';
+import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
@@ -68,7 +69,7 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
                 ),
                 body: Stack(
                   children: [
-                    Positioned.fill(child: Image.asset('assets/images/onboarding.jpeg', fit: BoxFit.cover)),
+                    Positioned.fill(child: Image.asset(AppAssets.onboardingImage, fit: BoxFit.cover)),
                     Positioned.fill(
                       child: Container(
                         decoration: const BoxDecoration(
@@ -114,6 +115,20 @@ class _MatchDetailScreenState extends State<MatchDetailScreen> with MatchDetailM
                                       title: 'Get Notifications', borderRadius: 24,
                                     ),
                                   ),
+                                  if (showNotificationButton) ...[
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: BaseButton(
+                                        color: AppColors.darkGrey,
+                                        titleColor: AppColors.accent,
+                                        icon: PhosphorIcons.bellBold,
+                                        iconColor: AppColors.accent,
+                                        onTap: () => enableNotification(context),
+                                        title: 'Get Notifications',
+                                        borderRadius: 24,
+                                      ),
+                                    ),
+                                  ],
                                 ],
                               ],
                             ).paddingAll(16),

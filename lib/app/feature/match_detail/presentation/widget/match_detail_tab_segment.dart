@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 // ignore: implementation_imports
 import 'package:liquid_glass_easy/src/widgets/components/liquid_glass_segmented.dart';
 import 'package:material_ui/material_ui.dart';

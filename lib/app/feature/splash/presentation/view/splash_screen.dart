@@ -1,5 +1,6 @@
 import 'package:kickoff/app/feature/splash/presentation/mixin/splash_mixin.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_assets.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
@@ -22,7 +23,9 @@ class _SplashScreenState extends State<SplashScreen> with SplashMixin {
       appBar: const BaseAppBar(),
       backgroundColor: AppColors.bgDark,
       body: Center(
-        child: Lottie.asset('assets/animations/splash.json', fit: BoxFit.contain,
+        child: Lottie.asset(
+          AppAssets.splashAnimation,
+          fit: BoxFit.contain,
           width: MediaQueryUtil.getDeviceWidth(context),
           height: MediaQueryUtil.getDeviceHeight(context),
           onLoaded: (composition) => onLottieLoaded(composition.duration),

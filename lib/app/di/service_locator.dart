@@ -1,6 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
-import 'package:kickoff/app/feature/common/cubit/locale_cubit.dart';
+import 'package:kickoff/app/common/cubit/locale_cubit.dart';
 import 'package:kickoff/app/feature/dashboard/data/datasource/dashboard_news_mock_datasource.dart';
 import 'package:kickoff/app/feature/dashboard/data/datasource/dashboard_news_remote_datasource.dart';
 import 'package:kickoff/app/feature/dashboard/data/repository/dashboard_news_repository_impl.dart';
@@ -33,7 +33,7 @@ import 'package:kickoff/app/feature/team_detail/data/repository/team_detail_repo
 import 'package:kickoff/app/feature/team_detail/domain/repository/team_detail_repository.dart';
 import 'package:kickoff/app/feature/team_detail/domain/usecase/get_team_detail_usecase.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/cubit/team_detail_cubit.dart';
-import 'package:kickoff/core/constant/app_config.dart';
+import 'package:kickoff/app/common/constant/app_config.dart';
 import 'package:kickoff/core/network/dio_client.dart';
 import 'package:kickoff/core/service/auth_service.dart';
 import 'package:kickoff/core/service/favorite_service.dart';

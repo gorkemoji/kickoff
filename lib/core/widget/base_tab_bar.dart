@@ -1,4 +1,4 @@
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,7 +15,7 @@ class BaseTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return LiquidGlassTabBar(items: items, selectedIndex: currentIndex, onChanged: onTap,
       style: LiquidGlassTabBar.defaultDarkStyle,
-      margin: const EdgeInsets.only(bottom: 0),
+      margin: const .only(bottom: 0),
       itemStyle: const LiquidGlassTabItemStyle(selectedColor: AppColors.accent, unselectedColor: AppColors.textPrimary),
     );
   }

@@ -1,5 +1,5 @@
+import 'package:kickoff/app/common/widget/base_shimmer_widget.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
-import 'package:kickoff/core/widget/base_shimmer_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MatchListShimmerWidget extends StatelessWidget {

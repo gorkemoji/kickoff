@@ -1,4 +1,4 @@
-enum AppFontSize {
+enum AppSizes {
   tiny(10),
   caption(12),
   body(14),
@@ -8,8 +8,9 @@ enum AppFontSize {
   displaySmall(24),
   displayMedium(32),
   displayLarge(36),
-  displayExtraLarge(72);
+  displayExtraLarge(72),
+  displayMaximum(100);
 
   final double value;
-  const AppFontSize(this.value);
+  const AppSizes(this.value);
 }

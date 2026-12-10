@@ -1,6 +1,6 @@
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardLeagueChipWidget extends StatelessWidget {

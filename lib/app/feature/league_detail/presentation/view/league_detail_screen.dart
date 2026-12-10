@@ -6,13 +6,14 @@ import 'package:kickoff/app/feature/league_detail/presentation/widget/league_fix
 import 'package:kickoff/app/feature/league_detail/presentation/widget/standings_tab_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_shimmer_widget.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_urls.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
-import 'package:kickoff/core/widget/base_circle_button.dart';
+import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_error_widget.dart';
-import 'package:kickoff/core/widget/base_header_widget.dart';
+import 'package:kickoff/app/common/widget/base_header_widget.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:liquid_glass_easy/src/widgets/components/liquid_glass_segmented.dart';
@@ -25,11 +26,7 @@ class LeagueDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String fullBadgeUrl = group.badgeUrl != null && group.badgeUrl!.trim().isNotEmpty
-        ? (group.badgeUrl!.trim().startsWith('http')
-            ? group.badgeUrl!.trim()
-            : 'https://storage.livescore.com/images/competition/high/${group.badgeUrl!.trim()}')
-        : '';
+    final String fullBadgeUrl = AppUrls.competitionBadgeHigh(group.badgeUrl);
 
     return BlocProvider(
       create: (context) => sl<LeagueDetailCubit>()

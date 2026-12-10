@@ -6,11 +6,11 @@ import 'package:kickoff/app/feature/team_detail/presentation/widget/team_detail_
 import 'package:kickoff/app/feature/team_detail/presentation/widget/team_detail_tab_segment.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/widget/team_form_widget.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/widget/team_matches_list_widget.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
-import 'package:kickoff/core/widget/base_circle_button.dart';
+import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/core/widget/base_error_widget.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';

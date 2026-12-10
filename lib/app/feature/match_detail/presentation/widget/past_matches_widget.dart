@@ -3,8 +3,8 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/form_guide_
 import 'package:kickoff/app/feature/match_detail/presentation/widget/probability_card.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 

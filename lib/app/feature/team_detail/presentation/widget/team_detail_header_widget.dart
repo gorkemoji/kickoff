@@ -1,4 +1,5 @@
-import 'package:kickoff/core/widget/base_header_widget.dart';
+import 'package:kickoff/app/common/constant/app_urls.dart';
+import 'package:kickoff/app/common/widget/base_header_widget.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,22 +12,27 @@ class TeamDetailHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String fullLogoUrl = logoUrl != null && logoUrl!.trim().isNotEmpty
-        ? (logoUrl!.trim().startsWith('http')
-            ? logoUrl!.trim()
-            : 'https://storage.livescore.com/images/team/high/${logoUrl!.trim()}')
-        : '';
+    final String fullLogoUrl = AppUrls.teamLogoHigh(logoUrl);
 
-    return Row(crossAxisAlignment: CrossAxisAlignment.center,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Expanded(
-          child: BaseHeaderWidget(subtitle: country.isNotEmpty ? country : 'Explore',
+          child: BaseHeaderWidget(
+            subtitle: country.isNotEmpty ? country : 'Explore',
             title: teamName,
           ),
         ),
         if (fullLogoUrl.isNotEmpty) ...[
-          Container(width: 44, height: 44, decoration: const BoxDecoration(shape: .circle),
-            child: BaseNetworkImage(fullLogoUrl, width: 44, height: 44, fit: BoxFit.contain,
+          Container(
+            width: 44,
+            height: 44,
+            decoration: const BoxDecoration(shape: BoxShape.circle),
+            child: BaseNetworkImage(
+              fullLogoUrl,
+              width: 44,
+              height: 44,
+              fit: BoxFit.contain,
               errorWidget: const SizedBox.shrink(),
             ),
           ),

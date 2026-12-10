@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
-import 'package:kickoff/core/widget/base_button.dart';
+import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FilterSegmentWidget extends StatelessWidget {

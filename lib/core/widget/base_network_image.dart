@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseNetworkImage extends StatelessWidget {

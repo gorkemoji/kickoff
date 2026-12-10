@@ -1,8 +1,9 @@
 import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_urls.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
@@ -17,12 +18,8 @@ class DashboardMatchCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String homeLogo = match.homeTeam.logoPath != null && match.homeTeam.logoPath!.isNotEmpty
-        ? 'https://lsm-static-prod.livescore.com/high/${match.homeTeam.logoPath}'
-        : '';
-    final String awayLogo = match.awayTeam.logoPath != null && match.awayTeam.logoPath!.isNotEmpty
-        ? 'https://lsm-static-prod.livescore.com/high/${match.awayTeam.logoPath}'
-        : '';
+    final String homeLogo = AppUrls.teamLogoHigh(match.homeTeam.logoPath);
+    final String awayLogo = AppUrls.teamLogoHigh(match.awayTeam.logoPath);
 
     return InkWell(borderRadius: .circular(24),
       onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match, leagueName: leagueName)),
@@ -35,9 +32,15 @@ class DashboardMatchCardWidget extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      Container(width: 48, height: 48,
-                        decoration: const BoxDecoration(color: Colors.black26, shape: .circle),
-                        child: BaseNetworkImage(homeLogo, width: 48, height: 48, fit: .contain,
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
+                        child: BaseNetworkImage(
+                          homeLogo,
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.contain,
                           errorWidget: Center(
                             child: Text(match.homeTeam.name.isNotEmpty ? match.homeTeam.name[0].toUpperCase() : 'Home',
                               style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary),
@@ -57,19 +60,30 @@ class DashboardMatchCardWidget extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      Container(width: 48, height: 48, decoration: const BoxDecoration(color: Colors.black26, shape: .circle),
-                        child: BaseNetworkImage(awayLogo, width: 48, height: 48, fit: BoxFit.contain,
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
+                        child: BaseNetworkImage(
+                          awayLogo,
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.contain,
                           errorWidget: Center(
-                            child: Text(match.awayTeam.name.isNotEmpty ? match.awayTeam.name[0].toUpperCase() : 'Away',
+                            child: Text(
+                              match.awayTeam.name.isNotEmpty ? match.awayTeam.name[0].toUpperCase() : 'Away',
                               style: AppTypography.fS18W600.copyWith(color: Colors.black),
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(match.awayTeam.name.toUpperCase(), textAlign: TextAlign.center,
+                      Text(
+                        match.awayTeam.name.toUpperCase(),
+                        textAlign: TextAlign.center,
                         style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary),
-                        maxLines: 2, overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),

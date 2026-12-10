@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 
 extension ParseColor on String {
   Color parseTeamColor() {

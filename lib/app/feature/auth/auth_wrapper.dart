@@ -2,7 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/register_screen.dart';
 import 'package:kickoff/app/feature/home/presentation/view/home_screen.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_assets.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:lottie/lottie.dart';
@@ -19,10 +20,9 @@ class AuthWrapper extends StatelessWidget {
         if (state is Authenticated) return const HomeScreen();
         if (state is Unauthenticated) return const RegisterScreen();
 
-        return BaseScaffold(
-          backgroundColor: AppColors.bgDark,
+        return BaseScaffold(backgroundColor: AppColors.bgDark,
           body: Center(
-            child: Lottie.asset('assets/animations/splash.json', fit: BoxFit.contain,
+            child: Lottie.asset(AppAssets.splashAnimation, fit: .contain,
               width: MediaQueryUtil.getDeviceWidth(context),
               height: MediaQueryUtil.getDeviceHeight(context),
             ),

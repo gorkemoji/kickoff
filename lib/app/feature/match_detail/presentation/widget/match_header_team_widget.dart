@@ -1,6 +1,7 @@
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_screen.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_urls.dart';
 import 'package:kickoff/core/extension/color_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
@@ -13,12 +14,7 @@ class MatchHeaderTeamWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String logoUrl = team.logoPath != null && team.logoPath!.trim().isNotEmpty
-        ? (team.logoPath!.trim().startsWith('http')
-            ? team.logoPath!.trim()
-            : 'https://lsm-static-prod.livescore.com/high/${team.logoPath!.trim()}')
-        : '';
-
+    final String logoUrl = AppUrls.teamLogoHigh(team.logoPath);
     final hasLogo = logoUrl.isNotEmpty;
     final teamColor = team.firstColor?.parseTeamColor();
 

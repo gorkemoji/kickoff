@@ -5,7 +5,7 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/lineups_tab
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_shimmer_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_tab_segment.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/statistics_tab_widget.dart';
-import 'package:kickoff/core/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/widget/base_error_widget.dart';
 import 'package:material_ui/material_ui.dart';

@@ -1,6 +1,6 @@
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
-import 'package:kickoff/core/constant/app_typography.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MatchEmptyStateWidget extends StatelessWidget {

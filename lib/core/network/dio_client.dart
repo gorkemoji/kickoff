@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:kickoff/core/constant/app_config.dart';
+import 'package:kickoff/app/common/constant/app_config.dart';
 import 'package:kickoff/core/network/interceptor/error_interceptor.dart';
 import 'package:kickoff/core/network/interceptor/logging_interceptor.dart';
 import 'package:kickoff/core/network/interceptor/retry_interceptor.dart';
