@@ -45,7 +45,7 @@ class ResetPasswordBody extends StatelessWidget {
               },
             ),
           ],
-        ).paddingAll(AppSpacing.xl.value),
+        ).paddingAll(AppSpacing.md.value),
       ),
     );
   }

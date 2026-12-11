@@ -2,8 +2,8 @@ import 'package:equatable/equatable.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
 
-class MatchItem extends Equatable { // bir maçın verileri
-  final String id; // Eid
+class MatchItem extends Equatable {
+  final String id;
   final MatchTeam homeTeam;
   final MatchTeam awayTeam;
   final String? leagueName;
@@ -13,10 +13,12 @@ class MatchItem extends Equatable { // bir maçın verileri
   final int? homePenaltyScore;
   final int? awayPenaltyScore;
   final MatchStatus status;
-  final String statusDescription; // '45'', 'HT', 'FT', '19:45' (Eps)
-  final DateTime? startTime; // Esd
+  final String statusDescription;
+  final DateTime? startTime;
 
-  const MatchItem({required this.id, required this.homeTeam,
+  const MatchItem({
+    required this.id,
+    required this.homeTeam,
     required this.awayTeam,
     this.leagueName,
     this.roundInfo,
@@ -31,14 +33,21 @@ class MatchItem extends Equatable { // bir maçın verileri
 
   bool get isLive => status == MatchStatus.live;
 
-  String get weekTitle => (roundInfo != null && roundInfo!.trim().isNotEmpty)
-      ? 'Week ${roundInfo!.trim()}'
-      : '';
+  bool get hasRoundInfo => roundInfo != null && roundInfo!.trim().isNotEmpty;
 
   @override
   List<Object?> get props => [
-    id, leagueName, roundInfo, homeTeam, awayTeam,
-    homeScore, awayScore, homePenaltyScore, awayPenaltyScore,
-    status, statusDescription, startTime,
-  ];
+        id,
+        leagueName,
+        roundInfo,
+        homeTeam,
+        awayTeam,
+        homeScore,
+        awayScore,
+        homePenaltyScore,
+        awayPenaltyScore,
+        status,
+        statusDescription,
+        startTime,
+      ];
 }

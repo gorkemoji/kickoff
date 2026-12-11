@@ -1,4 +1,5 @@
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
@@ -8,23 +9,28 @@ class NotificationPermissionBannerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const .symmetric(horizontal: 16, vertical: 8),
-      padding: const .all(14),
-      decoration: BoxDecoration(color: Colors.amber.shade900.withValues(alpha: 0.25),
-        borderRadius: .circular(16), border: .all(color: Colors.amber.shade600, width: 1),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.amber.shade900.withValues(alpha: 0.25),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.amber.shade600, width: 1),
       ),
       child: Row(
         children: [
           Icon(PhosphorIcons.warningCircleBold, color: Colors.amber.shade400, size: 28),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Notification permission required',
+                Text(
+                  context.locale.notificationPermissionWarningTitle,
                   style: AppTypography.s14W400.copyWith(color: Colors.amber.shade400, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 2),
-                Text("Allow notifications permission to get your favorite match's notifications.",
+                Text(
+                  context.locale.notificationPermissionWarningMessage,
                   style: AppTypography.s12W400,
                 ),
               ],

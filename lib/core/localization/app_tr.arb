@@ -5,6 +5,13 @@
   "profile": "Profil",
   "matches": "Maçlar",
   "league": "Lig",
+  "explore": "Keşfet",
+  "latestNews": "Son Haberler",
+  "popularLeagues": "Popüler Ligler",
+  "seeAll": "Tümünü Gör ➔",
+  "liveNow": "CANLI MAÇLAR",
+  "draw": "BERABERE",
+
   "welcomeBack": "Tekrar Hoş Geldiniz!",
   "signInDescription": "Favori maçlarınıza ve takımlarınıza erişmek için giriş yapın.",
   "createAccount": "Hesap Oluştur",
@@ -22,10 +29,8 @@
   "onboardingSubtitle": "Favori takımlarınızın maçlarını ve canlı skorları kilit ekranı Live Activities ile anında takip edin.",
   "getStarted": "Başla",
   "passwordResetSent": "Bu e-posta adresiyle eşleşen bir hesap varsa, şifre sıfırlama bağlantısı gönderildi.",
-
-  "popularLeagues": "Popüler Ligler",
-  "seeAll": "Tümünü Gör ➔",
-  "liveNow": "CANLI MAÇLAR",
+  "send": "Gönder",
+  "sendResetLink": "Sıfırlama Bağlantısı Gönder",
 
   "filterAll": "Tümü",
   "filterLive": "Canlı",
@@ -67,6 +72,7 @@
   "tableLoss": "M",
   "tableGD": "AV",
   "tablePoints": "P",
+  "team": "Takım",
 
   "tabLastMatches": "Son Maçlar",
   "tabUpcomingMatches": "Gelecek Maçlar",
@@ -88,6 +94,12 @@
   "matchStartNotificationTitle": "Maç Başlıyor!",
   "matchStartNotificationBody": "{homeTeam} vs {awayTeam} maçı başlamak üzere. Maçı canlı bir şekilde takip etmek için dokunun.",
 
+  "liveActivityStarted": "Live Activity kilit ekranınızda başlatıldı: {homeTeam} vs {awayTeam}",
+  "liveActivityTracking": "Live Activity takibi başlatıldı: {homeTeam} vs {awayTeam}",
+  "matchNotificationActivated": "{homeTeam} vs {awayTeam} maçı için bildirim takibi aktifleştirildi!",
+  "notificationPermissionDenied": "Bildirim izni verilmedi. Ayarlardan bildirim iznini kontrol edebilirsiniz.",
+  "testNotificationSent": "Test bildirimi gönderildi!",
+
   "noDataAvailable": "Veri bulunamadı.",
   "unexpectedError": "Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.",
   "networkError": "Şebeke hatası. Lütfen internet bağlantınızı kontrol edin.",
@@ -108,11 +120,5 @@
   "invalidPassword": "Lütfen geçerli bir parola girin.",
   "weakPassword": "Şifre en az 6 karakter olmalıdır.",
   "tooManyRequests": "Çok fazla başarısız deneme. Lütfen daha sonra deneyin.",
-  "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor.",
-  "send": "Gönder",
-  "explore": "Keşfet",
-  "home": "Ana Sayfa",
-  "matches": "Maçlar",
-  "profile": "Profil",
-  "latestNews": "Son Haberler"
-  }
+  "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor."
+}

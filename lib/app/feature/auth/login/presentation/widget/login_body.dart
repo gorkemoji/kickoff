@@ -7,7 +7,6 @@ import 'package:kickoff/app/common/widget/base_password_textfield.dart';
 import 'package:kickoff/app/feature/auth/login/presentation/cubit/login_cubit.dart';
 import 'package:kickoff/app/feature/auth/presentation/widget/auth_bottom_prompt_widget.dart';
 import 'package:kickoff/app/feature/auth/presentation/widget/auth_header_widget.dart';
-import 'package:kickoff/app/feature/auth/register/presentation/view/register_view.dart';
 import 'package:kickoff/app/feature/auth/reset_password/presentation/view/reset_password_view.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
@@ -78,7 +77,7 @@ class LoginBody extends StatelessWidget {
               onTap: () => Navigator.pop(context),
             ),
           ],
-        ).paddingAll(AppSpacing.sm.value),
+        ).paddingAll(AppSpacing.md.value),
       ),
     );
   }

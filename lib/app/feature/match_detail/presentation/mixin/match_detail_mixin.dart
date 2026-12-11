@@ -3,6 +3,7 @@ import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_bottom_sheet.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/service/notification_service.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
@@ -18,12 +19,14 @@ mixin MatchDetailMixin on State<MatchDetailScreen> {
     if (!mounted) return;
 
     if (success) {
-      SnackBarUtil.showSuccess(this.context,
-        'Live Activity kilit ekranınızda başlatıldı: ${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name}',
+      SnackBarUtil.showSuccess(
+        this.context,
+        this.context.locale.liveActivityStarted(widget.match.homeTeam.name, widget.match.awayTeam.name),
       );
     } else {
-      SnackBarUtil.showSuccess(this.context,
-        'Live Activity takibi başlatıldı: ${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name}',
+      SnackBarUtil.showSuccess(
+        this.context,
+        this.context.locale.liveActivityTracking(widget.match.homeTeam.name, widget.match.awayTeam.name),
       );
     }
   }
@@ -37,12 +40,12 @@ mixin MatchDetailMixin on State<MatchDetailScreen> {
     if (granted) {
       SnackBarUtil.showSuccess(
         this.context,
-        '${widget.match.homeTeam.name} vs ${widget.match.awayTeam.name} match notification activated!',
+        this.context.locale.matchNotificationActivated(widget.match.homeTeam.name, widget.match.awayTeam.name),
       );
     } else {
       SnackBarUtil.showError(
         this.context,
-        'Notificaiton permission could not granted. Please check it in settings.',
+        this.context.locale.notificationPermissionDenied,
       );
     }
   }
@@ -63,12 +66,13 @@ mixin MatchDetailMixin on State<MatchDetailScreen> {
     );
 
     if (!mounted) return;
-    SnackBarUtil.showSuccess(this.context, 'Test notificaiton sent!');
+    SnackBarUtil.showSuccess(this.context, this.context.locale.testNotificationSent);
   }
 
   void openDetailsBottomSheet(BuildContext context) {
     final cubit = context.read<MatchDetailCubit>();
-    showLiquidGlassSheet(context: context,
+    showLiquidGlassSheet(
+      context: context,
       builder: (_) => BlocProvider.value(value: cubit, child: const MatchDetailBottomSheet()),
     );
   }

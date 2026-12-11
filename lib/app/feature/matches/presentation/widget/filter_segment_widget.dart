@@ -1,9 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
-import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FilterSegmentWidget extends StatelessWidget {
@@ -19,7 +20,8 @@ class FilterSegmentWidget extends StatelessWidget {
         return Row(
           children: [
             Expanded(
-              child: BaseButton(title: 'ALL',
+              child: BaseButton(
+                title: context.locale.filterAll.toUpperCase(),
                 onTap: () => onFilterChanged(MatchFilter.all),
                 color: currentFilter == MatchFilter.all ? AppColors.accent : AppColors.darkGrey,
                 titleColor: currentFilter == MatchFilter.all ? Colors.black : AppColors.textPrimary,
@@ -27,7 +29,8 @@ class FilterSegmentWidget extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: BaseButton(title: 'LIVE',
+              child: BaseButton(
+                title: context.locale.filterLive.toUpperCase(),
                 onTap: () => onFilterChanged(MatchFilter.live),
                 color: currentFilter == MatchFilter.live ? AppColors.accent : AppColors.darkGrey,
                 titleColor: currentFilter == MatchFilter.live ? Colors.black : AppColors.textPrimary,
@@ -35,7 +38,8 @@ class FilterSegmentWidget extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: BaseButton(title: 'FINISHED',
+              child: BaseButton(
+                title: context.locale.filterFinished.toUpperCase(),
                 onTap: () => onFilterChanged(MatchFilter.finished),
                 color: currentFilter == MatchFilter.finished ? AppColors.accent : AppColors.darkGrey,
                 titleColor: currentFilter == MatchFilter.finished ? Colors.black : AppColors.textPrimary,

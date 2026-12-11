@@ -1,21 +1,29 @@
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
+import 'package:kickoff/core/localization/generated/app_localizations.dart';
 
 class MatchScoreHelper {
   /// Maçın durumuna göre ekranda gösterilecek skor ve tarih/saat metnini üretir
-  static String formatScoreText(MatchItem match, {bool showDate = false}) {
+  static String formatScoreText(
+    MatchItem match, {
+    required AppLocalizations l10n,
+    String locale = 'en',
+    bool showDate = false,
+  }) {
     switch (match.status) {
       case MatchStatus.upcoming:
         if (match.startTime != null) {
-          if (showDate) return match.startTime!.toFormattedDateTime(); // Örn: "29 Kas 18:00"
-          return match.startTime!.toFormattedTime(); // Örn: "18:00"
+          if (showDate) {
+            return match.startTime!.toFormattedShortDate(locale: locale);
+          }
+          return match.startTime!.toFormattedTime();
         }
         return match.statusDescription;
 
       case MatchStatus.postponed:
-        if (match.statusDescription == 'Canc.') return 'İptal';
-        return 'Ertelendi';
+        if (match.statusDescription == 'Canc.') return l10n.statusCanceled;
+        return l10n.statusPostponed;
 
       case MatchStatus.finished:
       case MatchStatus.live:
@@ -30,20 +38,18 @@ class MatchScoreHelper {
     }
   }
 
-  /// Maçın altındaki durum notunu üretir (Örn: "Uzatma", "Penaltı", "Hükmen", "45'")
-  static String? formatStatusNote(MatchItem match) {
+  /// Maçın altındaki durum notunu üretir (Dile göre dinamik yerelleştirme)
+  static String? formatStatusNote(AppLocalizations l10n, MatchItem match) {
     if (match.isLive) {
       return match.statusDescription;
     }
-    switch (match.statusDescription) {
-      case 'AET':
-        return 'Uzatma';
-      case 'AP':
-        return 'Penaltı';
-      case 'AAW':
-        return 'Hükmen';
-      default:
-        return null;
-    }
+    return switch (match.statusDescription) {
+      'AET' => l10n.statusExtraTime,
+      'AP' => l10n.statusPenalties,
+      'AAW' => l10n.statusWalkover,
+      'Canc.' => l10n.statusCanceled,
+      'Postp.' => l10n.statusPostponed,
+      _ => null,
+    };
   }
 }

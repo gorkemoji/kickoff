@@ -1,10 +1,11 @@
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/util/h2h_calculator_util.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/form_guide_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/probability_card.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
-import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,7 +29,7 @@ class PastMatchesWidget extends StatelessWidget {
       children: [
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Past Games', style: AppTypography.fS36W600),
+            Text(context.locale.pastGames, style: AppTypography.fS36W600),
             Row(
               children: [
                 FormGuideWidget(teamAbbr: homeAbbr, formList: summary.homeForm),
@@ -54,8 +55,13 @@ class PastMatchesWidget extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: ProbabilityCard(percentageText: '${summary.drawPercent}%', labelText: 'DRAW', percentage: summary.drawPercent,
-                  color: AppColors.accent.withValues(alpha: 0.45), textColor: Colors.white, labelColor: Colors.white70,
+                child: ProbabilityCard(
+                  percentageText: '${summary.drawPercent}%',
+                  labelText: context.locale.draw,
+                  percentage: summary.drawPercent,
+                  color: AppColors.accent.withValues(alpha: 0.45),
+                  textColor: Colors.white,
+                  labelColor: Colors.white70,
                 ),
               ),
             ],

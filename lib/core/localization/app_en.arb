@@ -5,6 +5,13 @@
   "profile": "Profile",
   "matches": "Matches",
   "league": "League",
+  "explore": "Explore",
+  "latestNews": "Latest News",
+  "popularLeagues": "Popular Leagues",
+  "seeAll": "See All ➔",
+  "liveNow": "LIVE NOW",
+  "draw": "DRAW",
+
   "welcomeBack": "Welcome Back!",
   "signInDescription": "Sign in to access your favorite matches and teams.",
   "createAccount": "Create Account",
@@ -22,9 +29,9 @@
   "onboardingSubtitle": "Track matches and live scores for your favorite teams instantly with lock screen Live Activities.",
   "getStarted": "Get Started",
   "passwordResetSent": "If an account exists for this email, a reset link has been sent.",
-  "popularLeagues": "Popular Leagues",
-  "seeAll": "See All ➔",
-  "liveNow": "LIVE NOW",
+  "send": "Send",
+  "sendResetLink": "Send Reset Link",
+
   "filterAll": "All",
   "filterLive": "Live",
   "filterFinished": "Finished",
@@ -63,6 +70,7 @@
   "statFouls": "Fouls",
   "trackLive": "Live Activity",
   "getNotifications": "Get Notifications",
+
   "standings": "Standings",
   "fixtures": "Fixtures",
   "tablePlayed": "P",
@@ -71,6 +79,7 @@
   "tableLoss": "L",
   "tableGD": "GD",
   "tablePoints": "PTS",
+  "team": "Team",
 
   "tabLastMatches": "Last Matches",
   "tabUpcomingMatches": "Upcoming",
@@ -116,6 +125,42 @@
     }
   },
 
+  "liveActivityStarted": "Live Activity started on lock screen: {homeTeam} vs {awayTeam}",
+  "@liveActivityStarted": {
+    "placeholders": {
+      "homeTeam": {
+        "type": "String"
+      },
+      "awayTeam": {
+        "type": "String"
+      }
+    }
+  },
+  "liveActivityTracking": "Live Activity tracking started: {homeTeam} vs {awayTeam}",
+  "@liveActivityTracking": {
+    "placeholders": {
+      "homeTeam": {
+        "type": "String"
+      },
+      "awayTeam": {
+        "type": "String"
+      }
+    }
+  },
+  "matchNotificationActivated": "{homeTeam} vs {awayTeam} match notification activated!",
+  "@matchNotificationActivated": {
+    "placeholders": {
+      "homeTeam": {
+        "type": "String"
+      },
+      "awayTeam": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationPermissionDenied": "Notification permission not granted. Please check in settings.",
+  "testNotificationSent": "Test notification sent!",
+
   "noDataAvailable": "No data available.",
   "unexpectedError": "An unexpected error occurred. Please try again.",
   "networkError": "Network error. Please check your internet connection.",
@@ -136,11 +181,5 @@
   "invalidPassword": "Please enter a valid password.",
   "weakPassword": "Password should be at least 6 characters long.",
   "tooManyRequests": "Too many unsuccessful attempts. Please try again later.",
-  "requiresRecentLogin": "Account deletion requires you to re-login for security reasons. Please login again.",
-  "send": "Send",
-  "explore": "Explore",
-  "home": "Home",
-  "matches": "Matches",
-  "profile": "Profile",
-  "latestNews": "Latest News"
+  "requiresRecentLogin": "Account deletion requires you to re-login for security reasons. Please login again."
 }

@@ -1,4 +1,5 @@
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AuthHeaderWidget extends StatelessWidget {
@@ -9,10 +10,10 @@ class AuthHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(crossAxisAlignment: .start,
       children: [
         Text(title, style: AppTypography.s24W800),
-        const SizedBox(height: 8),
+        AppSpacing.sm.vertical,
         Text(description, style: AppTypography.s14W400),
       ],
     );
