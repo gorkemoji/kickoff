@@ -8,7 +8,7 @@ import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_leag
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_news_shimmer_widget.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_news_widget.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_stacked_match_card_widget.dart';
-import 'package:kickoff/app/feature/league_detail/presentation/view/league_detail_screen.dart';
+import 'package:kickoff/app/feature/league_detail/presentation/view/league_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimmer_widget.dart';
@@ -80,7 +80,7 @@ class DashboardBody extends StatelessWidget {
                     children: [
                       Expanded(child: Text(group.leagueName, style: AppTypography.s16W600, overflow: TextOverflow.ellipsis)),
                       AppSpacing.md.vertical,
-                      InkWell(onTap: () => NavigatorUtil.push(context, LeagueDetailScreen(group: group)),
+                      InkWell(onTap: () => NavigatorUtil.push(context, LeagueDetailView(group: group)),
                         child: Text(context.locale.seeAll, style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
                       ),
                     ],

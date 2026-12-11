@@ -1,8 +1,10 @@
-import 'package:kickoff/app/feature/league_detail/domain/entity/standing_item.dart';
-import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_screen.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
+import 'package:kickoff/app/feature/league_detail/domain/entity/standing_item.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_screen.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +20,7 @@ class StandingRowWidget extends StatelessWidget {
     final logoUrl = AppUrls.teamLogoMedium(item.teamLogo);
 
     return InkWell(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: AppBorderRadius.medium.radius,
       onTap: () => NavigatorUtil.push(
         context,
         TeamDetailScreen(
@@ -28,11 +30,14 @@ class StandingRowWidget extends StatelessWidget {
         ),
       ),
       child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        margin: EdgeInsets.symmetric(vertical: AppSpacing.xs.value),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.md.value,
+          vertical: AppSpacing.md.value,
+        ),
         decoration: BoxDecoration(
           color: isTop3 ? AppColors.accent.withValues(alpha: 0.12) : AppColors.darkGrey.withValues(alpha: 0.6),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: AppBorderRadius.medium.radius,
           border: isTop3 ? Border.all(color: AppColors.accent.withValues(alpha: 0.3), width: 1) : null,
         ),
         child: Row(
@@ -49,7 +54,7 @@ class StandingRowWidget extends StatelessWidget {
                 children: [
                   if (logoUrl.isNotEmpty) ...[
                     BaseNetworkImage(logoUrl, width: 22, height: 22, fit: BoxFit.contain, errorWidget: const SizedBox.shrink()),
-                    const SizedBox(width: 8),
+                    AppSpacing.sm.horizontal,
                   ],
                   Expanded(
                     child: Text(

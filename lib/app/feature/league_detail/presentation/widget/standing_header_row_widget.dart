@@ -1,5 +1,7 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,12 +11,21 @@ class StandingHeaderRowWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(color: AppColors.darkGrey, borderRadius: BorderRadius.circular(8)),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.md.value,
+        vertical: AppSpacing.sm.value,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.darkGrey,
+        borderRadius: AppBorderRadius.medium.radius,
+      ),
       child: Row(
         children: [
-          SizedBox(width: 20, child: Text('#', style: AppTypography.s12W400.copyWith(color: AppColors.accent))),
-          const SizedBox(width: 12),
+          SizedBox(
+            width: 20,
+            child: Text('#', style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
+          ),
+          AppSpacing.md.horizontal,
           Expanded(child: Text(context.locale.team.toUpperCase(), style: AppTypography.s12W400)),
           SizedBox(width: 30, child: Text(context.locale.tablePlayed, textAlign: TextAlign.center, style: AppTypography.s12W400)),
           SizedBox(width: 30, child: Text(context.locale.tableWin, textAlign: TextAlign.center, style: AppTypography.s12W400)),

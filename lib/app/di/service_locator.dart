@@ -16,6 +16,7 @@ import 'package:kickoff/app/feature/league_detail/data/repository/league_detail_
 import 'package:kickoff/app/feature/league_detail/domain/repository/league_detail_repository.dart';
 import 'package:kickoff/app/feature/league_detail/domain/usecase/get_league_table_usecase.dart';
 import 'package:kickoff/app/feature/league_detail/presentation/cubit/league_detail_cubit.dart';
+import 'package:kickoff/app/feature/main/presentation/cubit/main_cubit.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_local_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_mock_datasource.dart';
@@ -55,6 +56,9 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<NotificationService>(() => NotificationService());
   sl.registerLazySingleton<LocaleService>(() => LocaleService());
   sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl<LocaleService>()));
+
+  // Main
+  sl.registerFactory<MainCubit>(() => MainCubit());
 
   // Matches
   sl.registerLazySingleton<MatchesLocalDataSource>(() => MatchLocalDataSourceImpl());
