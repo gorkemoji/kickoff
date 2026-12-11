@@ -1,9 +1,12 @@
-import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
-import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
-import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_sizes.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
@@ -21,37 +24,44 @@ class DashboardMatchCardWidget extends StatelessWidget {
     final String homeLogo = AppUrls.teamLogoHigh(match.homeTeam.logoPath);
     final String awayLogo = AppUrls.teamLogoHigh(match.awayTeam.logoPath);
 
-    return InkWell(borderRadius: .circular(24),
+    return InkWell(
+      borderRadius: AppBorderRadius.extraLarge.radius,
       onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match, leagueName: leagueName)),
-      child: Container(margin: const .symmetric(vertical: 10, horizontal: 16),
-        decoration: BoxDecoration(color: AppColors.accent, borderRadius: BorderRadius.circular(24)),
+      child: Container(
+        margin: EdgeInsets.symmetric(vertical: AppSpacing.sm.value, horizontal: AppSpacing.lg.value),
+        decoration: BoxDecoration(color: AppColors.accent, borderRadius: AppBorderRadius.extraLarge.radius),
         child: Column(
           children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
                   child: Column(
                     children: [
                       Container(
-                        width: 48,
-                        height: 48,
+                        width: AppSizes.displayExtraLarge.value,
+                        height: AppSizes.displayExtraLarge.value,
                         decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
                         child: BaseNetworkImage(
                           homeLogo,
-                          width: 48,
-                          height: 48,
+                          width: AppSizes.displayExtraLarge.value,
+                          height: AppSizes.displayExtraLarge.value,
                           fit: BoxFit.contain,
                           errorWidget: Center(
-                            child: Text(match.homeTeam.name.isNotEmpty ? match.homeTeam.name[0].toUpperCase() : 'Home',
+                            child: Text(
+                              match.homeTeam.name.isNotEmpty ? match.homeTeam.name[0].toUpperCase() : 'Home',
                               style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary),
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      Text(match.homeTeam.name.toUpperCase(), textAlign: TextAlign.center,
+                      AppSpacing.sm.vertical,
+                      Text(
+                        match.homeTeam.name.toUpperCase(),
+                        textAlign: TextAlign.center,
                         style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary),
-                        maxLines: 2, overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
@@ -61,13 +71,13 @@ class DashboardMatchCardWidget extends StatelessWidget {
                   child: Column(
                     children: [
                       Container(
-                        width: 48,
-                        height: 48,
+                        width: AppSizes.displayExtraLarge.value,
+                        height: AppSizes.displayExtraLarge.value,
                         decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
                         child: BaseNetworkImage(
                           awayLogo,
-                          width: 48,
-                          height: 48,
+                          width: AppSizes.displayExtraLarge.value,
+                          height: AppSizes.displayExtraLarge.value,
                           fit: BoxFit.contain,
                           errorWidget: Center(
                             child: Text(
@@ -77,7 +87,7 @@ class DashboardMatchCardWidget extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      AppSpacing.sm.vertical,
                       Text(
                         match.awayTeam.name.toUpperCase(),
                         textAlign: TextAlign.center,
@@ -89,33 +99,35 @@ class DashboardMatchCardWidget extends StatelessWidget {
                   ),
                 ),
               ],
-            ).paddingOnly(left: 16, top: 20, right: 16, bottom: 16),
+            ).paddingOnly(left: AppSpacing.lg.value, top: AppSpacing.xl.value, right: AppSpacing.lg.value, bottom: AppSpacing.lg.value),
             Container(
-              padding: const.symmetric(horizontal: 16, vertical: 14),
-              decoration: const BoxDecoration(color: Colors.white,
-                borderRadius: .vertical(bottom: .circular(24), top: .circular(20)),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(bottom: AppBorderRadius.extraLarge.circularRadius, top: AppBorderRadius.large.circularRadius),
               ),
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(padding: const .symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(color: AppColors.lightGrey, borderRadius: .circular(12)),
-                    child: Text(leagueName.toUpperCase(), style: AppTypography.fS12W600.copyWith(color: AppColors.textSecondary)),
+                  Container(
+                    decoration: BoxDecoration(color: AppColors.lightGrey, borderRadius: AppBorderRadius.large.radius),
+                    child: Text(leagueName.toUpperCase(), style: AppTypography.fS12W600.copyWith(color: AppColors.textSecondary))
+                        .paddingSymmetric(horizontal: AppSpacing.md.value, vertical: AppSpacing.xs.value),
                   ),
                   Text(
                     match.status == MatchStatus.upcoming
                         ? (match.startTime != null ? match.startTime!.toFormattedTime() : match.statusDescription)
                         : '${match.homeScore ?? 0}:${match.awayScore ?? 0}',
-                    style: AppTypography.fS18W600.copyWith(fontSize: 26, color: AppColors.textSecondary),
+                    style: AppTypography.fS18W600.copyWith(fontSize: AppSizes.displayMedium.value, color: AppColors.textSecondary),
                   ),
                   Container(
-                    padding: const .symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(color: AppColors.lightGrey, borderRadius: .circular(12)),
-                    child: Text(match.startTime != null ? match.startTime!.toFormattedShortDate() : match.statusDescription,
+                    decoration: BoxDecoration(color: AppColors.lightGrey, borderRadius: AppBorderRadius.large.radius),
+                    child: Text(
+                      match.startTime != null ? match.startTime!.toFormattedShortDate() : match.statusDescription,
                       style: AppTypography.fS12W600.copyWith(color: AppColors.textSecondary),
-                    ),
+                    ).paddingSymmetric(horizontal: AppSpacing.md.value, vertical: AppSpacing.xs.value),
                   ),
                 ],
-              ),
+              ).paddingSymmetric(horizontal: AppSpacing.lg.value, vertical: AppSpacing.md.value),
             ),
           ],
         ),
