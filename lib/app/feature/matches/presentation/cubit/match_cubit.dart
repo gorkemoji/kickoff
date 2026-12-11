@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/common/constant/app_config.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_live_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usecase.dart';
-import 'package:kickoff/app/common/constant/app_config.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
 import 'package:kickoff/core/service/live_activity_service.dart';
 
@@ -20,6 +20,7 @@ class MatchCubit extends Cubit<MatchState> {
   final GetLiveMatchesUseCase _getLiveMatchesUseCase;
   final LiveActivityService _liveActivityService;
 
+  late final AppLifecycleListener _lifecycleListener;
   DateTime _currentDate = DateTime.now();
   MatchFilter _currentFilter = MatchFilter.all;
   Timer? _liveRefreshTimer;
@@ -29,7 +30,12 @@ class MatchCubit extends Cubit<MatchState> {
     this._getMatchesByDateUseCase,
     this._getLiveMatchesUseCase,
     this._liveActivityService,
-  ) : super(const MatchInitial());
+  ) : super(const MatchInitial()) {
+    _lifecycleListener = AppLifecycleListener(
+      onPause: pauseLiveTimer,
+      onResume: resumeLiveTimer,
+    );
+  }
 
   Future<void> fetchMatches({DateTime? date, MatchFilter? filter}) async {
     if (date != null) _currentDate = date;
@@ -101,7 +107,9 @@ class MatchCubit extends Cubit<MatchState> {
     } catch (e) {
       if (state is MatchLoaded && isSilentRefresh) {
         final current = state as MatchLoaded;
-        emit(MatchLoaded(groups: current.groups, selectedDate: current.selectedDate,
+        emit(MatchLoaded(
+          groups: current.groups,
+          selectedDate: current.selectedDate,
           filter: current.filter,
           errorMessage: 'Could not update matches. Showing cached data.',
         ));
@@ -131,7 +139,9 @@ class MatchCubit extends Cubit<MatchState> {
           }
         }
       }
-    } catch (e) { debugPrint('Live activity foreground update error: $e'); }
+    } catch (e) {
+      debugPrint('Live activity foreground update error: $e');
+    }
   }
 
   List<MatchGroup> _mergeAllAndLiveGroups(List<MatchGroup> dateGroups, List<MatchGroup> liveGroups) {
@@ -244,6 +254,7 @@ class MatchCubit extends Cubit<MatchState> {
 
   @override
   Future<void> close() {
+    _lifecycleListener.dispose();
     _stopLiveTimer();
     return super.close();
   }

@@ -2,6 +2,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_sizes.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,24 +24,24 @@ class DateStripWidget extends StatelessWidget {
       selector: (state) => state is MatchLoaded ? state.selectedDate : today,
       builder: (context, selectedDate) {
         return SizedBox(
-          height: 72,
+          height: AppSizes.displayMaximum.value,
           child: ListView.separated(
-            padding: const EdgeInsets.symmetric(vertical: 4),
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.xs.value),
             scrollDirection: Axis.horizontal,
             itemCount: dates.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            separatorBuilder: (_, _) => AppSpacing.sm.horizontal,
             itemBuilder: (context, index) {
               final d = dates[index];
               final isSelected = d.year == selectedDate.year && d.month == selectedDate.month && d.day == selectedDate.day;
 
               return InkWell(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: AppBorderRadius.large.radius,
                 onTap: () => onDateSelected(d),
                 child: Container(
-                  width: 58,
+                  width: AppSizes.displayMedium.value,
                   decoration: BoxDecoration(
                     color: isSelected ? AppColors.accent : AppColors.darkGrey,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppBorderRadius.large.radius,
                     border: d.isToday && !isSelected
                         ? Border.all(color: AppColors.accent.withValues(alpha: 0.5), width: 1)
                         : null,

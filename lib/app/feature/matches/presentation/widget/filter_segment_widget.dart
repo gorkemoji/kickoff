@@ -3,6 +3,7 @@ import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,7 +28,7 @@ class FilterSegmentWidget extends StatelessWidget {
                 titleColor: currentFilter == MatchFilter.all ? Colors.black : AppColors.textPrimary,
               ),
             ),
-            const SizedBox(width: 8),
+            AppSpacing.sm.horizontal,
             Expanded(
               child: BaseButton(
                 title: context.locale.filterLive.toUpperCase(),
@@ -36,7 +37,7 @@ class FilterSegmentWidget extends StatelessWidget {
                 titleColor: currentFilter == MatchFilter.live ? Colors.black : AppColors.textPrimary,
               ),
             ),
-            const SizedBox(width: 8),
+            AppSpacing.sm.horizontal,
             Expanded(
               child: BaseButton(
                 title: context.locale.filterFinished.toUpperCase(),
@@ -46,7 +47,7 @@ class FilterSegmentWidget extends StatelessWidget {
               ),
             ),
           ],
-        ).paddingSymmetric(vertical: 8);
+        ).paddingSymmetric(vertical: AppSpacing.sm.value);
       },
     );
   }

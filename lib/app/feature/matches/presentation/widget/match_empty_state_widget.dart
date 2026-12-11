@@ -1,6 +1,8 @@
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
-import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/constant/app_ratios.dart';
+import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MatchEmptyStateWidget extends StatelessWidget {
@@ -29,7 +31,8 @@ class MatchEmptyStateWidget extends StatelessWidget {
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
-          SizedBox(height: MediaQuery.of(context).size.height * 0.4,
+          SizedBox(
+            height: MediaQueryUtil.getDeviceHeight(context) * AppRatios.mdSm.value,
             child: Center(
               child: Text(message, textAlign: TextAlign.center, style: AppTypography.s14W400),
             ),

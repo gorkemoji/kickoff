@@ -1,4 +1,6 @@
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
+import 'package:kickoff/core/constant/app_ratios.dart';
+import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/widget/base_error_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,7 +22,7 @@ class MatchErrorStateWidget extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           SizedBox(
-            height: MediaQuery.of(context).size.height * 0.4,
+            height: MediaQueryUtil.getDeviceHeight(context) * AppRatios.mdSm.value,
             child: BaseErrorWidget(
               error: errorMessage,
               color: Colors.white70,
