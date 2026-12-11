@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
@@ -170,6 +170,6 @@ class NotificationService {
       startTime: startTime,
     );
 
-    NavigatorUtil.push(context, MatchDetailScreen(match: targetMatch));
+    NavigatorUtil.push(context, MatchDetailView(match: targetMatch));
   }
 }

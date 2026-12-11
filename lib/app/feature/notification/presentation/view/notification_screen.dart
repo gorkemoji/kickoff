@@ -3,7 +3,7 @@ import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/app/di/service_locator.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
@@ -85,7 +85,7 @@ class NotificationScreen extends StatelessWidget {
                                           homeTeam: const MatchTeam(id: '', name: 'Home'),
                                           awayTeam: const MatchTeam(id: '', name: 'Away'),
                                         );
-                                        NavigatorUtil.push(context, MatchDetailScreen(match: targetMatch));
+                                        NavigatorUtil.push(context, MatchDetailView(match: targetMatch));
                                       }
                                     },
                                     child: Container(

@@ -7,7 +7,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/common/cubit/locale_cubit.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
@@ -66,7 +66,7 @@ class MyApp extends StatelessWidget {
                   homeTeam: const MatchTeam(id: '', name: 'Home'),
                   awayTeam: const MatchTeam(id: '', name: 'Away'),
                 );
-                return MaterialPageRoute(builder: (_) => MatchDetailScreen(match: targetMatch));
+                return MaterialPageRoute(builder: (_) => MatchDetailView(match: targetMatch));
               }
               return null;
             },

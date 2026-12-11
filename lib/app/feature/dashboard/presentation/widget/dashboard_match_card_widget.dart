@@ -1,7 +1,7 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
@@ -26,7 +26,7 @@ class DashboardMatchCardWidget extends StatelessWidget {
 
     return InkWell(
       borderRadius: AppBorderRadius.extraLarge.radius,
-      onTap: () => NavigatorUtil.push(context, MatchDetailScreen(match: match, leagueName: leagueName)),
+      onTap: () => NavigatorUtil.push(context, MatchDetailView(match: match, leagueName: leagueName)),
       child: Container(
         margin: EdgeInsets.symmetric(vertical: AppSpacing.sm.value, horizontal: AppSpacing.lg.value),
         decoration: BoxDecoration(color: AppColors.accent, borderRadius: AppBorderRadius.extraLarge.radius),

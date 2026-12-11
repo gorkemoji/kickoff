@@ -123,6 +123,19 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
     return granted;
   }
 
+  Future<void> sendTestNotification(MatchItem match) async {
+    final id = match.id.hashCode;
+    await _notificationService.scheduleMatchStartNotification(
+      id: id,
+      matchId: match.id,
+      homeTeamName: match.homeTeam.name,
+      awayTeamName: match.awayTeam.name,
+      homeLogo: match.homeTeam.logoPath,
+      awayLogo: match.awayTeam.logoPath,
+      matchStartTime: match.startTime ?? DateTime.now(),
+    );
+  }
+
   void changeTab(int tabIndex) {
     if (state is MatchDetailLoaded) {
       final current = state as MatchDetailLoaded;

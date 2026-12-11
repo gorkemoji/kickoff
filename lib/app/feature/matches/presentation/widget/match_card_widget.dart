@@ -1,7 +1,7 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/widget/common_live_circle.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_score_container.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
@@ -28,7 +28,7 @@ class MatchCardWidget extends StatelessWidget {
       borderRadius: AppBorderRadius.large.radius,
       onTap: () => NavigatorUtil.push(
         context,
-        MatchDetailScreen(
+        MatchDetailView(
           match: match,
           leagueName: (leagueName.isNotEmpty && leagueName != 'LEAGUE')
               ? leagueName

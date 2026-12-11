@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_screen.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
@@ -94,7 +94,7 @@ class LiveActivityService {
           awayTeam: const MatchTeam(id: '', name: 'Away'),
         );
 
-        NavigatorUtil.push(context, MatchDetailScreen(match: targetMatch));
+        NavigatorUtil.push(context, MatchDetailView(match: targetMatch));
       } catch (e) { debugPrint('Deep link error: $e'); }
     });
   }
@@ -136,6 +136,8 @@ class LiveActivityService {
           : '${match.homeScore ?? 0} - ${match.awayScore ?? 0} LIVE TRACKING';
 
       final periodStartedAt = _calculatePeriodStartedAt(match);
+
+      debugPrint(match.homeTeam.logoPath);
 
       final Map<String, dynamic> activityData = {
         'matchId': match.id,
