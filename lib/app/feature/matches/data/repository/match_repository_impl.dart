@@ -29,10 +29,17 @@ class MatchRepositoryImpl implements MatchRepository {
 
   @override
   Future<List<MatchGroup>> getMatchesByDate(String date, {bool forceRefresh = false}) async {
-    if (isMock) {
+    // ekran yenilenmiyorsa önce cache bak
+    if (!forceRefresh) {
       final cachedJson = await localDataSource.getCachedMatches(date);
-      if (cachedJson != null) return _parseStages(cachedJson);
+      if (cachedJson != null) {
+        debugPrint('Loaded from Hive cache for date: $date');
+        return _parseStages(cachedJson);
+      }
+    }
 
+    // önbellekte veri yoksa veya süresi dolmuşsa api git
+    if (isMock) {
       final rawJson = await mockDataSource!.getMatchesByDate(date);
       await localDataSource.cacheMatches(date, rawJson);
       return _parseStages(rawJson);
@@ -43,7 +50,7 @@ class MatchRepositoryImpl implements MatchRepository {
         await localDataSource.cacheMatches(date, rawJson);
         return _parseStages(rawJson);
       } catch (e) {
-        debugPrint('Live API fetch error for $date: $e. Checking cache...');
+        debugPrint('Live API fetch error for $date: $e. Checking backup cache...');
         final cachedJson = await localDataSource.getCachedMatches(date);
         if (cachedJson != null) return _parseStages(cachedJson);
 
@@ -55,7 +62,7 @@ class MatchRepositoryImpl implements MatchRepository {
 
   @override
   Future<List<MatchGroup>> getLiveMatches() async {
-    Map<String, dynamic>? rawJson;
+    Map<String, dynamic> rawJson;
 
     if (isMock) {
       rawJson = await mockDataSource!.getLiveMatches();
@@ -71,15 +78,15 @@ class MatchRepositoryImpl implements MatchRepository {
     return groups
         .map(
           (g) => MatchGroup(
-            stageId: g.stageId,
-            leagueName: g.leagueName,
-            country: g.country,
-            countryCode: g.countryCode,
-            stageCode: g.stageCode,
-            badgeUrl: g.badgeUrl,
-            matches: g.matches.where((m) => m.isLive).toList(),
-          ),
-        )
+        stageId: g.stageId,
+        leagueName: g.leagueName,
+        country: g.country,
+        countryCode: g.countryCode,
+        stageCode: g.stageCode,
+        badgeUrl: g.badgeUrl,
+        matches: g.matches.where((m) => m.isLive).toList(),
+      ),
+    )
         .where((g) => g.matches.isNotEmpty)
         .toList();
   }
