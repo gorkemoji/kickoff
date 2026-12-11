@@ -25,12 +25,12 @@ class DashboardBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: .start,
       children: [
-        BaseHeaderWidget(title: context.locale.explore, subtitle: context.locale.home,
-        ).paddingSymmetric(horizontal: AppSpacing.xl.value),
+        BaseHeaderWidget(title: context.locale.explore, subtitle: context.locale.home),
         AppSpacing.md.vertical,
-        Text(context.locale.latestNews,
+        Text(
+          context.locale.latestNews,
           style: AppTypography.s16W600.copyWith(color: AppColors.accent),
-        ).paddingSymmetric(horizontal: AppSpacing.xl.value),
+        ),
         AppSpacing.md.vertical,
 
         BlocSelector<DashboardCubit, DashboardState, ({bool isLoading, List<NewsItem> newsList})>(
@@ -46,7 +46,7 @@ class DashboardBody extends StatelessWidget {
         AppSpacing.md.vertical,
         Text(context.locale.popularLeagues,
           style: AppTypography.s16W600.copyWith(color: AppColors.accent),
-        ).paddingSymmetric(horizontal: AppSpacing.xl.value),
+        ),
         AppSpacing.sm.vertical,
 
         BlocSelector<DashboardCubit, DashboardState, ({List<MatchGroup> groups, int selectedIndex})>(
@@ -84,7 +84,7 @@ class DashboardBody extends StatelessWidget {
                         child: Text(context.locale.seeAll, style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
                       ),
                     ],
-                  ).paddingSymmetric(horizontal: AppSpacing.xl.value, vertical: AppSpacing.xs.value),
+                  ),
                   DashboardStackedMatchCardWidget(match: priorityMatch, leagueName: group.leagueName),
                 ],
               );
@@ -93,6 +93,6 @@ class DashboardBody extends StatelessWidget {
           },
         ),
       ],
-    );
+    ).paddingSymmetric(horizontal: AppSpacing.lg.value);
   }
 }

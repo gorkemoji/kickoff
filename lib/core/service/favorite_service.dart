@@ -12,11 +12,20 @@ class FavoriteService {
     final uid = currentUserId;
     if (uid == null) return Stream.value([]);
 
-    return _firestore.collection('users').doc(uid).collection('favorite_teams')
-        .snapshots().map((snapshot) => snapshot.docs.map((doc) => doc.data()).toList());
+    return _firestore
+        .collection('users')
+        .doc(uid)
+        .collection('favorite_teams')
+        .snapshots()
+        .map((snapshot) => snapshot.docs.map((doc) => doc.data()).toList());
   }
 
-  Future<void> toggleFavoriteTeam({required String teamId, required String teamName, String? teamLogo}) async {
+  Future<void> toggleFavoriteTeam({
+    required String teamId,
+    required String teamName,
+    String? teamLogo,
+    String? firstColor,
+  }) async {
     final uid = currentUserId;
     if (uid == null) return;
 
@@ -31,6 +40,7 @@ class FavoriteService {
         'teamId': teamId,
         'teamName': teamName,
         'teamLogo': teamLogo ?? '',
+        'firstColor': firstColor ?? '',
         'createdAt': FieldValue.serverTimestamp(),
       });
       debugPrint('Added to favorites: $teamName');
@@ -41,8 +51,7 @@ class FavoriteService {
     final uid = currentUserId;
     if (uid == null) return false;
 
-    final doc = await _firestore.collection('users').doc(uid).collection('favorite_teams')
-        .doc(teamId).get();
+    final doc = await _firestore.collection('users').doc(uid).collection('favorite_teams').doc(teamId).get();
 
     return doc.exists;
   }

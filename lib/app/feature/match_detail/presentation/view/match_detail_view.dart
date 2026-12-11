@@ -50,7 +50,6 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
                       onTap: () => Navigator.pop(context),
                       icon: Icons.arrow_back_ios_new_outlined,
                       iconColor: AppColors.textPrimary,
-                      size: AppSizes.displaySmall.value,
                     ),
                   ).paddingOnly(left: AppSpacing.lg.value),
                   titleWidget: activeMatch.isLive ? const LiveBadgeWidget() : null,
@@ -61,7 +60,6 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
                         onTap: () => sendTestNotification(context, activeMatch),
                         icon: PhosphorIcons.bellRingingBold,
                         iconColor: AppColors.accent,
-                        size: AppSizes.displaySmall.value,
                       ),
                     ),
                     if (!isUpcoming) ...[
@@ -72,12 +70,10 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
                           onTap: () => openDetailsBottomSheet(context),
                           icon: PhosphorIcons.info,
                           iconColor: AppColors.textPrimary,
-                          size: AppSizes.displaySmall.value,
                         ),
                       ),
                     ],
                   ],
-                  actionsRightPadding: AppSpacing.lg.value,
                 ),
                 body: MatchDetailBody(match: match, leagueName: leagueName),
               );

@@ -1,6 +1,7 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
+import 'package:kickoff/app/common/widget/team_badge_placeholder.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_view.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
@@ -8,7 +9,6 @@ import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:kickoff/core/widget/base_not_found_widget.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class FavoriteTeamsWidget extends StatelessWidget {
   final List<Map<String, dynamic>> favoriteTeams;
@@ -34,6 +34,7 @@ class FavoriteTeamsWidget extends StatelessWidget {
         final teamName = team['teamName']?.toString() ?? 'Team';
         final teamId = team['teamId']?.toString() ?? '189';
         final teamLogo = team['teamLogo']?.toString();
+        final firstColor = team['firstColor']?.toString() ?? team['teamColor']?.toString();
 
         final logoUrl = AppUrls.teamLogoHigh(teamLogo);
 
@@ -60,7 +61,11 @@ class FavoriteTeamsWidget extends StatelessWidget {
                       width: 36,
                       height: 36,
                       fit: BoxFit.contain,
-                      errorWidget: const Icon(PhosphorIcons.soccerBallBold, color: AppColors.accent, size: 28),
+                      errorWidget: TeamBadgePlaceholder(
+                        teamName: teamName,
+                        firstColorHex: firstColor,
+                        size: 36,
+                      ),
                     ),
                     AppSpacing.md.horizontal,
                   ],

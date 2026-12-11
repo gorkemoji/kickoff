@@ -35,6 +35,6 @@ class DashboardStackedMatchCardWidget extends StatelessWidget {
         ),
         DashboardMatchCardWidget(match: match, leagueName: leagueName).paddingOnly(top: AppSpacing.sm.value),
       ],
-    ).paddingSymmetric(horizontal: AppSpacing.lg.value);
+    );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
+import 'package:kickoff/app/common/widget/team_badge_placeholder.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
@@ -28,6 +29,7 @@ class DashboardMatchCardWidget extends StatelessWidget {
       borderRadius: AppBorderRadius.extraLarge.radius,
       onTap: () => NavigatorUtil.push(context, MatchDetailView(match: match, leagueName: leagueName)),
       child: Container(
+        width: .infinity,
         margin: EdgeInsets.symmetric(vertical: AppSpacing.sm.value, horizontal: AppSpacing.lg.value),
         decoration: BoxDecoration(color: AppColors.accent, borderRadius: AppBorderRadius.extraLarge.radius),
         child: Column(
@@ -38,21 +40,16 @@ class DashboardMatchCardWidget extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      Container(
+                      BaseNetworkImage(
+                        homeLogo,
                         width: AppSizes.displayExtraLarge.value,
                         height: AppSizes.displayExtraLarge.value,
-                        decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
-                        child: BaseNetworkImage(
-                          homeLogo,
-                          width: AppSizes.displayExtraLarge.value,
-                          height: AppSizes.displayExtraLarge.value,
-                          fit: BoxFit.contain,
-                          errorWidget: Center(
-                            child: Text(
-                              match.homeTeam.name.isNotEmpty ? match.homeTeam.name[0].toUpperCase() : 'Home',
-                              style: AppTypography.fS18W600.copyWith(color: AppColors.textSecondary),
-                            ),
-                          ),
+                        fit: BoxFit.contain,
+                        errorWidget: TeamBadgePlaceholder(
+                          teamName: match.homeTeam.name,
+                          abbreviation: match.homeTeam.abbreviation,
+                          firstColorHex: match.homeTeam.firstColor,
+                          size: AppSizes.displayExtraLarge.value,
                         ),
                       ),
                       AppSpacing.sm.vertical,
@@ -70,21 +67,16 @@ class DashboardMatchCardWidget extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      Container(
+                      BaseNetworkImage(
+                        awayLogo,
                         width: AppSizes.displayExtraLarge.value,
                         height: AppSizes.displayExtraLarge.value,
-                        decoration: const BoxDecoration(color: Colors.black26, shape: BoxShape.circle),
-                        child: BaseNetworkImage(
-                          awayLogo,
-                          width: AppSizes.displayExtraLarge.value,
-                          height: AppSizes.displayExtraLarge.value,
-                          fit: BoxFit.contain,
-                          errorWidget: Center(
-                            child: Text(
-                              match.awayTeam.name.isNotEmpty ? match.awayTeam.name[0].toUpperCase() : 'Away',
-                              style: AppTypography.fS18W600.copyWith(color: Colors.black),
-                            ),
-                          ),
+                        fit: BoxFit.contain,
+                        errorWidget: TeamBadgePlaceholder(
+                          teamName: match.awayTeam.name,
+                          abbreviation: match.awayTeam.abbreviation,
+                          firstColorHex: match.awayTeam.firstColor,
+                          size: AppSizes.displayExtraLarge.value,
                         ),
                       ),
                       AppSpacing.sm.vertical,

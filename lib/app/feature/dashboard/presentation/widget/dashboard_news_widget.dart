@@ -18,7 +18,7 @@ class DashboardNewsWidget extends StatelessWidget {
 
     return SizedBox(height: 170,
       child: ListView.builder(scrollDirection: .horizontal, itemCount: newsList.length,
-        padding: .symmetric(horizontal: AppSpacing.md.value),
+        clipBehavior: Clip.none,
         itemBuilder: (context, index) {
           final news = newsList[index];
           return Container(width: 260, margin: .symmetric(horizontal: AppSpacing.xs.value),

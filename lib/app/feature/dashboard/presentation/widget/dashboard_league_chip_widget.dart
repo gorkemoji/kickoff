@@ -22,7 +22,7 @@ class DashboardLeagueChipWidget extends StatelessWidget {
       height: AppSizes.displayExtraLarge.value,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg.value),
+        clipBehavior: .none,
         itemCount: groups.length,
         itemBuilder: (context, index) {
           final isSelected = index == selectedIndex;

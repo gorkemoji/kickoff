@@ -78,7 +78,7 @@ class MatchDetailBody extends StatelessWidget with MatchDetailMixin {
                           pastMatches: state.pastMatches,
                         ),
                     ],
-                    const Spacer(),
+                    AppSpacing.md.vertical,
                     Padding(
                       padding: EdgeInsets.all(AppSpacing.lg.value),
                       child: Row(
