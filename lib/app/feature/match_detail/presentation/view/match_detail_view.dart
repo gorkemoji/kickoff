@@ -7,6 +7,7 @@ import 'package:kickoff/app/feature/match_detail/presentation/mixin/match_detail
 import 'package:kickoff/app/feature/match_detail/presentation/widget/live_badge_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_body.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/core/constant/app_sizes.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
@@ -34,6 +35,7 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
           return BlocBuilder<MatchDetailCubit, MatchDetailState>(
             builder: (context, state) {
               final activeMatch = (state is MatchDetailLoaded && state.match != null) ? state.match! : match;
+              final isUpcoming = activeMatch.status == MatchStatus.upcoming;
 
               return BaseScaffold(
                 backgroundColor: Colors.black,
@@ -62,16 +64,18 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
                         size: AppSizes.displaySmall.value,
                       ),
                     ),
-                    AppSpacing.sm.horizontal,
-                    Center(
-                      child: BaseCircleButton(
-                        bgColor: AppColors.darkGrey,
-                        onTap: () => openDetailsBottomSheet(context),
-                        icon: PhosphorIcons.info,
-                        iconColor: AppColors.textPrimary,
-                        size: AppSizes.displaySmall.value,
+                    if (!isUpcoming) ...[
+                      AppSpacing.sm.horizontal,
+                      Center(
+                        child: BaseCircleButton(
+                          bgColor: AppColors.darkGrey,
+                          onTap: () => openDetailsBottomSheet(context),
+                          icon: PhosphorIcons.info,
+                          iconColor: AppColors.textPrimary,
+                          size: AppSizes.displaySmall.value,
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                   actionsRightPadding: AppSpacing.lg.value,
                 ),

@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             title: 'Kickoff',
             locale: localeState.locale,
-            localizationsDelegates: const [
+            localizationsDelegates: [
               AppLocalizations.delegate,
               ...GlobalMaterialLocalizations.delegates,
             ],
@@ -72,6 +72,10 @@ class MyApp extends StatelessWidget {
             },
             onUnknownRoute: (settings) {
               return MaterialPageRoute(builder: (_) => const SplashView());
+            },
+            builder: (context, child) {
+              return MaterialUiCompatibilityBridge(child: child!,
+              );
             },
             home: const SplashView(),
           );

@@ -6,7 +6,6 @@ import 'package:kickoff/app/feature/match_detail/presentation/mixin/match_detail
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_header_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/past_matches_shimmer_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/past_matches_widget.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/widget/play_button.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/core/constant/app_assets.dart';
@@ -24,13 +23,14 @@ class MatchDetailBody extends StatelessWidget with MatchDetailMixin {
   final MatchItem match;
   final String leagueName;
 
-  const MatchDetailBody({super.key, required this.match, required this.leagueName});
+  const MatchDetailBody({super.key, required this.leagueName, required this.match});
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MatchDetailCubit, MatchDetailState>(
       builder: (context, state) {
         final activeMatch = (state is MatchDetailLoaded && state.match != null) ? state.match! : match;
+        final isUpcoming = activeMatch.status == MatchStatus.upcoming;
         final showNotificationButton = activeMatch.status != MatchStatus.finished;
 
         return Stack(
@@ -67,15 +67,18 @@ class MatchDetailBody extends StatelessWidget with MatchDetailMixin {
                 child: Column(
                   children: [
                     MatchHeaderWidget(match: activeMatch).paddingSymmetric(horizontal: AppSpacing.lg.value),
-                    Expanded(child: Center(child: PlayButton(onPlay: () {}))),
-                    if (state is MatchDetailLoading)
-                      const PastMatchesShimmerWidget()
-                    else if (state is MatchDetailLoaded && state.pastMatches.isNotEmpty)
-                      PastMatchesWidget(
-                        homeTeam: activeMatch.homeTeam,
-                        awayTeam: activeMatch.awayTeam,
-                        pastMatches: state.pastMatches,
-                      ),
+                    const Spacer(),
+                    if (!isUpcoming) ...[
+                      if (state is MatchDetailLoading)
+                        const PastMatchesShimmerWidget()
+                      else if (state is MatchDetailLoaded && state.pastMatches.isNotEmpty)
+                        PastMatchesWidget(
+                          homeTeam: activeMatch.homeTeam,
+                          awayTeam: activeMatch.awayTeam,
+                          pastMatches: state.pastMatches,
+                        ),
+                    ],
+                    const Spacer(),
                     Padding(
                       padding: EdgeInsets.all(AppSpacing.lg.value),
                       child: Row(
