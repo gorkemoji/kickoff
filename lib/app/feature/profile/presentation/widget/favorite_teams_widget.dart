@@ -1,9 +1,10 @@
-import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_screen.dart';
-import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
-import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_screen.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
+import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';

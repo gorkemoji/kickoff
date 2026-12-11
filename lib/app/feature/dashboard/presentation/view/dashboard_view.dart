@@ -4,7 +4,7 @@ import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/cubit/dashboard_cubit.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_body.dart';
-import 'package:kickoff/app/feature/notification/presentation/view/notification_screen.dart';
+import 'package:kickoff/app/feature/notification/presentation/view/notification_view.dart';
 import 'package:kickoff/core/constant/app_assets.dart';
 import 'package:kickoff/core/constant/app_sizes.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
@@ -26,16 +26,20 @@ class DashboardView extends StatelessWidget {
         withSafeAreaBottom: false,
         backgroundColor: AppColors.bgDark,
         appBar: BaseAppBar(
-          leading: Image.asset(AppAssets.appIcon, fit: .contain, height: AppSizes.displayMaximum.value,
+          leading: Image.asset(
+            AppAssets.appIcon,
+            fit: BoxFit.contain,
+            height: AppSizes.displayMaximum.value,
           ).paddingOnly(left: AppSizes.body.value),
           actions: [
-            BaseCircleButton(icon: PhosphorIcons.bellBold,
-              onTap: () => NavigatorUtil.push(context, const NotificationScreen()),
+            BaseCircleButton(
+              icon: PhosphorIcons.bellBold,
+              onTap: () => NavigatorUtil.push(context, const NotificationView()),
             ),
           ],
         ),
-        body: SingleChildScrollView(
-          padding: .only(bottom: AppSizes.displayMaximum.value),
+        body: const SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: 100),
           child: DashboardBody(),
         ),
       ),
