@@ -2,7 +2,7 @@ import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
 import 'package:kickoff/app/feature/league_detail/domain/entity/standing_item.dart';
-import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_screen.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_view.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
@@ -23,7 +23,7 @@ class StandingRowWidget extends StatelessWidget {
       borderRadius: AppBorderRadius.medium.radius,
       onTap: () => NavigatorUtil.push(
         context,
-        TeamDetailScreen(
+        TeamDetailView(
           teamId: item.teamId,
           teamName: item.teamName,
           teamLogo: item.teamLogo,

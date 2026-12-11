@@ -1,11 +1,9 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/constant/app_urls.dart';
-import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_screen.dart';
+import 'package:kickoff/app/feature/team_detail/presentation/view/team_detail_view.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:kickoff/core/widget/base_not_found_widget.dart';
@@ -27,7 +25,7 @@ class FavoriteTeamsWidget extends StatelessWidget {
           borderRadius: AppBorderRadius.extraLarge.radius,
         ),
         child: const BaseNotFoundWidget(),
-      ).paddingAll(AppSpacing.xl.value);
+      );
     }
 
     return Column(
@@ -45,7 +43,7 @@ class FavoriteTeamsWidget extends StatelessWidget {
             borderRadius: AppBorderRadius.extraLarge.radius,
             onTap: () => NavigatorUtil.push(
               context,
-              TeamDetailScreen(teamId: teamId, teamName: teamName, teamLogo: teamLogo),
+              TeamDetailView(teamId: teamId, teamName: teamName, teamLogo: teamLogo),
             ),
             child: Container(
               width: double.infinity,
@@ -71,9 +69,6 @@ class FavoriteTeamsWidget extends StatelessWidget {
                   ),
                   const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white38, size: 16),
                 ],
-              ).paddingSymmetric(
-                horizontal: AppSpacing.lg.value,
-                vertical: AppSpacing.md.value,
               ),
             ),
           ),
