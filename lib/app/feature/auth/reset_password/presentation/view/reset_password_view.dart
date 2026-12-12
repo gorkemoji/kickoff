@@ -17,8 +17,10 @@ class ResetPasswordView extends StatelessWidget with MapMixin {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<ResetPasswordCubit>(),
-      child: BaseScaffold(backgroundColor: AppColors.bgDark, withSafeArea: true,
-        appBar: const BaseAppBar(iconColor: AppColors.accent),
+      child: BaseScaffold(
+        backgroundColor: AppColors.bgDark,
+        withSafeArea: true,
+        appBar: const BaseAppBar(),
         body: BlocListener<ResetPasswordCubit, ResetPasswordState>(
           listener: (context, state) {
             switch (state) {

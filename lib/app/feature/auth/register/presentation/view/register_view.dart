@@ -16,8 +16,10 @@ class RegisterView extends StatelessWidget with MapMixin {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(create: (context) => sl<RegisterCubit>(),
-      child: BaseScaffold(backgroundColor: AppColors.bgDark,
-        withSafeArea: true, appBar: const BaseAppBar(),
+      child: BaseScaffold(
+        backgroundColor: AppColors.bgDark,
+        withSafeArea: true,
+        appBar: const BaseAppBar(),
         body: BlocListener<RegisterCubit, RegisterState>(
           listener: (context, state) {
             switch (state) {

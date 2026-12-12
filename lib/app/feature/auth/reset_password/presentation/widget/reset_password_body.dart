@@ -6,7 +6,6 @@ import 'package:kickoff/app/feature/auth/reset_password/presentation/cubit/reset
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ResetPasswordBody extends StatelessWidget {
@@ -45,7 +44,7 @@ class ResetPasswordBody extends StatelessWidget {
               },
             ),
           ],
-        ).paddingAll(AppSpacing.md.value),
+        ),
       ),
     );
   }

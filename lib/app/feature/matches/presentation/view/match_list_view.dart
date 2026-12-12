@@ -22,20 +22,15 @@ class MatchListView extends StatelessWidget {
       create: (context) => sl<MatchCubit>()..fetchMatches(),
       child: BaseScaffold(
         withSafeArea: true,
-        withSafeAreaBottom: false,
-        extendBody: true,
         appBar: BaseAppBar(
           leadingWidth: AppSizes.displayMaximum.value,
-          leading: Image.asset(AppAssets.appIcon, fit: BoxFit.contain).paddingOnly(left: AppSpacing.lg.value),
+          leading: Image.asset(AppAssets.appIcon, fit: BoxFit.contain),
           actions: [
             BaseCircleButton(
               onTap: () {},
-              bgColor: AppColors.darkGrey,
               icon: PhosphorIcons.magnifyingGlassBold,
-              iconColor: AppColors.textPrimary,
             ),
           ],
-          actionsRightPadding: AppSpacing.xl.value,
         ),
         backgroundColor: AppColors.bgDark,
         body: const MatchListBody(),

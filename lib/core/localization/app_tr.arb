@@ -12,6 +12,14 @@
   "liveNow": "CANLI MAÇLAR",
   "draw": "BERABERE",
 
+  "settings": "Ayarlar",
+  "accountSettings": "Hesap Ayarları",
+  "appSettings": "Uygulama Ayarları",
+  "legalAndPrivacy": "Yasal & Gizlilik",
+  "touchToRead": "Okumak için dokunun",
+  "privacyPolicy": "Gizlilik Sözleşmesi",
+  "language": "Dil",
+
   "welcomeBack": "Tekrar Hoş Geldiniz!",
   "signInDescription": "Favori maçlarınıza ve takımlarınıza erişmek için giriş yapın.",
   "createAccount": "Hesap Oluştur",
@@ -120,5 +128,6 @@
   "invalidPassword": "Lütfen geçerli bir parola girin.",
   "weakPassword": "Şifre en az 6 karakter olmalıdır.",
   "tooManyRequests": "Çok fazla başarısız deneme. Lütfen daha sonra deneyin.",
-  "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor."
+  "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor.",
+  "lastMatch": "Son Maç"
 }

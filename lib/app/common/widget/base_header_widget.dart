@@ -11,7 +11,7 @@ class BaseHeaderWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: AppTypography.s24W800),
+        title != '' ? Text(title, style: AppTypography.s24W800) : const SizedBox.shrink(),
         Text(subtitle.toUpperCase(), style: AppTypography.fS36W600.copyWith(color: Colors.white), overflow: TextOverflow.ellipsis,),
       ],
     );

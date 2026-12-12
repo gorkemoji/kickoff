@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,9 +22,9 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.textStyle,
     this.actions,
     this.leading,
-    this.leadingWidth = 72,
+    this.leadingWidth = 86,
     this.backgroundColor = Colors.transparent,
-    this.iconColor,
+    this.iconColor = AppColors.accent,
     this.systemOverlayStyle,
     this.actionsRightPadding = 16,
   });
@@ -41,8 +42,8 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions,
       actionsPadding: .only(right: actionsRightPadding),
       titleTextStyle: textStyle ?? AppTypography.s18W600,
-      iconTheme: iconColor != null ? IconThemeData(color: iconColor) : null,
-      actionsIconTheme: iconColor != null ? IconThemeData(color: iconColor) : null,
+      iconTheme: IconThemeData(color: iconColor),
+      actionsIconTheme: IconThemeData(color: iconColor),
       systemOverlayStyle: systemOverlayStyle ?? (iconColor == Colors.black ? SystemUiOverlayStyle.dark : null),
     );
   }

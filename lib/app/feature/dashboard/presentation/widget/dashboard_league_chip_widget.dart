@@ -19,10 +19,11 @@ class DashboardLeagueChipWidget extends StatelessWidget {
     if (groups.isEmpty) return const SizedBox.shrink();
 
     return SizedBox(
-      height: AppSizes.displayExtraLarge.value,
+      height: AppSizes.displayLarge.value,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         clipBehavior: .none,
+        padding: .zero,
         itemCount: groups.length,
         itemBuilder: (context, index) {
           final isSelected = index == selectedIndex;

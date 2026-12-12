@@ -12,6 +12,14 @@
   "liveNow": "LIVE NOW",
   "draw": "DRAW",
 
+  "settings": "Settings",
+  "accountSettings": "Account Settings",
+  "appSettings": "App Settings",
+  "legalAndPrivacy": "Legal & Privacy",
+  "touchToRead": "Touch to read",
+  "privacyPolicy": "Privacy Policy",
+  "language": "Language",
+
   "welcomeBack": "Welcome Back!",
   "signInDescription": "Sign in to access your favorite matches and teams.",
   "createAccount": "Create Account",
@@ -181,5 +189,6 @@
   "invalidPassword": "Please enter a valid password.",
   "weakPassword": "Password should be at least 6 characters long.",
   "tooManyRequests": "Too many unsuccessful attempts. Please try again later.",
-  "requiresRecentLogin": "Account deletion requires you to re-login for security reasons. Please login again."
+  "requiresRecentLogin": "Account deletion requires you to re-login for security reasons. Please login again.",
+  "lastMatch": "Last Match"
 }

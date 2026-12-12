@@ -63,7 +63,7 @@ class RegisterBody extends StatelessWidget {
             BlocBuilder<RegisterCubit, RegisterState>(
               builder: (context, state) {
                 return SizedBox(
-                  width: double.infinity,
+                  width: .infinity,
                   child: BaseButton(
                     borderRadius: AppBorderRadius.extraLarge.value,
                     title: context.locale.signUp,

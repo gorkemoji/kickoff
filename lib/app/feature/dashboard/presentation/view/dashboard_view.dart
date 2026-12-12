@@ -1,13 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/widget/base_circle_button.dart';
+import 'package:kickoff/app/common/widget/base_icon_leading.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/cubit/dashboard_cubit.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_body.dart';
 import 'package:kickoff/app/feature/notification/presentation/view/notification_view.dart';
-import 'package:kickoff/core/constant/app_assets.dart';
-import 'package:kickoff/core/constant/app_sizes.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
@@ -21,13 +18,9 @@ class DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(create: (context) => sl<DashboardCubit>()..loadDashboard(),
       child: BaseScaffold(
-        backgroundColor: AppColors.bgDark,
+        withSafeArea: true,
         appBar: BaseAppBar(
-          leading: Image.asset(
-            AppAssets.appIcon,
-            fit: BoxFit.contain,
-            height: AppSizes.displayMaximum.value,
-          ).paddingOnly(left: AppSizes.body.value),
+          leading: BaseIconLeading(),
           actions: [
             BaseCircleButton(
               icon: PhosphorIcons.bellBold,
@@ -35,10 +28,7 @@ class DashboardView extends StatelessWidget {
             ),
           ],
         ),
-        body: const SingleChildScrollView(
-          padding: .only(bottom: 100),
-          child: DashboardBody(),
-        ),
+        body: const DashboardBody()
       ),
     );
   }

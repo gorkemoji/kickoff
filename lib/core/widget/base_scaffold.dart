@@ -1,3 +1,5 @@
+import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,33 +14,40 @@ class BaseScaffold extends StatelessWidget {
   final bool extendBodyBehindAppBar;
   final bool extendBody;
   final bool withSafeArea;
-  final bool withSafeAreaBottom;
 
   const BaseScaffold({super.key, this.appBar, required this.body, this.bottomNavigationBar,
     this.floatingActionButton,
     this.backgroundImage,
     this.gradient,
-    this.backgroundColor,
+    this.backgroundColor = AppColors.bgDark,
     this.extendBodyBehindAppBar = false,
     this.extendBody = false,
     this.withSafeArea = false,
-    this.withSafeAreaBottom = true,
   });
 
   @override
   Widget build(BuildContext context) {
     final safeBody = withSafeArea
-        ? SafeArea(bottom: withSafeAreaBottom, child: body).paddingSymmetric(horizontal: 20)
+        ? SafeArea(
+            bottom: false,
+            top: true,
+            left: false,
+            right: false,
+            child: body.paddingSymmetric(horizontal: AppSpacing.xl.value)
+          )
         : body;
     final hasDecoration = gradient != null || backgroundImage != null;
 
     return Scaffold(
-      backgroundColor: hasDecoration ? Colors.transparent : backgroundColor,
+      backgroundColor: backgroundColor,
       extendBodyBehindAppBar: extendBodyBehindAppBar,
       extendBody: extendBody,
       appBar: appBar,
       body: hasDecoration
-          ? Container(width: double.infinity, height: double.infinity, decoration: BoxDecoration(image: backgroundImage, gradient: gradient),
+          ? Container(
+              width: .infinity,
+              height: .infinity,
+              decoration: BoxDecoration(image: backgroundImage, gradient: gradient),
               child: safeBody,
             )
           : safeBody,

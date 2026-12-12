@@ -16,9 +16,10 @@ class LoginView extends StatelessWidget with MapMixin {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(create: (context) => sl<LoginCubit>(),
-      child: BaseScaffold(backgroundColor: AppColors.bgDark,
+      child: BaseScaffold(
+        backgroundColor: AppColors.bgDark,
         withSafeArea: true,
-        appBar: const BaseAppBar(iconColor: AppColors.accent),
+        appBar: const BaseAppBar(),
         body: BlocListener<LoginCubit, LoginState>(
           listener: (context, state) {
             switch (state) {
