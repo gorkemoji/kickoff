@@ -3,7 +3,6 @@ import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/view/register_view.dart';
 import 'package:kickoff/app/feature/main/presentation/view/main_view.dart';
 import 'package:kickoff/core/constant/app_assets.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:lottie/lottie.dart';
@@ -20,9 +19,11 @@ class AuthWrapper extends StatelessWidget {
         if (state is Authenticated) return const MainView();
         if (state is Unauthenticated) return const RegisterView();
 
-        return BaseScaffold(backgroundColor: AppColors.bgDark,
+        return BaseScaffold(
           body: Center(
-            child: Lottie.asset(AppAssets.splashAnimation, fit: .contain,
+            child: Lottie.asset(
+              AppAssets.splashAnimation,
+              fit: BoxFit.contain,
               width: MediaQueryUtil.getDeviceWidth(context),
               height: MediaQueryUtil.getDeviceHeight(context),
             ),

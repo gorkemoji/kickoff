@@ -1,13 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/widget/base_circle_button.dart';
+import 'package:kickoff/app/common/widget/base_icon_leading.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_list_body.dart';
-import 'package:kickoff/core/constant/app_assets.dart';
-import 'package:kickoff/core/constant/app_sizes.dart';
-import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,8 +19,7 @@ class MatchListView extends StatelessWidget {
       child: BaseScaffold(
         withSafeArea: true,
         appBar: BaseAppBar(
-          leadingWidth: AppSizes.displayMaximum.value,
-          leading: Image.asset(AppAssets.appIcon, fit: BoxFit.contain),
+          leading: BaseIconLeading(),
           actions: [
             BaseCircleButton(
               onTap: () {},
@@ -32,7 +27,6 @@ class MatchListView extends StatelessWidget {
             ),
           ],
         ),
-        backgroundColor: AppColors.bgDark,
         body: const MatchListBody(),
       ),
     );

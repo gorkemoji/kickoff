@@ -38,43 +38,40 @@ class FavoriteTeamsWidget extends StatelessWidget {
 
         final logoUrl = AppUrls.teamLogoHigh(teamLogo);
 
-        return Container(
-          margin: EdgeInsets.only(bottom: AppSpacing.sm.value),
-          child: InkWell(
-            borderRadius: AppBorderRadius.extraLarge.radius,
-            onTap: () => NavigatorUtil.push(
-              context,
-              TeamDetailView(teamId: teamId, teamName: teamName, teamLogo: teamLogo),
+        return InkWell(
+          borderRadius: AppBorderRadius.extraLarge.radius,
+          onTap: () => NavigatorUtil.push(context,
+            TeamDetailView(teamId: teamId, teamName: teamName, teamLogo: teamLogo),
+          ),
+          child: Container(
+            padding: .all(16),
+            margin: .symmetric(vertical: 4),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: AppColors.darkGrey,
+              borderRadius: AppBorderRadius.medium.radius,
             ),
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.darkGrey,
-                borderRadius: AppBorderRadius.extraLarge.radius,
-                border: Border.all(color: Colors.white12, width: 1),
-              ),
-              child: Row(
-                children: [
-                  if (logoUrl.isNotEmpty) ...[
-                    BaseNetworkImage(
-                      logoUrl,
-                      width: 36,
-                      height: 36,
-                      fit: BoxFit.contain,
-                      errorWidget: TeamBadgePlaceholder(
-                        teamName: teamName,
-                        firstColorHex: firstColor,
-                        size: 36,
-                      ),
+            child: Row(
+              children: [
+                if (logoUrl.isNotEmpty) ...[
+                  BaseNetworkImage(
+                    logoUrl,
+                    width: 36,
+                    height: 36,
+                    fit: BoxFit.contain,
+                    errorWidget: TeamBadgePlaceholder(
+                      teamName: teamName,
+                      firstColorHex: firstColor,
+                      size: 36,
                     ),
-                    AppSpacing.md.horizontal,
-                  ],
-                  Expanded(
-                    child: Text(teamName, style: AppTypography.s16W600, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
-                  const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white38, size: 16),
+                  AppSpacing.md.horizontal,
                 ],
-              ),
+                Expanded(
+                  child: Text(teamName, style: AppTypography.s16W600, maxLines: 1, overflow: TextOverflow.ellipsis),
+                ),
+                const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white38, size: 16),
+              ],
             ),
           ),
         );

@@ -8,9 +8,6 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/live_badge_
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_body.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
-import 'package:kickoff/core/constant/app_sizes.dart';
-import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,34 +40,21 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
                 extendBodyBehindAppBar: true,
                 extendBody: true,
                 appBar: BaseAppBar(
-                  backgroundColor: Colors.transparent,
-                  leading: Center(
-                    child: BaseCircleButton(
-                      bgColor: AppColors.darkGrey,
-                      onTap: () => Navigator.pop(context),
-                      icon: Icons.arrow_back_ios_new_outlined,
-                      iconColor: AppColors.textPrimary,
-                    ),
-                  ).paddingOnly(left: AppSpacing.lg.value),
+                  leading: BaseCircleButton(
+                    onTap: () => Navigator.pop(context),
+                    icon: Icons.arrow_back_ios_new_outlined,
+                  ),
                   titleWidget: activeMatch.isLive ? const LiveBadgeWidget() : null,
                   actions: [
-                    Center(
-                      child: BaseCircleButton(
-                        bgColor: AppColors.darkGrey,
-                        onTap: () => sendTestNotification(context, activeMatch),
-                        icon: PhosphorIcons.bellRingingBold,
-                        iconColor: AppColors.accent,
-                      ),
+                    BaseCircleButton(
+                      onTap: () => sendTestNotification(context, activeMatch),
+                      icon: PhosphorIcons.bellRingingBold,
+                      iconColor: AppColors.accent,
                     ),
                     if (!isUpcoming) ...[
-                      AppSpacing.sm.horizontal,
-                      Center(
-                        child: BaseCircleButton(
-                          bgColor: AppColors.darkGrey,
-                          onTap: () => openDetailsBottomSheet(context),
-                          icon: PhosphorIcons.info,
-                          iconColor: AppColors.textPrimary,
-                        ),
+                      BaseCircleButton(
+                        onTap: () => openDetailsBottomSheet(context),
+                        icon: PhosphorIcons.info,
                       ),
                     ],
                   ],

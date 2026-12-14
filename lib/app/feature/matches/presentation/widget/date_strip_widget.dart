@@ -24,7 +24,7 @@ class DateStripWidget extends StatelessWidget {
       selector: (state) => state is MatchLoaded ? state.selectedDate : today,
       builder: (context, selectedDate) {
         return SizedBox(
-          height: AppSizes.displayMaximum.value,
+          height: AppSizes.displayExtraLarge.value,
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: AppSpacing.xs.value),
             scrollDirection: Axis.horizontal,

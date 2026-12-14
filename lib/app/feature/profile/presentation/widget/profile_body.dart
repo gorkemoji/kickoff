@@ -7,7 +7,6 @@ import 'package:kickoff/app/feature/profile/presentation/widget/favorite_teams_w
 import 'package:kickoff/app/feature/profile/presentation/widget/profile_header_widget.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileBody extends StatelessWidget {
@@ -21,20 +20,20 @@ class ProfileBody extends StatelessWidget {
         final favoriteTeams = state is ProfileLoaded ? state.favoriteTeams : <Map<String, dynamic>>[];
 
         return SingleChildScrollView(
-          padding: const EdgeInsets.only(bottom: 120),
+          padding: const .only(bottom: 100),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BaseHeaderWidget(subtitle: context.locale.profile, title: '').paddingSymmetric(horizontal: AppSpacing.lg.value),
+              BaseHeaderWidget(subtitle: context.locale.profile, title: ''),
               AppSpacing.lg.vertical,
-              ProfileHeaderWidget(email: email).paddingSymmetric(horizontal: AppSpacing.lg.value),
+              ProfileHeaderWidget(email: email),
               AppSpacing.xl.vertical,
               Text(
                 context.locale.favoriteTeams,
                 style: AppTypography.s16W600.copyWith(color: AppColors.accent),
-              ).paddingSymmetric(horizontal: AppSpacing.lg.value),
+              ),
               AppSpacing.md.vertical,
-              FavoriteTeamsWidget(favoriteTeams: favoriteTeams).paddingSymmetric(horizontal: AppSpacing.lg.value),
+              FavoriteTeamsWidget(favoriteTeams: favoriteTeams),
             ],
           ),
         );

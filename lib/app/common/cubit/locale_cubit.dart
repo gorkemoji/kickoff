@@ -15,8 +15,11 @@ class LocaleCubit extends Cubit<LocaleState> {
   Future<void> _initLocale() async {
     final savedCode = await _localeService.getSavedLocaleCode();
 
-    if (savedCode != null && savedCode.isNotEmpty) { emit(LocaleState(Locale(savedCode))); }
-    else { emit(const LocaleState(Locale('en', 'US'))); }
+    if (savedCode != null && savedCode.isNotEmpty) {
+      emit(LocaleState(Locale(savedCode)));
+    } else {
+      emit(const LocaleState(Locale('en', 'US')));
+    }
 
     await syncLocaleFromFirestore();
   }

@@ -37,7 +37,7 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
       scrolledUnderElevation: 0,
       centerTitle: true,
       title: titleWidget ?? (title != null ? Text(title!) : null),
-      leading: leading,
+      leading: leading != null ? Center(child: leading) : null,
       leadingWidth: leadingWidth,
       actions: actions,
       actionsPadding: .only(right: actionsRightPadding),

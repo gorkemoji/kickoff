@@ -16,7 +16,8 @@ class DashboardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => sl<DashboardCubit>()..loadDashboard(),
+    return BlocProvider(
+      create: (context) => sl<DashboardCubit>()..loadDashboard(),
       child: BaseScaffold(
         withSafeArea: true,
         appBar: BaseAppBar(

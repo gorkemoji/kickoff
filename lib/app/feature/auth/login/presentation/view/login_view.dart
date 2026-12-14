@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/auth/login/presentation/cubit/login_cubit.dart';
 import 'package:kickoff/app/feature/auth/login/presentation/widget/login_body.dart';
@@ -15,9 +14,9 @@ class LoginView extends StatelessWidget with MapMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => sl<LoginCubit>(),
+    return BlocProvider(
+      create: (context) => sl<LoginCubit>(),
       child: BaseScaffold(
-        backgroundColor: AppColors.bgDark,
         withSafeArea: true,
         appBar: const BaseAppBar(),
         body: BlocListener<LoginCubit, LoginState>(

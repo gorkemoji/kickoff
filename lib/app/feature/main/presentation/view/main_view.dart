@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/main/presentation/constant/main_tab.dart';
 import 'package:kickoff/app/feature/main/presentation/cubit/main_cubit.dart';
@@ -14,11 +13,11 @@ class MainView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => sl<MainCubit>(),
+    return BlocProvider(
+      create: (context) => sl<MainCubit>(),
       child: BlocBuilder<MainCubit, MainState>(
         builder: (context, state) {
           return BaseScaffold(
-            backgroundColor: AppColors.bgDark,
             extendBody: true,
             body: IndexedStack(
               index: state.currentIndex,

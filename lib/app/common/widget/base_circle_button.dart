@@ -16,8 +16,18 @@ class BaseCircleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(width: size, height: size, decoration: BoxDecoration(color: bgColor, shape: .circle),
-      child: IconButton(padding: .zero, icon: Icon(icon, color: iconColor, size: 18), onPressed: onTap),
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: bgColor, shape: .circle),
+      child: IconButton(
+        padding: .zero,
+        icon: Icon(
+          icon,
+          color: iconColor,
+          size: 18
+        ),
+        onPressed: onTap),
     );
   }
 }

@@ -13,13 +13,16 @@ class OnboardingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BaseScaffold(
-      backgroundImage: const DecorationImage(fit: BoxFit.cover,
+      backgroundImage: const DecorationImage(
+        fit: BoxFit.cover,
         image: AssetImage(AppAssets.onboardingImage),
       ),
       extendBodyBehindAppBar: true,
       appBar: BaseAppBar(actions: const [LanguageSwitchWidget()],
-        leading: Image.asset(AppAssets.appIcon,
-          fit: BoxFit.contain).paddingOnly(left: AppSpacing.md.value),
+        leading: Image.asset(
+          AppAssets.appIcon,
+          fit: BoxFit.contain
+        ).paddingOnly(left: AppSpacing.md.value),
       ),
       body: OnboardingBody()
     );

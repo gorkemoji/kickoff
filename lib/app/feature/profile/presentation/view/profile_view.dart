@@ -1,17 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/widget/base_circle_button.dart';
-import 'package:kickoff/app/common/widget/language_switch_widget.dart';
+import 'package:kickoff/app/common/widget/base_icon_leading.dart';
 import 'package:kickoff/app/di/service_locator.dart';
-import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/profile/presentation/cubit/profile_cubit.dart';
 import 'package:kickoff/app/feature/profile/presentation/widget/profile_body.dart';
-import 'package:kickoff/core/constant/app_assets.dart';
-import 'package:kickoff/core/constant/app_sizes.dart';
-import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
+import 'package:kickoff/app/feature/settings/presentation/view/settings_view.dart';
 import 'package:kickoff/core/service/favorite_service.dart';
-import 'package:kickoff/core/util/dialog_util.dart';
+import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,34 +22,14 @@ class ProfileView extends StatelessWidget {
       child: BaseScaffold(
         withSafeArea: true,
         appBar: BaseAppBar(
-          backgroundColor: Colors.transparent,
-          leadingWidth: AppSizes.displayMaximum.value,
-          leading: Image.asset(AppAssets.appIcon, fit: BoxFit.contain).paddingOnly(left: AppSpacing.lg.value),
+          leading: BaseIconLeading(),
           actions: [
-            const LanguageSwitchWidget(),
-            AppSpacing.sm.horizontal,
             BaseCircleButton(
-              bgColor: AppColors.darkGrey,
-              icon: PhosphorIcons.trash,
-              onTap: () => DialogUtil.showDeleteAccountDialog(
-                context,
-                onConfirm: () => context.read<AuthCubit>().deleteAccount(),
-              ),
-              iconColor: Colors.red,
-              size: AppSizes.displaySmall.value,
-            ),
-            AppSpacing.sm.horizontal,
-            BaseCircleButton(
-              bgColor: AppColors.darkGrey,
-              icon: PhosphorIcons.signOutBold,
-              onTap: () => context.read<AuthCubit>().logout(),
-              iconColor: Colors.red,
-              size: AppSizes.displaySmall.value,
+              icon: PhosphorIcons.gearBold,
+              onTap: () => NavigatorUtil.push(context, const SettingsView()),
             ),
           ],
-          actionsRightPadding: AppSpacing.xl.value,
         ),
-        backgroundColor: AppColors.bgDark,
         body: const ProfileBody(),
       ),
     );

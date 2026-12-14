@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/auth/presentation/mixin/map_mixin.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/cubit/register_cubit.dart';
@@ -15,9 +14,9 @@ class RegisterView extends StatelessWidget with MapMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => sl<RegisterCubit>(),
+    return BlocProvider(
+      create: (context) => sl<RegisterCubit>(),
       child: BaseScaffold(
-        backgroundColor: AppColors.bgDark,
         withSafeArea: true,
         appBar: const BaseAppBar(),
         body: BlocListener<RegisterCubit, RegisterState>(
