@@ -18,6 +18,9 @@
   "legalAndPrivacy": "Legal & Privacy",
   "touchToRead": "Touch to read",
   "privacyPolicy": "Privacy Policy",
+  "privacyPolicyTitle": "Privacy Policy & KVKK",
+  "kvkkHeader": "Personal Data Protection & Privacy Policy",
+  "kvkkContent": "1. Data Controller\nAs Kickoff, we commit to protecting your personal data and ensuring your privacy under the Personal Data Protection Law (\"KVKK\").\n\n2. Processed Personal Data\nYour email address, favorite team preferences, and notification permissions provided during registration and app usage are processed.\n\n3. Purpose of Processing\nYour collected personal data is processed for live score tracking, favorite match notifications, user session management, and improving application experience.\n\n4. Data Transfer and Security\nYour personal data is securely stored encrypted in Firebase / Google Cloud infrastructures. It is never sold or transferred to third-party advertisers or data brokers.\n\n5. Your Rights\nUnder KVKK, you have the right to request deletion of your data (via Delete Account option), update your information, or learn whether your data is being processed.",
   "language": "Language",
 
   "welcomeBack": "Welcome Back!",

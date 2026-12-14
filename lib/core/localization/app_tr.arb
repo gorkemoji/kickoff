@@ -17,7 +17,10 @@
   "appSettings": "Uygulama Ayarları",
   "legalAndPrivacy": "Yasal & Gizlilik",
   "touchToRead": "Okumak için dokunun",
-  "privacyPolicy": "Gizlilik Sözleşmesi",
+  "privacyPolicy": "Gizlilik Politikası",
+  "privacyPolicyTitle": "KVKK ve Gizlilik Politikası",
+  "kvkkHeader": "Kişisel Verilerin Korunması ve Gizlilik Politikası",
+  "kvkkContent": "1. Veri Sorumlusu\nKickoff uygulaması olarak, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") kapsamında kişisel verilerinizi korumayı ve gizliliğinizi sağlamayı ilke ediniyoruz.\n\n2. İşlenen Kişisel Verileriniz\nUygulamamız üzerinde üyelik oluştururken ve kullanırken sağladığınız e-posta adresi, favori takım tercihleri ve bildirim izin durumları işlenmektedir.\n\n3. Verilerin İşlenme Amacı\nToplanan kişisel verileriniz; canlı skor takibi, favori maç bildirimleri gönderimi, kullanıcı oturum yönetimi ve uygulama deneyimini iyileştirmek amacıyla işlenir.\n\n4. Verilerin Aktarılması ve Güvenliği\nKişisel verileriniz, Firebase / Google Cloud güvenli altyapılarında şifrelenmiş olarak saklanır. 3. taraf reklam veya veri tüccarlarına kesinlikle satılmaz veya aktarılmaz.\n\n5. Haklarınız (KVKK Madde 11)\nKVKK uyarınca verilerinizin silinmesini (Hesap Silme seçeneği ile), güncellenmesini veya işlenip işlenmediğini öğrenme hakkına sahipsiniz.",
   "language": "Dil",
 
   "welcomeBack": "Tekrar Hoş Geldiniz!",

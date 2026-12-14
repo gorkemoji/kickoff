@@ -9,11 +9,8 @@ import 'package:kickoff/app/feature/matches/presentation/widget/match_empty_stat
 import 'package:kickoff/app/feature/matches/presentation/widget/match_error_state_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimmer_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
-import 'package:kickoff/core/constant/app_ratios.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
-import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
-import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MatchListBody extends StatelessWidget {
@@ -79,12 +76,6 @@ class MatchListBody extends StatelessWidget {
             ),
           ),
         ),
-        /*IgnorePointer(
-          child: LiquidGlassScrollEdge(
-            edge: LiquidGlassEdge.bottom,
-            height: MediaQueryUtil.getDeviceHeight(context) * AppRatios.mdSm.value,
-          ),
-        ),*/
       ],
     );
   }
