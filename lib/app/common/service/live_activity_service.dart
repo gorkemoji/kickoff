@@ -143,17 +143,22 @@ class LiveActivityService {
         'lastEvent': eventText,
       };
 
-      try {
-        if (match.homeTeam.logoPath != null && match.homeTeam.logoPath!.isNotEmpty) {
-          final logoUrl = AppUrls.teamLogoHigh(match.homeTeam.logoPath);
+      if (match.homeTeam.logoPath != null &&
+          match.homeTeam.logoPath!.trim().isNotEmpty &&
+          !match.homeTeam.logoPath!.contains('unknown')) {
+        final logoUrl = AppUrls.teamLogoHigh(match.homeTeam.logoPath);
+        if (logoUrl.isNotEmpty) {
           activityData['homeLogo'] = LiveActivityFileFromUrl(logoUrl);
         }
-        if (match.awayTeam.logoPath != null && match.awayTeam.logoPath!.isNotEmpty) {
-          final logoUrl = AppUrls.teamLogoHigh(match.awayTeam.logoPath);
+      }
+
+      if (match.awayTeam.logoPath != null &&
+          match.awayTeam.logoPath!.trim().isNotEmpty &&
+          !match.awayTeam.logoPath!.contains('unknown')) {
+        final logoUrl = AppUrls.teamLogoHigh(match.awayTeam.logoPath);
+        if (logoUrl.isNotEmpty) {
           activityData['awayLogo'] = LiveActivityFileFromUrl(logoUrl);
         }
-      } catch (e) {
-        debugPrint('LiveActivity logo payload error: $e');
       }
 
       final activeActivities = await _liveActivities.getAllActivitiesIds();
@@ -162,17 +167,32 @@ class LiveActivityService {
         return true;
       }
 
-      final createdActivityId = await _liveActivities.createActivity(
-        match.id,
-        activityData,
-        removeWhenAppIsKilled: false,
-        staleIn: const Duration(minutes: 15),
-      );
+      String? createdActivityId;
+      try {
+        createdActivityId = await _liveActivities.createActivity(
+          match.id,
+          activityData,
+          removeWhenAppIsKilled: false,
+          staleIn: const Duration(minutes: 15),
+        );
+      } catch (e) {
+        debugPrint('Live Activity create error ($e), retrying without logo URLs...');
+        activityData.remove('homeLogo');
+        activityData.remove('awayLogo');
+
+        createdActivityId = await _liveActivities.createActivity(
+          match.id,
+          activityData,
+          removeWhenAppIsKilled: false,
+          staleIn: const Duration(minutes: 15),
+        );
+      }
+
       if (createdActivityId != null && createdActivityId.isNotEmpty) {
         _activityIdMap[match.id] = createdActivityId;
       }
 
-      debugPrint('Live Activity started for match: ${match.id} (ActivityId: ${createdActivityId ?? match.id})');
+      debugPrint('Live Activity started for match: ${match.id}');
       return true;
     } catch (e) {
       debugPrint('Live Activity Service start error: $e');
@@ -213,25 +233,44 @@ class LiveActivityService {
         'lastEvent': eventText,
       };
 
-      try {
-        if (match.homeTeam.logoPath != null && match.homeTeam.logoPath!.isNotEmpty) {
-          final logoUrl = AppUrls.teamLogoHigh(match.homeTeam.logoPath);
+      if (match.homeTeam.logoPath != null &&
+          match.homeTeam.logoPath!.trim().isNotEmpty &&
+          !match.homeTeam.logoPath!.contains('unknown')) {
+        final logoUrl = AppUrls.teamLogoHigh(match.homeTeam.logoPath);
+        if (logoUrl.isNotEmpty) {
           activityData['homeLogo'] = LiveActivityFileFromUrl(logoUrl);
         }
-        if (match.awayTeam.logoPath != null && match.awayTeam.logoPath!.isNotEmpty) {
-          final logoUrl = AppUrls.teamLogoHigh(match.awayTeam.logoPath);
+      }
+
+      if (match.awayTeam.logoPath != null &&
+          match.awayTeam.logoPath!.trim().isNotEmpty &&
+          !match.awayTeam.logoPath!.contains('unknown')) {
+        final logoUrl = AppUrls.teamLogoHigh(match.awayTeam.logoPath);
+        if (logoUrl.isNotEmpty) {
           activityData['awayLogo'] = LiveActivityFileFromUrl(logoUrl);
         }
-      } catch (e) {
-        debugPrint('LiveActivity update logo payload error: $e');
       }
 
       final targetActivityId = _activityIdMap[match.id] ?? match.id;
-      await _liveActivities.updateActivity(
-        targetActivityId,
-        activityData,
-        staleIn: const Duration(minutes: 15),
-      );
+
+      try {
+        await _liveActivities.updateActivity(
+          targetActivityId,
+          activityData,
+          staleIn: const Duration(minutes: 15),
+        );
+      } catch (e) {
+        debugPrint('Live Activity update error ($e), retrying without logo URLs...');
+        activityData.remove('homeLogo');
+        activityData.remove('awayLogo');
+
+        await _liveActivities.updateActivity(
+          targetActivityId,
+          activityData,
+          staleIn: const Duration(minutes: 15),
+        );
+      }
+
       debugPrint('Live Activity updated for match: ${match.id} (ActivityId: $targetActivityId)');
 
       if (match.status == MatchStatus.finished) {

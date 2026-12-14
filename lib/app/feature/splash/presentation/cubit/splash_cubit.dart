@@ -30,9 +30,9 @@ class SplashCubit extends Cubit<SplashState> {
       await Future.wait([
         _getMatchesByDateUseCase(todayStr),
         _getLatestNewsUseCase(),
-      ]).timeout(const Duration(seconds: 3));
+      ]).timeout(const Duration(seconds: 6));
     } catch (e) {
-      debugPrint('Splash pre-fetch error: $e');
+      debugPrint('Splash pre-fetch completed or timed out.');
     }
 
     final elapsed = DateTime.now().difference(startTime);

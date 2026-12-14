@@ -15,6 +15,14 @@
   "liveNow": "CANLI MAÇLAR",
   "draw": "BERABERE",
 
+  "search": "Arama",
+  "searchHint": "Takım, lig veya oyuncu arayın...",
+  "recentSearches": "Son Aramalar",
+  "clearHistory": "Temizle",
+  "players": "Oyuncular",
+  "teams": "Takımlar",
+  "leagues": "Ligler",
+
   "country": "Ülke",
   "totalMatches": "Toplam Maç",
   "liveMatches": "Canlı Oynanan",
@@ -140,6 +148,5 @@
   "invalidPassword": "Lütfen geçerli bir parola girin.",
   "weakPassword": "Şifre en az 6 karakter olmalıdır.",
   "tooManyRequests": "Çok fazla başarısız deneme. Lütfen daha sonra deneyin.",
-  "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor.",
-  "lastMatch": "Son Maç"
+  "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor."
 }

@@ -1,9 +1,9 @@
 import 'dart:async';
+import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/incident_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/incident_type.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
-import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/core/util/incident_formatter_util.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,22 +38,25 @@ class DemoMatchSimulator {
       DemoStep(atSeconds: 0, minute: "1'", phase: "firstHalf", homeScore: 0, awayScore: 0, event: IncidentFormatterUtil.matchStarted(context)),
     ];
 
+    int maxMatchMinute = 90;
+    for (final inc in sorted) {
+      if (inc.minute > maxMatchMinute) maxMatchMinute = inc.minute;
+    }
+
     if (sorted.isEmpty) {
       final hScore = match.homeScore ?? 0;
       final aScore = match.awayScore ?? 0;
-      steps.add(DemoStep(atSeconds: 45, minute: "HT", phase: "halfTime", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.halfTime(context)));
-      steps.add(DemoStep(atSeconds: 90, minute: "FT", phase: "finished", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.fullTime(context)));
+      steps.add(DemoStep(atSeconds: 30, minute: "HT", phase: "halfTime", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.halfTime(context)));
+      steps.add(DemoStep(atSeconds: 60, minute: "FT", phase: "finished", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.fullTime(context)));
       return steps;
     }
 
-    int maxMatchMinute = 90;
     int currentHome = 0;
     int currentAway = 0;
     int lastAtSecond = 0;
 
     for (final incident in sorted) {
       final minInt = incident.minute;
-      if (minInt > maxMatchMinute) maxMatchMinute = minInt;
 
       if (incident.type == IncidentType.goal) {
         if (incident.score != null && incident.score!.contains('-')) {
@@ -67,7 +70,8 @@ class DemoMatchSimulator {
         }
       }
 
-      int atSec = minInt;
+      // 60 saniyelik simülasyona oranla (Örn: 23' ➔ 15. saniye, 45' ➔ 30. saniye)
+      int atSec = ((minInt / maxMatchMinute) * 58).round().clamp(1, 58);
       if (atSec <= lastAtSecond) {
         atSec = lastAtSecond + 1;
       }
@@ -86,7 +90,19 @@ class DemoMatchSimulator {
       ));
     }
 
-    final endSec = lastAtSecond > maxMatchMinute ? lastAtSecond + 1 : maxMatchMinute + 1;
+    // Devre arası ekle (eğer 30. saniyede adım yoksa)
+    if (!steps.any((s) => s.atSeconds == 30)) {
+      steps.add(DemoStep(
+        atSeconds: 30,
+        minute: "HT",
+        phase: "halfTime",
+        homeScore: currentHome,
+        awayScore: currentAway,
+        event: IncidentFormatterUtil.halfTime(context),
+      ));
+    }
+
+    final endSec = lastAtSecond >= 60 ? lastAtSecond + 1 : 60;
     steps.add(DemoStep(
       atSeconds: endSec,
       minute: "FT",
@@ -171,7 +187,9 @@ class DemoMatchSimulator {
         return;
       }
 
-      final statusDesc = elapsedSeconds == 45 ? "HT" : "$elapsedSeconds'";
+      // 60 saniyelik simülasyonda dakikayı canlı hesapla (1' .. 90')
+      final simMatchMin = ((elapsedSeconds / 60) * 90).clamp(1, 90).round();
+      final statusDesc = elapsedSeconds == 30 ? "HT" : "$simMatchMin'";
 
       for (int i = 0; i < scenario.length; i++) {
         final step = scenario[i];
@@ -198,7 +216,7 @@ class DemoMatchSimulator {
         startTime: baseMatch.startTime,
       );
 
-      debugPrint('⏱️ 1-by-1 Sequential Tick $statusDesc | Score: $currentHomeScore-$currentAwayScore | Event: $activeLastEvent');
+      debugPrint('⏱️ Scaled Tick $statusDesc ($elapsedSeconds s) | Score: $currentHomeScore-$currentAwayScore | Event: $activeLastEvent');
 
       onUpdate(updatedMatch, activeLastEvent);
 

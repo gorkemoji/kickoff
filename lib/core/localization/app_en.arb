@@ -15,6 +15,14 @@
   "liveNow": "LIVE NOW",
   "draw": "DRAW",
 
+  "search": "Search",
+  "searchHint": "Search teams, leagues, players...",
+  "recentSearches": "Recent Searches",
+  "clearHistory": "Clear",
+  "players": "Players",
+  "teams": "Teams",
+  "leagues": "Leagues",
+
   "country": "Country",
   "totalMatches": "Total Matches",
   "liveMatches": "Live Matches",
