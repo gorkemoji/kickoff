@@ -7,13 +7,17 @@ class BaseTabBar extends StatelessWidget {
   final ValueChanged<int> onTap;
   final List<LiquidGlassTabBarItem> items;
 
-  const BaseTabBar({super.key, required this.currentIndex, required this.onTap,
+  const BaseTabBar({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
     required this.items,
   });
 
   @override
   Widget build(BuildContext context) {
     return LiquidGlassTabBar(
+   //   height: 64,
       items: items,
       selectedIndex: currentIndex,
       onChanged: onTap,
@@ -21,7 +25,9 @@ class BaseTabBar extends StatelessWidget {
       margin: const .only(bottom: 0),
       itemStyle: const LiquidGlassTabItemStyle(
         selectedColor: AppColors.accent,
-        unselectedColor: AppColors.textPrimary
+        unselectedColor: AppColors.textPrimary,
+       // iconSize: 20,
+        //labelFontSize: 9.5,
       ),
     );
   }
