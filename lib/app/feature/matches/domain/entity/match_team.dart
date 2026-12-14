@@ -6,6 +6,7 @@ class MatchTeam extends Equatable {
   final String? logoPath;
   final String? abbreviation; // Abr
   final String? firstColor; // Fc
+  final String? country; // CoNm
 
   const MatchTeam({
     required this.id,
@@ -13,8 +14,9 @@ class MatchTeam extends Equatable {
     this.logoPath,
     this.abbreviation,
     this.firstColor,
+    this.country,
   });
 
   @override
-  List<Object?> get props => [id, name, logoPath, abbreviation, firstColor];
+  List<Object?> get props => [id, name, logoPath, abbreviation, firstColor, country];
 }
