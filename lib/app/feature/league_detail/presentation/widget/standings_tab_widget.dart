@@ -15,13 +15,20 @@ class StandingsTabWidget extends StatelessWidget {
     if (standings.isEmpty) return const BaseNotFoundWidget();
 
     return SingleChildScrollView(
-      padding: EdgeInsets.all(AppSpacing.lg.value),
-      child: Column(
-        children: [
-          const StandingHeaderRowWidget(),
-          AppSpacing.sm.vertical,
-          ...standings.map((item) => StandingRowWidget(item: item)),
-        ],
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      child: Container(
+        width: 560,
+        padding: EdgeInsets.all(AppSpacing.lg.value),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const StandingHeaderRowWidget(),
+              AppSpacing.sm.vertical,
+              ...standings.map((item) => StandingRowWidget(item: item)),
+            ],
+          ),
+        ),
       ),
     );
   }

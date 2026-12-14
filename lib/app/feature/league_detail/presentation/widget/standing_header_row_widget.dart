@@ -22,18 +22,20 @@ class StandingHeaderRowWidget extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 20,
+            width: 28,
             child: Text('#', style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
           ),
-          AppSpacing.md.horizontal,
-          Expanded(child: Text(context.locale.team.toUpperCase(), style: AppTypography.s12W400)),
-          SizedBox(width: 30, child: Text(context.locale.tablePlayed, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 30, child: Text(context.locale.tableWin, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 30, child: Text(context.locale.tableDraw, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 30, child: Text(context.locale.tableLoss, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 35, child: Text(context.locale.tableGD, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          AppSpacing.sm.horizontal,
+          Expanded(
+            child: Text(context.locale.team.toUpperCase(), style: AppTypography.s12W400),
+          ),
+          SizedBox(width: 36, child: Text(context.locale.tablePlayed, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 36, child: Text(context.locale.tableWin, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 36, child: Text(context.locale.tableDraw, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 36, child: Text(context.locale.tableLoss, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 44, child: Text(context.locale.tableGD, textAlign: TextAlign.center, style: AppTypography.s12W400)),
           SizedBox(
-            width: 35,
+            width: 44,
             child: Text(context.locale.tablePoints, textAlign: TextAlign.center, style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
           ),
         ],
