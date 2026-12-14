@@ -33,6 +33,16 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usec
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
+import 'package:kickoff/app/feature/search/data/datasource/search_local_datasource.dart';
+import 'package:kickoff/app/feature/search/data/datasource/search_mock_datasource.dart';
+import 'package:kickoff/app/feature/search/data/datasource/search_remote_datasource.dart';
+import 'package:kickoff/app/feature/search/data/repository/search_repository_impl.dart';
+import 'package:kickoff/app/feature/search/domain/repository/search_repository.dart';
+import 'package:kickoff/app/feature/search/domain/usecase/clear_recent_searches_usecase.dart';
+import 'package:kickoff/app/feature/search/domain/usecase/get_recent_searches_usecase.dart';
+import 'package:kickoff/app/feature/search/domain/usecase/save_recent_search_usecase.dart';
+import 'package:kickoff/app/feature/search/domain/usecase/search_by_name_usecase.dart';
+import 'package:kickoff/app/feature/search/presentation/cubit/search_cubit.dart';
 import 'package:kickoff/app/feature/splash/presentation/cubit/splash_cubit.dart';
 import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_local_datasource.dart';
 import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_mock_datasource.dart';
@@ -118,6 +128,46 @@ Future<void> initDependencies() async {
         sl<GetMatchesByDateUseCase>(),
         sl<GetLiveMatchesUseCase>(),
         sl<LiveActivityService>(),
+      ),
+    );
+
+  // Search
+  sl
+    ..registerLazySingleton<SearchLocalDataSource>(
+      () => SearchLocalDataSourceImpl(),
+    )
+    ..registerLazySingleton<SearchMockDataSource>(
+      () => SearchMockDataSource(),
+    )
+    ..registerLazySingleton<SearchRemoteDataSource>(
+      () => SearchRemoteDataSource(sl<DioClient>()),
+    )
+    ..registerLazySingleton<SearchRepository>(
+      () => SearchRepositoryImpl(
+        isMock: AppConfig.isMockMode,
+        localDataSource: sl<SearchLocalDataSource>(),
+        mockDataSource: sl<SearchMockDataSource>(),
+        remoteDataSource: sl<SearchRemoteDataSource>(),
+      ),
+    )
+    ..registerLazySingleton<SearchByNameUseCase>(
+      () => SearchByNameUseCase(sl<SearchRepository>()),
+    )
+    ..registerLazySingleton<GetRecentSearchesUseCase>(
+      () => GetRecentSearchesUseCase(sl<SearchRepository>()),
+    )
+    ..registerLazySingleton<SaveRecentSearchUseCase>(
+      () => SaveRecentSearchUseCase(sl<SearchRepository>()),
+    )
+    ..registerLazySingleton<ClearRecentSearchesUseCase>(
+      () => ClearRecentSearchesUseCase(sl<SearchRepository>()),
+    )
+    ..registerFactory<SearchCubit>(
+      () => SearchCubit(
+        sl<SearchByNameUseCase>(),
+        sl<GetRecentSearchesUseCase>(),
+        sl<SaveRecentSearchUseCase>(),
+        sl<ClearRecentSearchesUseCase>(),
       ),
     );
 
