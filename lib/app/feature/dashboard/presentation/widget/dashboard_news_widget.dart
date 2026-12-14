@@ -1,9 +1,12 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/dashboard/domain/entity/news_item.dart';
+import 'package:kickoff/app/feature/dashboard/presentation/util/news_time_formatter_util.dart';
+import 'package:kickoff/app/feature/news_detail/presentation/view/news_detail_view.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
+import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,40 +19,69 @@ class DashboardNewsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (newsList.isEmpty) return const SizedBox.shrink();
 
-    return SizedBox(height: 170,
-      child: ListView.builder(scrollDirection: .horizontal, itemCount: newsList.length,
+    return SizedBox(
+      height: 170,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: newsList.length,
         clipBehavior: Clip.none,
         itemBuilder: (context, index) {
           final news = newsList[index];
-          return Container(width: 260, margin: .symmetric(horizontal: AppSpacing.xs.value),
-            decoration: BoxDecoration(color: AppColors.darkGrey, borderRadius: AppBorderRadius.medium.radius),
-            child: Column(crossAxisAlignment: .start,
-              children: [
-                ClipRRect(borderRadius: .vertical(top: AppBorderRadius.medium.circularRadius),
-                  child: SizedBox(height: 95, width: .infinity,
-                    child: BaseNetworkImage(news.imageUrl, fit: BoxFit.cover),
-                  ),
+          return Container(
+            width: 260,
+            margin: EdgeInsets.symmetric(horizontal: AppSpacing.xs.value),
+            child: InkWell(
+              borderRadius: AppBorderRadius.medium.radius,
+              onTap: () => NavigatorUtil.push(context, NewsDetailView(news: news)),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: AppColors.darkGrey,
+                  borderRadius: AppBorderRadius.medium.radius,
                 ),
-                Column(mainAxisAlignment: .end, crossAxisAlignment: .start,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(news.title, style: AppTypography.s12W400, maxLines: 2, overflow: .ellipsis),
-                    AppSpacing.xs.vertical,
-                    Row(mainAxisAlignment: .spaceBetween,
+                    ClipRRect(
+                      borderRadius: BorderRadius.vertical(top: AppBorderRadius.medium.circularRadius),
+                      child: SizedBox(
+                        height: 95,
+                        width: double.infinity,
+                        child: BaseNetworkImage(news.imageUrl, fit: BoxFit.cover),
+                      ),
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Text(news.source, maxLines: 1, overflow: .ellipsis,
-                            style: AppTypography.s10W400.copyWith(color: AppColors.accent)
-                          ),
-                        ),
+                        Text(news.title, style: AppTypography.s12W400, maxLines: 2, overflow: TextOverflow.ellipsis),
                         AppSpacing.xs.vertical,
-                        Flexible(
-                          child: Text(news.timeAgo, style: AppTypography.s10W400, maxLines: 1, overflow: .ellipsis),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                news.source,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTypography.s10W400.copyWith(color: AppColors.accent),
+                              ),
+                            ),
+                            AppSpacing.xs.vertical,
+                            Flexible(
+                              child: Text(
+                                NewsTimeFormatterUtil.formatTime(context, news),
+                                style: AppTypography.s10W400,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
-                    ),
+                    ).paddingAll(AppSpacing.sm.value),
                   ],
-                ).paddingAll(AppSpacing.sm.value),
-              ],
+                ),
+              ),
             ),
           );
         },

@@ -6,6 +6,8 @@ class NewsItem extends Equatable {
   final String source;
   final String timeAgo;
   final String imageUrl;
+  final DateTime? publishedAt;
+  final String? newsUrl;
 
   const NewsItem({
     required this.id,
@@ -13,8 +15,10 @@ class NewsItem extends Equatable {
     required this.source,
     required this.timeAgo,
     required this.imageUrl,
+    this.publishedAt,
+    this.newsUrl,
   });
 
   @override
-  List<Object?> get props => [id, title, source, timeAgo, imageUrl];
+  List<Object?> get props => [id, title, source, timeAgo, imageUrl, publishedAt, newsUrl];
 }

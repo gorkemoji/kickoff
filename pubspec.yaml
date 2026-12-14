@@ -36,6 +36,8 @@ dependencies:
 
   # Navigation
   go_router: ^18.1.5
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
 
   # Networking
   dio: ^5.11.1
