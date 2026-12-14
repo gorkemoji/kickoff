@@ -24,8 +24,7 @@ class MatchCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: AppBorderRadius.large.radius,
+    return GestureDetector(
       onTap: () => NavigatorUtil.push(
         context,
         MatchDetailView(

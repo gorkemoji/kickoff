@@ -18,7 +18,7 @@ abstract class AppUrls {
     return '$_liveScoreCdn/medium/$cleanPath';
   }
 
-  /// Generates competition/league badge URL in high resolution
+  /// Generates competition/leagues badge URL in high resolution
   static String competitionBadgeHigh(String? path) {
     if (path == null || path.trim().isEmpty) return '';
     final cleanPath = path.trim();

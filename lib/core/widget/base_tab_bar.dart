@@ -13,10 +13,16 @@ class BaseTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LiquidGlassTabBar(items: items, selectedIndex: currentIndex, onChanged: onTap,
+    return LiquidGlassTabBar(
+      items: items,
+      selectedIndex: currentIndex,
+      onChanged: onTap,
       style: LiquidGlassTabBar.defaultDarkStyle,
       margin: const .only(bottom: 0),
-      itemStyle: const LiquidGlassTabItemStyle(selectedColor: AppColors.accent, unselectedColor: AppColors.textPrimary),
+      itemStyle: const LiquidGlassTabItemStyle(
+        selectedColor: AppColors.accent,
+        unselectedColor: AppColors.textPrimary
+      ),
     );
   }
 }

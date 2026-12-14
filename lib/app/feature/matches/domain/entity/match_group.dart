@@ -6,7 +6,7 @@ class MatchGroup extends Equatable { // maçlar stages bölünmüş olarak gelir
   final String leagueName;
   final String country;
   final String countryCode; // 'england' (Ccd)
-  final String stageCode;   // 'premier-league' (Scd)
+  final String stageCode;   // 'premier-leagues' (Scd)
   final String? badgeUrl;
   final List<MatchItem> matches;
 

@@ -15,17 +15,19 @@ class MatchCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: AppBorderRadius.extraLarge.radius,
-      onTap: () => NavigatorUtil.push(context,
+    final effectiveLeagueName = match.leagueName ?? 'LEAGUE';
+
+    return GestureDetector(
+      onTap: () => NavigatorUtil.push(
+        context,
         MatchDetailView(
           match: match,
-          leagueName: match.leagueName!,
+          leagueName: effectiveLeagueName,
         ),
       ),
       child: Container(
-        width: .infinity,
-        margin: .all(AppSpacing.md.value),
+        width: double.infinity,
+        margin: EdgeInsets.all(AppSpacing.md.value),
         decoration: BoxDecoration(
           color: AppColors.accent,
           borderRadius: AppBorderRadius.extraLarge.radius,
@@ -34,18 +36,18 @@ class MatchCardWidget extends StatelessWidget {
           children: [
             CardTeamsRow(match: match),
             Container(
-              padding: .symmetric(
+              padding: EdgeInsets.symmetric(
                 vertical: AppSpacing.sm.value,
-                horizontal: AppSpacing.md.value
+                horizontal: AppSpacing.md.value,
               ),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: .vertical(
+                borderRadius: BorderRadius.vertical(
                   bottom: AppBorderRadius.extraLarge.circularRadius,
-                  top: AppBorderRadius.large.circularRadius
+                  top: AppBorderRadius.large.circularRadius,
                 ),
               ),
-              child: CardDetailsRow(match: match)
+              child: CardDetailsRow(match: match),
             ),
           ],
         ),

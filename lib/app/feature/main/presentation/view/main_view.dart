@@ -29,6 +29,7 @@ class MainView extends StatelessWidget {
               items: const [
                 LiquidGlassTabBarItem(icon: PhosphorIcons.house),
                 LiquidGlassTabBarItem(icon: PhosphorIcons.soccerBall),
+                LiquidGlassTabBarItem(icon: PhosphorIcons.trophy),
                 LiquidGlassTabBarItem(icon: PhosphorIcons.person),
               ],
             ),
