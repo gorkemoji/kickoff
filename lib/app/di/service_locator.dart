@@ -50,52 +50,80 @@ import 'package:kickoff/core/service/notification_service.dart';
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
-  // Services
-  sl.registerLazySingleton<DioClient>(() => DioClient());
-  sl.registerLazySingleton<AuthService>(() => AuthService());
-  sl.registerLazySingleton<LiveActivityService>(() => LiveActivityService());
-  sl.registerLazySingleton<FavoriteService>(() => FavoriteService());
-  sl.registerLazySingleton<NotificationService>(() => NotificationService());
-  sl.registerLazySingleton<LocaleService>(() => LocaleService());
-  sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl<LocaleService>()));
-  sl.registerLazySingleton<DemoMatchSimulator>(() => DemoMatchSimulator(sl<LiveActivityService>()));
+  // Core & Common Services
+  sl
+    ..registerLazySingleton<DioClient>(() => DioClient())
+    ..registerLazySingleton<AuthService>(() => AuthService())
+    ..registerLazySingleton<LiveActivityService>(() => LiveActivityService())
+    ..registerLazySingleton<FavoriteService>(() => FavoriteService())
+    ..registerLazySingleton<NotificationService>(() => NotificationService())
+    ..registerLazySingleton<LocaleService>(() => LocaleService())
+    ..registerLazySingleton<LocaleCubit>(
+          () => LocaleCubit(sl<LocaleService>()),
+    )
+    ..registerLazySingleton<DemoMatchSimulator>(
+          () => DemoMatchSimulator(sl<LiveActivityService>()),
+    );
 
   // Splash
-  sl.registerFactory<SplashCubit>(() => SplashCubit(sl<GetMatchesByDateUseCase>(), sl<GetLatestNewsUseCase>()));
+  sl.registerFactory<SplashCubit>(
+    () => SplashCubit(
+      sl<GetMatchesByDateUseCase>(),
+      sl<GetLatestNewsUseCase>(),
+    ),
+  );
 
   // Main
   sl.registerFactory<MainCubit>(() => MainCubit());
 
   // Matches
-  sl.registerLazySingleton<MatchesLocalDataSource>(() => MatchLocalDataSourceImpl());
-  sl.registerLazySingleton<MatchMockDataSource>(() => MatchMockDataSource());
-  sl.registerLazySingleton<MatchRemoteDataSource>(() => MatchRemoteDataSource(sl<DioClient>()));
-
-  sl.registerLazySingleton<MatchRepository>(() =>
-    MatchRepositoryImpl(isMock: AppConfig.isMockMode,
-      localDataSource: sl<MatchesLocalDataSource>(),
-      mockDataSource: sl<MatchMockDataSource>(),
-      remoteDataSource: sl<MatchRemoteDataSource>(),
-    ),
-  );
-
-  sl.registerLazySingleton<GetMatchesByDateUseCase>(() => GetMatchesByDateUseCase(sl<MatchRepository>()));
-  sl.registerLazySingleton<GetLiveMatchesUseCase>(() => GetLiveMatchesUseCase(sl<MatchRepository>()));
-  sl.registerLazySingleton<GetIncidentsUseCase>(() => GetIncidentsUseCase(sl<MatchRepository>()));
-  sl.registerLazySingleton<GetLineupsUseCase>(() => GetLineupsUseCase(sl<MatchRepository>()));
-  sl.registerLazySingleton<GetStatisticsUseCase>(() => GetStatisticsUseCase(sl<MatchRepository>()));
-  sl.registerLazySingleton<GetPastMatchesUseCase>(() => GetPastMatchesUseCase(sl<MatchRepository>()));
-
-  sl.registerFactory<MatchCubit>(() =>
-    MatchCubit(
-      sl<GetMatchesByDateUseCase>(),
-      sl<GetLiveMatchesUseCase>(),
-      sl<LiveActivityService>(),
+  sl
+    ..registerLazySingleton<MatchesLocalDataSource>(
+      () => MatchLocalDataSourceImpl(),
     )
-  );
+    ..registerLazySingleton<MatchMockDataSource>(
+      () => MatchMockDataSource(),
+    )
+    ..registerLazySingleton<MatchRemoteDataSource>(
+      () => MatchRemoteDataSource(sl<DioClient>()),
+    )
+    ..registerLazySingleton<MatchRepository>(
+      () => MatchRepositoryImpl(
+        isMock: AppConfig.isMockMode,
+        localDataSource: sl<MatchesLocalDataSource>(),
+        mockDataSource: sl<MatchMockDataSource>(),
+        remoteDataSource: sl<MatchRemoteDataSource>(),
+      ),
+    )
+    ..registerLazySingleton<GetMatchesByDateUseCase>(
+      () => GetMatchesByDateUseCase(sl<MatchRepository>()),
+    )
+    ..registerLazySingleton<GetLiveMatchesUseCase>(
+      () => GetLiveMatchesUseCase(sl<MatchRepository>()),
+    )
+    ..registerLazySingleton<GetIncidentsUseCase>(
+      () => GetIncidentsUseCase(sl<MatchRepository>()),
+    )
+    ..registerLazySingleton<GetLineupsUseCase>(
+      () => GetLineupsUseCase(sl<MatchRepository>()),
+    )
+    ..registerLazySingleton<GetStatisticsUseCase>(
+      () => GetStatisticsUseCase(sl<MatchRepository>()),
+    )
+    ..registerLazySingleton<GetPastMatchesUseCase>(
+      () => GetPastMatchesUseCase(sl<MatchRepository>()),
+    )
+    ..registerFactory<MatchCubit>(
+      () => MatchCubit(
+        sl<GetMatchesByDateUseCase>(),
+        sl<GetLiveMatchesUseCase>(),
+        sl<LiveActivityService>(),
+      ),
+    );
 
-  sl.registerFactory<MatchDetailCubit>(() =>
-    MatchDetailCubit(
+  // Match Detail
+  sl.registerFactory<MatchDetailCubit>(
+    () => MatchDetailCubit(
       sl<GetIncidentsUseCase>(),
       sl<GetLineupsUseCase>(),
       sl<GetStatisticsUseCase>(),
@@ -105,62 +133,98 @@ Future<void> initDependencies() async {
       sl<LiveActivityService>(),
       sl<NotificationService>(),
       sl<DemoMatchSimulator>(),
-    )
+    ),
   );
 
   // Dashboard News
-  sl.registerLazySingleton<DashboardNewsMockDataSource>(() => DashboardNewsMockDataSource());
-  sl.registerLazySingleton<DashboardNewsRemoteDataSource>(() => DashboardNewsRemoteDataSource(sl<DioClient>()));
-
-  sl.registerLazySingleton<DashboardNewsRepository>(() =>
-    DashboardNewsRepositoryImpl(isMock: AppConfig.isMockMode,
-      mockDataSource: sl<DashboardNewsMockDataSource>(),
-      remoteDataSource: sl<DashboardNewsRemoteDataSource>(),
-    ),
-  );
-
-  sl.registerLazySingleton<GetLatestNewsUseCase>(() => GetLatestNewsUseCase(sl<DashboardNewsRepository>()));
-  sl.registerFactory<DashboardCubit>(() => DashboardCubit(sl<GetMatchesByDateUseCase>(), sl<GetLatestNewsUseCase>()));
+  sl
+    ..registerLazySingleton<DashboardNewsMockDataSource>(
+      () => DashboardNewsMockDataSource(),
+    )
+    ..registerLazySingleton<DashboardNewsRemoteDataSource>(
+      () => DashboardNewsRemoteDataSource(sl<DioClient>()),
+    )
+    ..registerLazySingleton<DashboardNewsRepository>(
+      () => DashboardNewsRepositoryImpl(
+        isMock: AppConfig.isMockMode,
+        mockDataSource: sl<DashboardNewsMockDataSource>(),
+        remoteDataSource: sl<DashboardNewsRemoteDataSource>(),
+      ),
+    )
+    ..registerLazySingleton<GetLatestNewsUseCase>(
+      () => GetLatestNewsUseCase(sl<DashboardNewsRepository>()),
+    )
+    ..registerFactory<DashboardCubit>(
+      () => DashboardCubit(
+        sl<GetMatchesByDateUseCase>(),
+        sl<GetLatestNewsUseCase>(),
+      ),
+    );
 
   // League Detail
-  sl.registerLazySingleton<LeagueDetailMockDataSource>(() => LeagueDetailMockDataSource());
-  sl.registerLazySingleton<LeagueDetailRemoteDataSource>(() => LeagueDetailRemoteDataSource(sl<DioClient>()));
-
-  sl.registerLazySingleton<LeagueDetailRepository>(() =>
-    LeagueDetailRepositoryImpl(isMock: AppConfig.isMockMode,
-      mockDataSource: sl<LeagueDetailMockDataSource>(),
-      remoteDataSource: sl<LeagueDetailRemoteDataSource>(),
-    ),
-  );
-
-  sl.registerLazySingleton<GetLeagueTableUseCase>(() => GetLeagueTableUseCase(sl<LeagueDetailRepository>()));
-  sl.registerFactory<LeagueDetailCubit>(() => LeagueDetailCubit(sl<GetLeagueTableUseCase>()));
+  sl
+    ..registerLazySingleton<LeagueDetailMockDataSource>(
+      () => LeagueDetailMockDataSource(),
+    )
+    ..registerLazySingleton<LeagueDetailRemoteDataSource>(
+      () => LeagueDetailRemoteDataSource(sl<DioClient>()),
+    )
+    ..registerLazySingleton<LeagueDetailRepository>(
+      () => LeagueDetailRepositoryImpl(
+        isMock: AppConfig.isMockMode,
+        mockDataSource: sl<LeagueDetailMockDataSource>(),
+        remoteDataSource: sl<LeagueDetailRemoteDataSource>(),
+      ),
+    )
+    ..registerLazySingleton<GetLeagueTableUseCase>(
+      () => GetLeagueTableUseCase(sl<LeagueDetailRepository>()),
+    )
+    ..registerFactory<LeagueDetailCubit>(
+      () => LeagueDetailCubit(sl<GetLeagueTableUseCase>()),
+    );
 
   // Team Detail
-  sl.registerLazySingleton<TeamDetailLocalDataSource>(() => TeamDetailLocalDataSource());
-  sl.registerLazySingleton<TeamDetailMockDataSource>(() => TeamDetailMockDataSource());
-  sl.registerLazySingleton<TeamDetailRemoteDataSource>(() => TeamDetailRemoteDataSource(sl<DioClient>()));
-
-  sl.registerLazySingleton<TeamDetailRepository>(() =>
-    TeamDetailRepositoryImpl(isMock: AppConfig.isMockMode,
-      localDataSource: sl<TeamDetailLocalDataSource>(),
-      mockDataSource: sl<TeamDetailMockDataSource>(),
-      remoteDataSource: sl<TeamDetailRemoteDataSource>(),
-    ),
-  );
-
-  sl.registerLazySingleton<GetTeamDetailUseCase>(() => GetTeamDetailUseCase(sl<TeamDetailRepository>()));
-  sl.registerFactory<TeamDetailCubit>(() =>
-    TeamDetailCubit(
-      sl<GetTeamDetailUseCase>(),
-      sl<FavoriteService>(),
-      sl<NotificationService>(),
+  sl
+    ..registerLazySingleton<TeamDetailLocalDataSource>(
+      () => TeamDetailLocalDataSource(),
     )
-  );
+    ..registerLazySingleton<TeamDetailMockDataSource>(
+      () => TeamDetailMockDataSource(),
+    )
+    ..registerLazySingleton<TeamDetailRemoteDataSource>(
+      () => TeamDetailRemoteDataSource(sl<DioClient>()),
+    )
+    ..registerLazySingleton<TeamDetailRepository>(
+      () => TeamDetailRepositoryImpl(
+        isMock: AppConfig.isMockMode,
+        localDataSource: sl<TeamDetailLocalDataSource>(),
+        mockDataSource: sl<TeamDetailMockDataSource>(),
+        remoteDataSource: sl<TeamDetailRemoteDataSource>(),
+      ),
+    )
+    ..registerLazySingleton<GetTeamDetailUseCase>(
+      () => GetTeamDetailUseCase(sl<TeamDetailRepository>()),
+    )
+    ..registerFactory<TeamDetailCubit>(
+      () => TeamDetailCubit(
+        sl<GetTeamDetailUseCase>(),
+        sl<FavoriteService>(),
+        sl<NotificationService>(),
+      ),
+    );
 
   // Auth
-  sl.registerLazySingleton<AuthCubit>(() => AuthCubit(sl<AuthService>()));
-  sl.registerFactory<LoginCubit>(() => LoginCubit(sl<AuthService>()));
-  sl.registerFactory<RegisterCubit>(() => RegisterCubit(sl<AuthService>()));
-  sl.registerFactory<ResetPasswordCubit>(() => ResetPasswordCubit(sl<AuthService>()));
+  sl
+    ..registerLazySingleton<AuthCubit>(
+      () => AuthCubit(sl<AuthService>()),
+    )
+    ..registerFactory<LoginCubit>(
+      () => LoginCubit(sl<AuthService>()),
+    )
+    ..registerFactory<RegisterCubit>(
+      () => RegisterCubit(sl<AuthService>()),
+    )
+    ..registerFactory<ResetPasswordCubit>(
+      () => ResetPasswordCubit(sl<AuthService>()),
+    );
 }
