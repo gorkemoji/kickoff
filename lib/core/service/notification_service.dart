@@ -7,6 +7,8 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 
 class NotificationService {
   final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
@@ -18,14 +20,19 @@ class NotificationService {
   Future<void> init() async {
     if (_initialized) return;
 
+    tz.initializeTimeZones();
+
     const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const iosSettings = DarwinInitializationSettings(requestAlertPermission: true, requestBadgePermission: true,
+    const iosSettings = DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
       requestSoundPermission: true,
     );
 
     const initSettings = InitializationSettings(android: androidSettings, iOS: iosSettings);
 
-    await _notificationsPlugin.initialize(settings: initSettings,
+    await _notificationsPlugin.initialize(
+      settings: initSettings,
       onDidReceiveNotificationResponse: (response) => _handleNotificationTap(response.payload),
     );
 
@@ -61,12 +68,50 @@ class NotificationService {
     String? awayLogo,
     required DateTime matchStartTime,
   }) async {
-    const title = 'Match is Starting!';
-    final body = '$homeTeamName vs $awayTeamName is starting now. Touch to view live details.';
+    await requestPermission();
+
+    const title = 'Match Starting Soon!';
+    final body = '$homeTeamName vs $awayTeamName starts in 15 minutes. Touch to view live details.';
     final isoTime = matchStartTime.toUtc().toIso8601String();
     final payload = '$matchId|$homeTeamName|$awayTeamName|${homeLogo ?? ''}|${awayLogo ?? ''}|$isoTime';
 
-    await showMatchNotification(id: id, matchId: payload, title: title, body: body);
+    final notificationId = id & 0x7FFFFFFF;
+    final scheduledDate = matchStartTime.subtract(const Duration(minutes: 15));
+    final now = DateTime.now();
+
+    const androidDetails = AndroidNotificationDetails(
+      'kickoff_matches',
+      'Match Notifications',
+      channelDescription: 'Notifications for favorite team matches',
+      importance: Importance.max,
+      priority: Priority.high,
+    );
+
+    const iosDetails = DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: true,
+      presentBanner: true,
+      presentList: true,
+    );
+
+    const details = NotificationDetails(android: androidDetails, iOS: iosDetails);
+
+    if (scheduledDate.isAfter(now)) {
+      final tzScheduledDate = tz.TZDateTime.from(scheduledDate, tz.local);
+      await _notificationsPlugin.zonedSchedule(
+        id: notificationId,
+        title: title,
+        body: body,
+        scheduledDate: tzScheduledDate,
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        payload: payload,
+      );
+      debugPrint('Scheduled notification for 15 mins before match: $tzScheduledDate');
+    } else {
+      await showMatchNotification(id: id, matchId: payload, title: title, body: body);
+    }
   }
 
   Future<void> cancelNotification(int id) async {
@@ -75,7 +120,9 @@ class NotificationService {
     await _notificationsPlugin.cancel(id: notificationId);
   }
 
-  Future<void> showMatchNotification({required int id, required String matchId,
+  Future<void> showMatchNotification({
+    required int id,
+    required String matchId,
     required String title,
     required String body,
   }) async {
@@ -89,8 +136,12 @@ class NotificationService {
       priority: Priority.high,
     );
 
-    const iosDetails = DarwinNotificationDetails(presentAlert: true, presentBadge: true, presentSound: true,
-      presentBanner: true, presentList: true,
+    const iosDetails = DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: true,
+      presentBanner: true,
+      presentList: true,
     );
 
     const details = NotificationDetails(android: androidDetails, iOS: iosDetails);
@@ -105,7 +156,9 @@ class NotificationService {
         payload: matchId,
       );
       debugPrint('Local notification shown: $title - $body');
-    } catch (e) { debugPrint('Local notification error: $e'); }
+    } catch (e) {
+      debugPrint('Local notification error: $e');
+    }
 
     final uid = _auth.currentUser?.uid;
     if (uid != null) {
@@ -119,7 +172,9 @@ class NotificationService {
           'isRead': false,
         });
         debugPrint('Notification saved to Firestore.');
-      } catch (e) { debugPrint('Firestore notification record error: $e'); }
+      } catch (e) {
+        debugPrint('Firestore notification record error: $e');
+      }
     }
   }
 
