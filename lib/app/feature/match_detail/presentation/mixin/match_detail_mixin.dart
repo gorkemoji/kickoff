@@ -10,7 +10,7 @@ import 'package:material_ui/material_ui.dart';
 mixin MatchDetailMixin {
   Future<void> startLiveActivity(BuildContext context, MatchItem match, String leagueName) async {
     final cubit = context.read<MatchDetailCubit>();
-    final success = await cubit.startLiveActivity(match, leagueName: leagueName);
+    final success = await cubit.startLiveActivity(context, match, leagueName: leagueName);
 
     if (!context.mounted) return;
 

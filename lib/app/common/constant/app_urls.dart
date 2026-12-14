@@ -5,24 +5,30 @@ abstract class AppUrls {
   /// Generates team logo URL in high resolution
   static String teamLogoHigh(String? path) {
     if (path == null || path.trim().isEmpty) return '';
-    final cleanPath = path.trim();
+    var cleanPath = path.trim();
     if (cleanPath.startsWith('http')) return cleanPath;
-    return '$_liveScoreStorageCdn/images/team/high/$cleanPath';
+    if (cleanPath.startsWith('/')) cleanPath = cleanPath.substring(1);
+    final rawUrl = '$_liveScoreCdn/medium/$cleanPath';
+    return 'https://wsrv.nl/?url=$rawUrl';
   }
 
   /// Generates team logo URL in medium resolution
   static String teamLogoMedium(String? path) {
     if (path == null || path.trim().isEmpty) return '';
-    final cleanPath = path.trim();
+    var cleanPath = path.trim();
     if (cleanPath.startsWith('http')) return cleanPath;
-    return '$_liveScoreCdn/medium/$cleanPath';
+    if (cleanPath.startsWith('/')) cleanPath = cleanPath.substring(1);
+    final rawUrl = '$_liveScoreCdn/medium/$cleanPath';
+    return 'https://wsrv.nl/?url=$rawUrl';
   }
 
   /// Generates competition/leagues badge URL in high resolution
   static String competitionBadgeHigh(String? path) {
     if (path == null || path.trim().isEmpty) return '';
-    final cleanPath = path.trim();
+    var cleanPath = path.trim();
     if (cleanPath.startsWith('http')) return cleanPath;
-    return '$_liveScoreStorageCdn/images/competition/high/$cleanPath';
+    if (cleanPath.startsWith('/')) cleanPath = cleanPath.substring(1);
+    final rawUrl = '$_liveScoreStorageCdn/images/competition/high/$cleanPath';
+    return 'https://wsrv.nl/?url=$rawUrl';
   }
 }

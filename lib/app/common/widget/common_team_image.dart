@@ -1,6 +1,5 @@
 import 'package:kickoff/app/common/constant/app_urls.dart';
 import 'package:kickoff/app/common/widget/team_badge_placeholder.dart';
-import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
 import 'package:kickoff/core/constant/app_sizes.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';

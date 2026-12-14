@@ -11,7 +11,7 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_live_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usecase.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
-import 'package:kickoff/core/service/live_activity_service.dart';
+import 'package:kickoff/app/common/service/live_activity_service.dart';
 
 part 'match_state.dart';
 

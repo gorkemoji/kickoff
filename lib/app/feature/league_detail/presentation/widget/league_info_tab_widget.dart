@@ -27,9 +27,9 @@ class LeagueInfoTabWidget extends StatelessWidget {
             padding: const .only(top: 16),
             children: [
               LeagueInfoTileWidget(label: context.locale.league, value: group.leagueName, icon: PhosphorIcons.trophyBold),
-              LeagueInfoTileWidget(label: 'Ülke', value: group.country, icon: PhosphorIcons.globeStandBold),
-              LeagueInfoTileWidget(label: 'Toplam Maç', value: '${group.matches.length} Maç', icon: PhosphorIcons.soccerBallBold),
-              LeagueInfoTileWidget(label: 'Canlı Oynanan', value: '$liveMatchesCount Canlı', icon: PhosphorIcons.broadcastBold),
+              LeagueInfoTileWidget(label: context.locale.country, value: group.country, icon: PhosphorIcons.globeStandBold),
+              LeagueInfoTileWidget(label: context.locale.totalMatches, value: '${group.matches.length}', icon: PhosphorIcons.soccerBallBold),
+              LeagueInfoTileWidget(label: context.locale.liveMatches, value: '$liveMatchesCount', icon: PhosphorIcons.broadcastBold),
             ],
           ),
         ],

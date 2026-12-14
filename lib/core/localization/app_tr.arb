@@ -15,6 +15,12 @@
   "liveNow": "CANLI MAÇLAR",
   "draw": "BERABERE",
 
+  "country": "Ülke",
+  "totalMatches": "Toplam Maç",
+  "liveMatches": "Canlı Oynanan",
+  "notFound": "Veri bulunamadı.",
+  "errorTitle": "Hata",
+
   "settings": "Ayarlar",
   "accountSettings": "Hesap Ayarları",
   "appSettings": "Uygulama Ayarları",

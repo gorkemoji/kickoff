@@ -15,6 +15,12 @@
   "liveNow": "LIVE NOW",
   "draw": "DRAW",
 
+  "country": "Country",
+  "totalMatches": "Total Matches",
+  "liveMatches": "Live Matches",
+  "notFound": "Not found.",
+  "errorTitle": "Error",
+
   "settings": "Settings",
   "accountSettings": "Account Settings",
   "appSettings": "App Settings",

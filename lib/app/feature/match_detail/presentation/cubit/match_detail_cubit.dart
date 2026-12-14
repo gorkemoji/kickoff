@@ -2,9 +2,9 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/incident_item.dart';
-import 'package:kickoff/app/feature/matches/domain/entity/incident_type.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/lineup_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
+import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/statistic_item.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_incidents_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_lineups_usecase.dart';
@@ -13,8 +13,11 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usec
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
-import 'package:kickoff/core/service/live_activity_service.dart';
+import 'package:kickoff/app/common/service/demo_match_simulator.dart';
+import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/core/service/notification_service.dart';
+import 'package:kickoff/core/util/incident_formatter_util.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'match_detail_state.dart';
 
@@ -27,6 +30,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
   final GetMatchesByDateUseCase _getMatchesByDateUseCase;
   final LiveActivityService _liveActivityService;
   final NotificationService _notificationService;
+  final DemoMatchSimulator _demoMatchSimulator;
 
   MatchDetailCubit(
     this._getIncidentsUseCase,
@@ -37,6 +41,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
     this._getMatchesByDateUseCase,
     this._liveActivityService,
     this._notificationService,
+    this._demoMatchSimulator,
   ) : super(const MatchDetailInitial());
 
   Future<void> loadMatchDetail(String matchId, {MatchItem? initialMatch}) async {
@@ -56,7 +61,6 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
             }
           }
 
-          // 2. Canlıda yoksa günün maçlarında ara
           if (currentMatch == null ||
               currentMatch.homeTeam.name == 'Home' ||
               currentMatch.homeTeam.name == 'Takım') {
@@ -86,36 +90,62 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
       final statistics = results[2] as List<StatisticItem>;
       final pastMatches = results[3] as List<H2hMatchItem>;
 
-      emit(MatchDetailLoaded(match: currentMatch, incidents: incidents,
-        lineups: lineups, statistics: statistics, pastMatches: pastMatches,
+      emit(MatchDetailLoaded(
+        match: currentMatch,
+        incidents: incidents,
+        lineups: lineups,
+        statistics: statistics,
+        pastMatches: pastMatches,
       ));
     } catch (e) {
       emit(MatchDetailError(e.toString()));
     }
   }
 
-  Future<bool> startLiveActivity(MatchItem match, {String leagueName = 'LEAGUE'}) async {
-    String? lastEventText;
+  Future<bool> startLiveActivity(BuildContext context, MatchItem match, {String leagueName = 'LEAGUE'}) async {
+    List<IncidentItem> incidentsList = [];
     if (state is MatchDetailLoaded) {
-      final loadedState = state as MatchDetailLoaded;
-      if (loadedState.incidents.isNotEmpty) {
-        final lastIncident = loadedState.incidents.last;
-        final min = "${lastIncident.minute}'";
-        switch (lastIncident.type) {
-          case IncidentType.goal:
-            final scoreText = lastIncident.score != null ? ' (${lastIncident.score})' : '';
-            lastEventText = "$min Goal: ${lastIncident.playerName}$scoreText";
-          case IncidentType.yellowCard: lastEventText = "$min Yellow Card: ${lastIncident.playerName}";
-          case IncidentType.redCard: lastEventText = "$min Red Card: ${lastIncident.playerName}";
-          case IncidentType.substitution: lastEventText = "$min Substitution: ${lastIncident.playerName}";
-          default: lastEventText = "$min Event: ${lastIncident.playerName}";
-        }
-      }
+      incidentsList = (state as MatchDetailLoaded).incidents;
     }
 
-    return await _liveActivityService.startMatchActivity(match, leagueName: leagueName,
-      lastEvent: lastEventText,
+    final initialDemoMatch = MatchItem(
+      id: match.id,
+      homeTeam: match.homeTeam,
+      awayTeam: match.awayTeam,
+      leagueName: leagueName,
+      roundInfo: match.roundInfo,
+      homeScore: 0,
+      awayScore: 0,
+      status: MatchStatus.live,
+      statusDescription: "1'",
+      startTime: DateTime.now(),
     );
+
+    final initialEvent = IncidentFormatterUtil.matchStarted(context);
+
+    final success = await _liveActivityService.startMatchActivity(
+      initialDemoMatch,
+      leagueName: leagueName,
+      lastEvent: initialEvent,
+    );
+
+    _demoMatchSimulator.startSimulation(
+      context: context,
+      baseMatch: match,
+      leagueName: leagueName,
+      incidents: incidentsList,
+      onUpdate: (simulatedMatch, eventText) {
+        if (state is MatchDetailLoaded) {
+          final current = state as MatchDetailLoaded;
+          emit(current.copyWith(match: simulatedMatch));
+        }
+      },
+      onComplete: () {
+        debugPrint('Dynamic match simulation complete.');
+      },
+    );
+
+    return success;
   }
 
   Future<bool> enableMatchNotification(MatchItem match) async {
@@ -141,5 +171,11 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
       final current = state as MatchDetailLoaded;
       emit(current.copyWith(selectedTabIndex: tabIndex));
     }
+  }
+
+  @override
+  Future<void> close() {
+    _demoMatchSimulator.stopSimulation();
+    return super.close();
   }
 }

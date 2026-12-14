@@ -11,17 +11,29 @@ class BaseNetworkImage extends StatelessWidget {
   final Widget? placeholder;
 
   const BaseNetworkImage(
-    this.url, { super.key, this.height, this.width, this.fit = BoxFit.cover, this.errorWidget, this.placeholder }
-  );
+    this.url, {
+    super.key,
+    this.height,
+    this.width,
+    this.fit = BoxFit.cover,
+    this.errorWidget,
+    this.placeholder,
+  });
 
   @override
   Widget build(BuildContext context) {
     if (url.isEmpty) return errorWidget ?? const SizedBox.shrink();
 
-    return CachedNetworkImage(imageUrl: url, width: width, height: height, fit: fit,
+    return CachedNetworkImage(
+      imageUrl: url,
+      width: width,
+      height: height,
+      fit: fit,
       placeholder: (context, url) =>
           placeholder ??
-          Container(width: width, height: height,
+          Container(
+            width: width,
+            height: height,
             decoration: BoxDecoration(color: AppColors.darkGrey.withValues(alpha: 0.3), shape: .circle),
           ),
       errorWidget: (context, url, error) => errorWidget ?? const SizedBox.shrink(),

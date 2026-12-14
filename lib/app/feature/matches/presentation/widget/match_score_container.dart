@@ -4,6 +4,7 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/helper/match_score_helper.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,7 +34,7 @@ class MatchScoreContainer extends StatelessWidget {
 
     if (match.status == MatchStatus.upcoming && showDate && match.startTime != null) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm.value, vertical: AppSpacing.xs.value),
         decoration: BoxDecoration(
           color: containerColor,
           borderRadius: AppBorderRadius.medium.radius,
@@ -57,8 +58,13 @@ class MatchScoreContainer extends StatelessWidget {
         ? match.startTime!.toFormattedShortDate(locale: langCode)
         : statusNote;
 
+    final bool hasIncidentNote = dateSubtitle != null &&
+        dateSubtitle.trim().isNotEmpty &&
+        dateSubtitle.trim().toUpperCase() != 'LIVE' &&
+        dateSubtitle.trim().toUpperCase() != 'CANLI';
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm.value, vertical: AppSpacing.xs.value),
       decoration: BoxDecoration(
         color: containerColor,
         borderRadius: AppBorderRadius.medium.radius,
@@ -66,7 +72,7 @@ class MatchScoreContainer extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (dateSubtitle != null && dateSubtitle.isNotEmpty) ...[
+          if (hasIncidentNote) ...[
             Text(dateSubtitle.toUpperCase(), style: AppTypography.s10W400.copyWith(color: textColor)),
             const SizedBox(height: 2),
           ],
