@@ -5,6 +5,7 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/form_guide_
 import 'package:kickoff/app/feature/match_detail/presentation/widget/probability_card.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,7 +15,12 @@ class PastMatchesWidget extends StatelessWidget {
   final MatchTeam awayTeam;
   final List<H2hMatchItem> pastMatches;
 
-  const PastMatchesWidget({super.key, required this.homeTeam, required this.awayTeam, required this.pastMatches});
+  const PastMatchesWidget({
+    super.key,
+    required this.homeTeam,
+    required this.awayTeam,
+    required this.pastMatches,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +29,17 @@ class PastMatchesWidget extends StatelessWidget {
     final homeAbbr = H2hCalculatorUtil.getAbbreviation(homeTeam.abbreviation, homeTeam.name);
     final awayAbbr = H2hCalculatorUtil.getAbbreviation(awayTeam.abbreviation, awayTeam.name);
 
-    final summary = H2hCalculatorUtil.calculateSummary(homeName: homeTeam.name, awayName: awayTeam.name, pastMatches: pastMatches);
+    final summary = H2hCalculatorUtil.calculateSummary(
+      homeName: homeTeam.name,
+      awayName: awayTeam.name,
+      pastMatches: pastMatches,
+    );
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(context.locale.pastGames, style: AppTypography.fS36W600),
             Row(
@@ -39,18 +51,20 @@ class PastMatchesWidget extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 60,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end,
+        AppSpacing.md.vertical,
+        SizedBox(
+          height: 56,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                child: ProbabilityCard(percentageText: '${summary.homePercent}%', labelText: homeAbbr, percentage: summary.homePercent,
-                  color: AppColors.accent, textColor: Colors.black, labelColor: Colors.black54,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: ProbabilityCard(percentageText: '${summary.awayPercent}%', labelText: awayAbbr, percentage: summary.awayPercent,
-                  color: Colors.white, textColor: Colors.black, labelColor: Colors.black54,
+                child: ProbabilityCard(
+                  percentageText: '${summary.homePercent}%',
+                  labelText: homeAbbr,
+                  percentage: summary.homePercent,
+                  color: AppColors.accent,
+                  textColor: Colors.black,
+                  labelColor: Colors.black87,
                 ),
               ),
               const SizedBox(width: 8),
@@ -59,9 +73,20 @@ class PastMatchesWidget extends StatelessWidget {
                   percentageText: '${summary.drawPercent}%',
                   labelText: context.locale.draw,
                   percentage: summary.drawPercent,
-                  color: AppColors.accent.withValues(alpha: 0.45),
+                  color: AppColors.accent.withValues(alpha: 0.35),
                   textColor: Colors.white,
                   labelColor: Colors.white70,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: ProbabilityCard(
+                  percentageText: '${summary.awayPercent}%',
+                  labelText: awayAbbr,
+                  percentage: summary.awayPercent,
+                  color: Colors.white,
+                  textColor: Colors.black,
+                  labelColor: Colors.black87,
                 ),
               ),
             ],

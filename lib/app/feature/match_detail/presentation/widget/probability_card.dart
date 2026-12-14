@@ -1,4 +1,6 @@
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProbabilityCard extends StatelessWidget {
@@ -16,29 +18,37 @@ class ProbabilityCard extends StatelessWidget {
     required this.percentage,
     required this.color,
     this.textColor = Colors.black,
-    this.labelColor = Colors.black54,
+    this.labelColor = Colors.black87,
   });
 
   @override
   Widget build(BuildContext context) {
-    final double computedHeight = (percentage * 0.55) + 22.0;
-    final double cardHeight = computedHeight.clamp(20.0, 75.0);
-
-    return Container(height: cardHeight,
-      padding: const .symmetric(horizontal: 4, vertical: 4),
-      decoration: BoxDecoration(color: color, borderRadius: .circular(12),),
+    return Container(
+      height: 56,
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.xs.value, vertical: AppSpacing.xs.value),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: AppBorderRadius.large.radius,
+      ),
       child: Center(
-        child: FittedBox(fit: BoxFit.scaleDown,
-          child: Row(mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(percentageText, style: AppTypography.fS12W600.copyWith(color: textColor)),
-              const SizedBox(width: 3),
-              Text(labelText,
-                style: AppTypography.fS12W600.copyWith(color: labelColor),
-              ),
-            ],
-          ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              percentageText,
+              style: AppTypography.fS18W600.copyWith(color: textColor),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 2),
+            Text(
+              labelText.toUpperCase(),
+              style: AppTypography.fS12W600.copyWith(color: labelColor),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ),
       ),
     );
