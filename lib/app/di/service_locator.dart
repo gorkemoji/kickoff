@@ -1,6 +1,8 @@
 import 'package:get_it/get_it.dart';
 import 'package:kickoff/app/common/constant/app_config.dart';
 import 'package:kickoff/app/common/cubit/locale_cubit.dart';
+import 'package:kickoff/app/common/service/demo_match_simulator.dart';
+import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/app/feature/auth/login/presentation/cubit/login_cubit.dart';
 import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/cubit/register_cubit.dart';
@@ -31,6 +33,7 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usec
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
 import 'package:kickoff/app/feature/matches/presentation/cubit/match_cubit.dart';
+import 'package:kickoff/app/feature/splash/presentation/cubit/splash_cubit.dart';
 import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_local_datasource.dart';
 import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_mock_datasource.dart';
 import 'package:kickoff/app/feature/team_detail/data/datasource/team_detail_remote_datasource.dart';
@@ -40,9 +43,7 @@ import 'package:kickoff/app/feature/team_detail/domain/usecase/get_team_detail_u
 import 'package:kickoff/app/feature/team_detail/presentation/cubit/team_detail_cubit.dart';
 import 'package:kickoff/core/network/dio_client.dart';
 import 'package:kickoff/core/service/auth_service.dart';
-import 'package:kickoff/app/common/service/demo_match_simulator.dart';
 import 'package:kickoff/core/service/favorite_service.dart';
-import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/core/service/locale_service.dart';
 import 'package:kickoff/core/service/notification_service.dart';
 
@@ -58,6 +59,9 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<LocaleService>(() => LocaleService());
   sl.registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl<LocaleService>()));
   sl.registerLazySingleton<DemoMatchSimulator>(() => DemoMatchSimulator(sl<LiveActivityService>()));
+
+  // Splash
+  sl.registerFactory<SplashCubit>(() => SplashCubit(sl<GetMatchesByDateUseCase>(), sl<GetLatestNewsUseCase>()));
 
   // Main
   sl.registerFactory<MainCubit>(() => MainCubit());
