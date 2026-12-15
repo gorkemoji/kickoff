@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_bottom_sheet.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';

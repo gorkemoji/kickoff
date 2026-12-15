@@ -3,7 +3,7 @@ import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/league_detail/presentation/view/league_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:material_ui/material_ui.dart';
 

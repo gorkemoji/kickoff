@@ -1,4 +1,4 @@
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/extension/email_extension.dart';
 import 'package:kickoff/core/widget/base_textfield.dart';
 import 'package:material_ui/material_ui.dart';

@@ -1,7 +1,7 @@
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/widget/common_live_circle.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LiveBadgeWidget extends StatelessWidget {

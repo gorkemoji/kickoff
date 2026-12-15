@@ -6,7 +6,7 @@ import 'package:kickoff/app/feature/auth/presentation/cubit/auth_cubit.dart';
 import 'package:kickoff/app/feature/settings/presentation/view/kvkk_view.dart';
 import 'package:kickoff/app/feature/settings/presentation/widget/settings_tile_widget.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/util/dialog_util.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:material_ui/material_ui.dart';

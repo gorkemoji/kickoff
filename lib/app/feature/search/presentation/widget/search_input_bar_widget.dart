@@ -4,7 +4,7 @@ import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/search/presentation/cubit/search_cubit.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';

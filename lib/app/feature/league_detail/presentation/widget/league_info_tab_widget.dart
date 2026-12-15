@@ -1,6 +1,6 @@
 import 'package:kickoff/app/feature/league_detail/presentation/widget/league_info_tile_widget.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 

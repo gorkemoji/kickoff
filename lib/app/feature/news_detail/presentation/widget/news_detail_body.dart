@@ -5,7 +5,7 @@ import 'package:kickoff/app/feature/dashboard/presentation/util/news_time_format
 import 'package:kickoff/app/feature/news_detail/presentation/mixin/news_detail_mixin.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';

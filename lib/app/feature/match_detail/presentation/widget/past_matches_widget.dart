@@ -6,7 +6,7 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/probability
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 

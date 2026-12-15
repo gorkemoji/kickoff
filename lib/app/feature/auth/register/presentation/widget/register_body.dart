@@ -9,7 +9,7 @@ import 'package:kickoff/app/feature/auth/presentation/widget/auth_header_widget.
 import 'package:kickoff/app/feature/auth/register/presentation/cubit/register_cubit.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:material_ui/material_ui.dart';

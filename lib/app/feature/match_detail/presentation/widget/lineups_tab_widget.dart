@@ -2,7 +2,7 @@ import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/lineup_player_list_widget.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/lineup_item.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/widget/base_not_found_widget.dart';
 import 'package:material_ui/material_ui.dart';
 

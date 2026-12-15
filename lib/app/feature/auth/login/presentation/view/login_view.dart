@@ -3,7 +3,7 @@ import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/auth/login/presentation/cubit/login_cubit.dart';
 import 'package:kickoff/app/feature/auth/login/presentation/widget/login_body.dart';
 import 'package:kickoff/app/feature/auth/presentation/mixin/map_mixin.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/model/base_app_bar_model.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';

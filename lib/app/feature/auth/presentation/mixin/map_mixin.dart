@@ -1,4 +1,4 @@
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 mixin MapMixin {

@@ -5,7 +5,7 @@ import 'package:kickoff/app/feature/leagues/presentation/cubit/leagues_cubit.dar
 import 'package:kickoff/app/feature/leagues/presentation/widget/league_card_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimmer_widget.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/widget/base_error_widget.dart';
 import 'package:kickoff/core/widget/base_not_found_widget.dart';
 import 'package:material_ui/material_ui.dart';

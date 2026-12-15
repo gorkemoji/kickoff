@@ -4,7 +4,7 @@ import 'package:kickoff/app/feature/search/presentation/cubit/search_cubit.dart'
 import 'package:kickoff/app/feature/search/presentation/widget/search_input_bar_widget.dart';
 import 'package:kickoff/app/feature/search/presentation/widget/search_result_content_widget.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SearchBody extends StatelessWidget {

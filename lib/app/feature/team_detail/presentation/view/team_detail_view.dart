@@ -5,7 +5,7 @@ import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/cubit/team_detail_cubit.dart';
 import 'package:kickoff/app/feature/team_detail/presentation/widget/team_detail_body.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/model/base_app_bar_model.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';

@@ -6,7 +6,7 @@ import 'package:kickoff/app/feature/profile/presentation/cubit/profile_cubit.dar
 import 'package:kickoff/app/feature/profile/presentation/widget/favorite_teams_widget.dart';
 import 'package:kickoff/app/feature/profile/presentation/widget/profile_header_widget.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ProfileBody extends StatelessWidget {
