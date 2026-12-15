@@ -46,8 +46,8 @@ class DemoMatchSimulator {
     if (sorted.isEmpty) {
       final hScore = match.homeScore ?? 0;
       final aScore = match.awayScore ?? 0;
-      steps.add(DemoStep(atSeconds: 30, minute: "HT", phase: "halfTime", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.halfTime(context)));
-      steps.add(DemoStep(atSeconds: 60, minute: "FT", phase: "finished", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.fullTime(context)));
+      steps.add(DemoStep(atSeconds: 45, minute: "HT", phase: "halfTime", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.halfTime(context)));
+      steps.add(DemoStep(atSeconds: 90, minute: "FT", phase: "finished", homeScore: hScore, awayScore: aScore, event: IncidentFormatterUtil.fullTime(context)));
       return steps;
     }
 
@@ -70,8 +70,7 @@ class DemoMatchSimulator {
         }
       }
 
-      // 60 saniyelik simülasyona oranla (Örn: 23' ➔ 15. saniye, 45' ➔ 30. saniye)
-      int atSec = ((minInt / maxMatchMinute) * 58).round().clamp(1, 58);
+      int atSec = minInt;
       if (atSec <= lastAtSecond) {
         atSec = lastAtSecond + 1;
       }
@@ -90,10 +89,9 @@ class DemoMatchSimulator {
       ));
     }
 
-    // Devre arası ekle (eğer 30. saniyede adım yoksa)
-    if (!steps.any((s) => s.atSeconds == 30)) {
+    if (!steps.any((s) => s.atSeconds == 45)) {
       steps.add(DemoStep(
-        atSeconds: 30,
+        atSeconds: 45,
         minute: "HT",
         phase: "halfTime",
         homeScore: currentHome,
@@ -102,7 +100,7 @@ class DemoMatchSimulator {
       ));
     }
 
-    final endSec = lastAtSecond >= 60 ? lastAtSecond + 1 : 60;
+    final endSec = lastAtSecond >= maxMatchMinute ? lastAtSecond + 1 : maxMatchMinute;
     steps.add(DemoStep(
       atSeconds: endSec,
       minute: "FT",
@@ -187,9 +185,7 @@ class DemoMatchSimulator {
         return;
       }
 
-      // 60 saniyelik simülasyonda dakikayı canlı hesapla (1' .. 90')
-      final simMatchMin = ((elapsedSeconds / 60) * 90).clamp(1, 90).round();
-      final statusDesc = elapsedSeconds == 30 ? "HT" : "$simMatchMin'";
+      final statusDesc = elapsedSeconds == 45 ? "HT" : "$elapsedSeconds'";
 
       for (int i = 0; i < scenario.length; i++) {
         final step = scenario[i];
@@ -216,7 +212,7 @@ class DemoMatchSimulator {
         startTime: baseMatch.startTime,
       );
 
-      debugPrint('Scaled Tick $statusDesc ($elapsedSeconds s) | Score: $currentHomeScore-$currentAwayScore | Event: $activeLastEvent');
+      debugPrint('Simulation Tick $statusDesc ($elapsedSeconds s) | Score: $currentHomeScore-$currentAwayScore | Event: $activeLastEvent');
 
       onUpdate(updatedMatch, activeLastEvent);
 

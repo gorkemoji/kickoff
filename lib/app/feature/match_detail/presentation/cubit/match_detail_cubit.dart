@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/common/service/demo_match_simulator.dart';
+import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/incident_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/lineup_item.dart';
@@ -13,8 +15,6 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usec
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
-import 'package:kickoff/app/common/service/demo_match_simulator.dart';
-import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/core/service/notification_service.dart';
 import 'package:kickoff/core/util/incident_formatter_util.dart';
 import 'package:material_ui/material_ui.dart';
@@ -108,41 +108,57 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
       incidentsList = (state as MatchDetailLoaded).incidents;
     }
 
-    final initialDemoMatch = MatchItem(
-      id: match.id,
-      homeTeam: match.homeTeam,
-      awayTeam: match.awayTeam,
-      leagueName: leagueName,
-      roundInfo: match.roundInfo,
-      homeScore: 0,
-      awayScore: 0,
-      status: MatchStatus.live,
-      statusDescription: "1'",
-      startTime: DateTime.now(),
-    );
+    if (match.status == MatchStatus.finished) {
+      final initialDemoMatch = MatchItem(
+        id: match.id,
+        homeTeam: match.homeTeam,
+        awayTeam: match.awayTeam,
+        leagueName: leagueName,
+        roundInfo: match.roundInfo,
+        homeScore: 0,
+        awayScore: 0,
+        status: MatchStatus.live,
+        statusDescription: "1'",
+        startTime: DateTime.now(),
+      );
 
-    final initialEvent = IncidentFormatterUtil.matchStarted(context);
+      final initialEvent = IncidentFormatterUtil.matchStarted(context);
+
+      final success = await _liveActivityService.startMatchActivity(
+        initialDemoMatch,
+        leagueName: leagueName,
+        lastEvent: initialEvent,
+      );
+
+      if (!context.mounted) return success;
+
+      _demoMatchSimulator.startSimulation(
+        context: context,
+        baseMatch: match,
+        leagueName: leagueName,
+        incidents: incidentsList,
+        onUpdate: (simulatedMatch, eventText) {
+          if (state is MatchDetailLoaded) {
+            final current = state as MatchDetailLoaded;
+            emit(current.copyWith(match: simulatedMatch));
+          }
+        },
+        onComplete: () {
+          debugPrint('Dynamic match simulation complete.');
+        },
+      );
+
+      return success;
+    }
+
+    final lastEvent = incidentsList.isNotEmpty
+        ? IncidentFormatterUtil.formatIncident(context, incidentsList.last)
+        : null;
 
     final success = await _liveActivityService.startMatchActivity(
-      initialDemoMatch,
+      match,
       leagueName: leagueName,
-      lastEvent: initialEvent,
-    );
-
-    _demoMatchSimulator.startSimulation(
-      context: context,
-      baseMatch: match,
-      leagueName: leagueName,
-      incidents: incidentsList,
-      onUpdate: (simulatedMatch, eventText) {
-        if (state is MatchDetailLoaded) {
-          final current = state as MatchDetailLoaded;
-          emit(current.copyWith(match: simulatedMatch));
-        }
-      },
-      onComplete: () {
-        debugPrint('Dynamic match simulation complete.');
-      },
+      lastEvent: lastEvent,
     );
 
     return success;
