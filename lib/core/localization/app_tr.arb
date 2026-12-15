@@ -105,10 +105,13 @@
 
   "tabLastMatches": "Son Maçlar",
   "tabUpcomingMatches": "Gelecek Maçlar",
-  "teamAddedFavorites": "{teamName} favorilere eklendi. Maç bildirimleri aktif!",
+  "teamAddedFavorites": "{teamName} favorilere eklendi.",
   "teamRemovedFavorites": "{teamName} favorilerden çıkarıldı.",
 
   "favoriteTeams": "Favori Takımlarım",
+  "favoriteMatches": "Favori Maçlarım",
+  "matchAddedFavorites": "Maç favorilere eklendi!",
+  "matchRemovedFavorites": "Maç favorilerden çıkarıldı.",
   "noFavoriteTeams": "Henüz favori takım eklemediniz.",
   "deleteAccount": "Hesabımı Sil",
   "deleteAccountDialogTitle": "Hesabınızı Silin",

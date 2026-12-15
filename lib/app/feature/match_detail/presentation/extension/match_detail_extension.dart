@@ -1,13 +1,25 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_bottom_sheet.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
-import 'package:liquid_glass_easy/liquid_glass_easy.dart';
 import 'package:material_ui/material_ui.dart';
 
-mixin MatchDetailMixin {
+extension MatchDetailExtension on MatchDetailView {
+  Future<void> toggleFavoriteMatch(BuildContext context, MatchItem match) async {
+    final cubit = context.read<MatchDetailCubit>();
+    final isFav = await cubit.toggleFavorite(match);
+
+    if (!context.mounted) return;
+
+    if (isFav) {
+      SnackBarUtil.showSuccess(context, context.locale.matchAddedFavorites);
+    } else {
+      SnackBarUtil.showSuccess(context, context.locale.matchRemovedFavorites);
+    }
+  }
+
   Future<void> startLiveActivity(BuildContext context, MatchItem match, String leagueName) async {
     final cubit = context.read<MatchDetailCubit>();
     final success = await cubit.startLiveActivity(context, match, leagueName: leagueName);
@@ -27,7 +39,7 @@ mixin MatchDetailMixin {
     }
   }
 
-  Future<void> enableNotification(BuildContext context, MatchItem match) async {
+  Future<void> enableMatchNotification(BuildContext context, MatchItem match) async {
     final cubit = context.read<MatchDetailCubit>();
     final granted = await cubit.enableMatchNotification(match);
 
@@ -52,13 +64,5 @@ mixin MatchDetailMixin {
 
     if (!context.mounted) return;
     SnackBarUtil.showSuccess(context, context.locale.testNotificationSent);
-  }
-
-  void openDetailsBottomSheet(BuildContext context) {
-    final cubit = context.read<MatchDetailCubit>();
-    showLiquidGlassSheet(
-      context: context,
-      builder: (_) => BlocProvider.value(value: cubit, child: const MatchDetailBottomSheet()),
-    );
   }
 }

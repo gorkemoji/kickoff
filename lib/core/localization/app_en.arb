@@ -130,6 +130,9 @@
   },
 
   "favoriteTeams": "Favorite Teams",
+  "favoriteMatches": "Favorite Matches",
+  "matchAddedFavorites": "Match added to favorites!",
+  "matchRemovedFavorites": "Match removed from favorites.",
   "noFavoriteTeams": "No favorite teams added yet.",
   "deleteAccount": "Delete Account",
   "deleteAccountDialogTitle": "Delete Account",
