@@ -3,9 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/league_detail/presentation/cubit/league_detail_cubit.dart';
-import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/l10n_extension.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:liquid_glass_easy/src/widgets/components/liquid_glass_segmented.dart';
 import 'package:material_ui/material_ui.dart';
 

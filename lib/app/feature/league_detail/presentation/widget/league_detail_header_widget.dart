@@ -1,9 +1,7 @@
 import 'package:kickoff/app/common/constant/app_urls.dart';
 import 'package:kickoff/app/common/widget/base_header_widget.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
-import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/l10n_extension.dart';
-import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
