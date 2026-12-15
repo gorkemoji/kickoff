@@ -1,50 +1,32 @@
 import 'package:flutter/services.dart';
-import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/core/model/base_app_bar_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String? title;
-  final Widget? titleWidget;
-  final TextStyle? textStyle;
-  final List<Widget>? actions;
-  final Widget? leading;
-  final double? leadingWidth;
-  final Color? backgroundColor;
-  final Color? iconColor;
-  final SystemUiOverlayStyle? systemOverlayStyle;
-  final double actionsRightPadding;
+  final BaseAppBarModel model;
 
   const BaseAppBar({
     super.key,
-    this.title,
-    this.titleWidget,
-    this.textStyle,
-    this.actions,
-    this.leading,
-    this.leadingWidth = 86,
-    this.backgroundColor = Colors.transparent,
-    this.iconColor = AppColors.accent,
-    this.systemOverlayStyle,
-    this.actionsRightPadding = 16,
+    required this.model
   });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: backgroundColor,
+      backgroundColor: model.backgroundColor,
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
-      title: titleWidget ?? (title != null ? Text(title!) : null),
-      leading: leading != null ? Center(child: leading) : null,
-      leadingWidth: leadingWidth,
-      actions: actions,
-      actionsPadding: .only(right: actionsRightPadding),
-      titleTextStyle: textStyle ?? AppTypography.s18W600,
-      iconTheme: IconThemeData(color: iconColor),
-      actionsIconTheme: IconThemeData(color: iconColor),
-      systemOverlayStyle: systemOverlayStyle ?? (iconColor == Colors.black ? SystemUiOverlayStyle.dark : null),
+      title: model.titleWidget ?? (model.title != null ? Text(model.title!) : null),
+      leading: model.leading != null ? Center(child: model.leading) : null,
+      leadingWidth: model.leadingWidth,
+      actions: model.actions,
+      actionsPadding: .only(right: model.actionsRightPadding),
+      titleTextStyle: model.textStyle ?? AppTypography.s18W600,
+      iconTheme: IconThemeData(color: model.iconColor),
+      actionsIconTheme: IconThemeData(color: model.iconColor),
+      systemOverlayStyle: model.systemOverlayStyle ?? (model.iconColor == Colors.black ? SystemUiOverlayStyle.dark : null),
     );
   }
 

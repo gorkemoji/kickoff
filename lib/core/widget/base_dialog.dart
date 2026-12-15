@@ -1,9 +1,10 @@
 import 'package:kickoff/app/common/constant/app_typography.dart';
+import 'package:kickoff/app/common/model/base_button_model.dart';
+import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_sizes.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
-import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseDialog extends StatelessWidget {
@@ -35,7 +36,8 @@ class BaseDialog extends StatelessWidget {
     return Dialog(
       backgroundColor: bgColor,
       shape: RoundedRectangleBorder(borderRadius: AppBorderRadius.medium.radius),
-      child: Column(mainAxisSize: .min,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, color: iconColor, size: AppSizes.displayMedium.value),
           AppSpacing.md.vertical,
@@ -45,9 +47,14 @@ class BaseDialog extends StatelessWidget {
             Text(description!, style: AppTypography.s14W400, textAlign: TextAlign.center),
           ],
           AppSpacing.md.vertical,
-          BaseButton(color: buttonColor, onTap: onButtonTap, icon: Icons.refresh_rounded,
-            iconColor: Colors.white,
-            title: buttonTitle,
+          BaseButton(
+            model: BaseButtonModel(
+              color: buttonColor,
+              onTap: onButtonTap,
+              icon: Icons.refresh_rounded,
+              iconColor: Colors.white,
+              title: buttonTitle,
+            ),
           ),
         ],
       ).paddingAll(20),

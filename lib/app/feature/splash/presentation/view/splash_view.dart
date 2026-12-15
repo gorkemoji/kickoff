@@ -4,6 +4,7 @@ import 'package:kickoff/app/feature/auth/auth_wrapper.dart';
 import 'package:kickoff/app/feature/onboarding/presentation/view/onboarding_view.dart';
 import 'package:kickoff/app/feature/splash/presentation/cubit/splash_cubit.dart';
 import 'package:kickoff/core/constant/app_assets.dart';
+import 'package:kickoff/core/model/base_app_bar_model.dart';
 import 'package:kickoff/core/util/media_query_util.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
@@ -22,7 +23,7 @@ class SplashView extends StatelessWidget {
         withSafeArea: false,
         extendBodyBehindAppBar: true,
         extendBody: true,
-        appBar: const BaseAppBar(),
+        appBar: const BaseAppBar(model: BaseAppBarModel()),
         body: BlocListener<SplashCubit, SplashState>(
           listener: (context, state) {
             if (state is SplashCompleted) {

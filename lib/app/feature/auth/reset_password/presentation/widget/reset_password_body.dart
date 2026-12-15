@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/common/model/base_button_model.dart';
 import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/app/common/widget/base_email_textfield.dart';
 import 'package:kickoff/app/feature/auth/presentation/widget/auth_header_widget.dart';
@@ -15,30 +16,38 @@ class ResetPasswordBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<ResetPasswordCubit>();
 
-    return Form(key: cubit.formKey,
+    return Form(
+      key: cubit.formKey,
       child: SingleChildScrollView(
-        child: Column(crossAxisAlignment: .start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AuthHeaderWidget(title: context.locale.forgotPassword,
+            AuthHeaderWidget(
+              title: context.locale.forgotPassword,
               description: context.locale.passwordResetSent,
             ),
             AppSpacing.xxl.vertical,
-            BaseEmailTextField(controller: cubit.emailController,
+            BaseEmailTextField(
+              controller: cubit.emailController,
               labelText: context.locale.email,
               hintText: context.locale.emailHint,
             ),
             AppSpacing.xxl.vertical,
             BlocBuilder<ResetPasswordCubit, ResetPasswordState>(
               builder: (context, state) {
-                return SizedBox(width: .infinity,
-                  child: BaseButton(borderRadius: AppBorderRadius.extraLarge.value,
-                    title: context.locale.send,
-                    isLoading: state is ResetPasswordLoading,
-                    onTap: () {
-                      if (cubit.formKey.currentState?.validate() ?? false) {
-                        cubit.sendPasswordReset();
-                      }
-                    },
+                return SizedBox(
+                  width: double.infinity,
+                  child: BaseButton(
+                    model: BaseButtonModel(
+                      borderRadius: AppBorderRadius.extraLarge.value,
+                      title: context.locale.send,
+                      isLoading: state is ResetPasswordLoading,
+                      onTap: () {
+                        if (cubit.formKey.currentState?.validate() ?? false) {
+                          cubit.sendPasswordReset();
+                        }
+                      },
+                    ),
                   ),
                 );
               },

@@ -216,7 +216,7 @@ class DemoMatchSimulator {
         startTime: baseMatch.startTime,
       );
 
-      debugPrint('⏱️ Scaled Tick $statusDesc ($elapsedSeconds s) | Score: $currentHomeScore-$currentAwayScore | Event: $activeLastEvent');
+      debugPrint('Scaled Tick $statusDesc ($elapsedSeconds s) | Score: $currentHomeScore-$currentAwayScore | Event: $activeLastEvent');
 
       onUpdate(updatedMatch, activeLastEvent);
 

@@ -4,6 +4,7 @@ import 'package:kickoff/app/feature/auth/presentation/mixin/map_mixin.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/cubit/register_cubit.dart';
 import 'package:kickoff/app/feature/auth/register/presentation/widget/register_body.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/model/base_app_bar_model.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
@@ -18,7 +19,7 @@ class RegisterView extends StatelessWidget with MapMixin {
       create: (context) => sl<RegisterCubit>(),
       child: BaseScaffold(
         withSafeArea: true,
-        appBar: const BaseAppBar(),
+        appBar: const BaseAppBar(model: BaseAppBarModel()),
         body: BlocListener<RegisterCubit, RegisterState>(
           listener: (context, state) {
             switch (state) {

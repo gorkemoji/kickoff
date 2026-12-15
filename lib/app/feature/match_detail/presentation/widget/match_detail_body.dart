@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/model/base_button_model.dart';
 import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/mixin/match_detail_mixin.dart';
@@ -85,24 +86,28 @@ class MatchDetailBody extends StatelessWidget with MatchDetailMixin {
                         children: [
                           Expanded(
                             child: BaseButton(
-                              color: AppColors.darkGrey,
-                              titleColor: Colors.white,
-                              onTap: () => startLiveActivity(context, activeMatch, leagueName),
-                              title: context.locale.trackLive,
-                              borderRadius: AppBorderRadius.extraLarge.value,
+                              model: BaseButtonModel(
+                                color: AppColors.darkGrey,
+                                titleColor: Colors.white,
+                                onTap: () => startLiveActivity(context, activeMatch, leagueName),
+                                title: context.locale.trackLive,
+                                borderRadius: AppBorderRadius.extraLarge.value,
+                              ),
                             ),
                           ),
                           if (showNotificationButton) ...[
                             AppSpacing.md.horizontal,
                             Expanded(
                               child: BaseButton(
-                                color: AppColors.darkGrey,
-                                titleColor: AppColors.accent,
-                                icon: PhosphorIcons.bellBold,
-                                iconColor: AppColors.accent,
-                                onTap: () => enableNotification(context, activeMatch),
-                                title: context.locale.getNotifications,
-                                borderRadius: AppBorderRadius.extraLarge.value,
+                                model: BaseButtonModel(
+                                  color: AppColors.darkGrey,
+                                  titleColor: AppColors.accent,
+                                  icon: PhosphorIcons.bellBold,
+                                  iconColor: AppColors.accent,
+                                  onTap: () => enableNotification(context, activeMatch),
+                                  title: context.locale.getNotifications,
+                                  borderRadius: AppBorderRadius.extraLarge.value,
+                                ),
                               ),
                             ),
                           ],

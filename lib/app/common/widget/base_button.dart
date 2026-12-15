@@ -1,51 +1,35 @@
-import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/model/base_button_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BaseButton extends StatelessWidget {
-  final VoidCallback onTap;
-  final Color color;
-  final IconData? icon;
-  final Color? iconColor;
-  final String? title;
-  final Color? titleColor;
-  final Color? borderColor;
-  final double borderRadius;
-  final double? elevation;
-  final bool isLoading;
+  final BaseButtonModel model;
 
-  const BaseButton({super.key, required this.onTap,
-    this.color = AppColors.accent,
-    this.icon,
-    this.iconColor,
-    this.title,
-    this.titleColor = Colors.black,
-    this.borderColor,
-    this.borderRadius = 24,
-    this.elevation,
-    this.isLoading = false,
-  });
+  const BaseButton({super.key, required this.model});
 
   @override
   Widget build(BuildContext context) {
     Widget buttonContent;
 
-    if (isLoading) {
-      buttonContent = SizedBox(width: 20, height: 20,
-        child: CircularProgressIndicator(strokeWidth: 2.5, color: titleColor ?? Colors.black),
+    if (model.isLoading) {
+      buttonContent = SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(strokeWidth: 2.5, color: model.titleColor),
       );
     } else {
-      buttonContent = Row(mainAxisSize: MainAxisSize.min,
+      buttonContent = Row(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (icon != null) ...[
-            Icon(icon, color: iconColor),
+          if (model.icon != null) ...[
+            Icon(model.icon, color: model.iconColor),
             const SizedBox(width: 6),
           ],
-          if (title != null)
+          if (model.title != null)
             Flexible(
               child: Text(
-                title!,
-                style: titleColor != null ? TextStyle(color: titleColor) : null,
+                model.title!,
+                style: TextStyle(color: model.titleColor),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
               ),
@@ -54,19 +38,18 @@ class BaseButton extends StatelessWidget {
       );
     }
 
-    Widget buttonWidget = ElevatedButton(
-      onPressed: isLoading ? null : onTap,
+    return ElevatedButton(
+      onPressed: model.isLoading ? null : model.onTap,
       style: ElevatedButton.styleFrom(
         minimumSize: const Size(64, 48),
-        backgroundColor: isLoading ? color.withValues(alpha: 0.6) : color,
-        disabledBackgroundColor: color.withValues(alpha: 0.6),
-        foregroundColor: titleColor ?? Colors.white,
+        backgroundColor: model.isLoading ? model.color.withValues(alpha: 0.6) : model.color,
+        disabledBackgroundColor: model.color.withValues(alpha: 0.6),
+        foregroundColor: model.titleColor,
         padding: const .symmetric(horizontal: 12, vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: .circular(borderRadius)),
-        side: borderColor != null ? BorderSide(color: borderColor!, width: 1) : null,
+        shape: RoundedRectangleBorder(borderRadius: .circular(model.borderRadius)),
+        side: model.borderColor != null ? BorderSide(color: model.borderColor!, width: 1) : null,
       ),
       child: buttonContent,
     );
-    return buttonWidget;
   }
 }
