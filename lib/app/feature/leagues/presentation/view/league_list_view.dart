@@ -1,6 +1,9 @@
-import 'package:kickoff/app/common/widget/base_header_widget.dart';
-import 'package:kickoff/core/exception/l10n_extension.dart';
-import 'package:kickoff/core/widget/base_not_found_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kickoff/app/common/widget/base_icon_leading.dart';
+import 'package:kickoff/app/di/service_locator.dart';
+import 'package:kickoff/app/feature/leagues/presentation/cubit/leagues_cubit.dart';
+import 'package:kickoff/app/feature/leagues/presentation/widget/leagues_body.dart';
+import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,17 +12,12 @@ class LeagueListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BaseScaffold(
-      withSafeArea: true,
-      body: Column(
-        crossAxisAlignment: .start,
-        children: [
-          BaseHeaderWidget(
-            title: context.locale.explore,
-            subtitle: context.locale.league,
-          ),
-          const Expanded(child: Center(child: BaseNotFoundWidget())),
-        ],
+    return BlocProvider(
+      create: (context) => sl<LeaguesCubit>()..loadLeagues(),
+      child: const BaseScaffold(
+        withSafeArea: true,
+        appBar: BaseAppBar(leading: BaseIconLeading()),
+        body: LeaguesBody(),
       ),
     );
   }
