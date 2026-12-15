@@ -1,9 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:kickoff/core/storage/hive_client.dart';
 
 class MatchDetailLocalDataSource {
   static const String _boxName = 'match_details_cache_box';
 
-  Future<Map<String, dynamic>?> getCachedDetail({
+  Future<dynamic> getCachedDetail({
     required String type,
     required String matchId,
     required bool isLive,
@@ -26,25 +27,21 @@ class MatchDetailLocalDataSource {
     }
 
     final rawData = cachedRecord['data'];
-    if (rawData is Map && rawData.isNotEmpty) {
-      return Map<String, dynamic>.from(rawData);
-    }
-
-    await box.delete(key);
-    return null;
+    return rawData;
   }
 
   Future<void> cacheDetail({
     required String type,
     required String matchId,
-    required Map<String, dynamic> rawJson,
+    required dynamic rawData,
   }) async {
-    if (rawJson.isEmpty) return;
+    if (rawData == null) return;
     final key = '${type}_$matchId';
     final box = await HiveClient.getBox(_boxName);
     await box.put(key, {
       'cached_at': DateTime.now().millisecondsSinceEpoch,
-      'data': rawJson,
+      'data': rawData,
     });
+    debugPrint('Cached $type in Hive for matchId: $matchId');
   }
 }

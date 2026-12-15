@@ -214,5 +214,9 @@
   "weakPassword": "Password should be at least 6 characters long.",
   "tooManyRequests": "Too many unsuccessful attempts. Please try again later.",
   "requiresRecentLogin": "Account deletion requires you to re-login for security reasons. Please login again.",
-  "lastMatch": "Last Match"
+  "lastMatch": "Today's Match",
+  "noMatchesTodayInLeague": "No matches scheduled for this league today.",
+  "matchNotStartedYet": "Match has not started yet. Live scores and details will appear at kickoff.",
+  "matchPostponedOrCanceled": "This match has been postponed or canceled.",
+  "noPastMatchesHistory": "These two teams have not played against each other before."
 }

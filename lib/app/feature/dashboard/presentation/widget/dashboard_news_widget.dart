@@ -5,6 +5,7 @@ import 'package:kickoff/app/feature/dashboard/presentation/util/news_time_format
 import 'package:kickoff/app/feature/news_detail/presentation/view/news_detail_view.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -49,45 +50,42 @@ class DashboardNewsWidget extends StatelessWidget {
                         child: BaseNetworkImage(news.imageUrl, fit: BoxFit.cover),
                       ),
                     ),
-                    Padding(
-                      padding: EdgeInsets.all(AppSpacing.sm.value),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            news.title,
-                            style: AppTypography.s12W400.copyWith(color: Colors.white, height: 1.2),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          AppSpacing.xs.vertical,
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: AppColors.accent.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Text(
-                                  news.source,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTypography.s10W400.copyWith(color: AppColors.accent, fontWeight: FontWeight.bold),
-                                ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          news.title,
+                          style: AppTypography.s12W400.copyWith(color: Colors.white, height: 1.2),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        AppSpacing.xs.vertical,
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: AppColors.accent.withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(4),
                               ),
-                              Text(
-                                NewsTimeFormatterUtil.formatTime(context, news),
-                                style: AppTypography.s10W400.copyWith(color: Colors.white38),
+                              child: Text(
+                                news.source,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
+                                style: AppTypography.s10W400.copyWith(color: AppColors.accent, fontWeight: FontWeight.bold),
                               ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                            ),
+                            Text(
+                              NewsTimeFormatterUtil.formatTime(context, news),
+                              style: AppTypography.s10W400.copyWith(color: Colors.white38),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ).paddingAll(AppSpacing.sm.value),
                   ],
                 ),
               ),

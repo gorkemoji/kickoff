@@ -19,6 +19,7 @@ import 'package:kickoff/core/extension/date_extension.dart';
 import 'package:kickoff/core/service/favorite_service.dart';
 import 'package:kickoff/core/service/notification_service.dart';
 import 'package:kickoff/core/util/incident_formatter_util.dart';
+import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:material_ui/material_ui.dart';
 
 part 'match_detail_state.dart';
@@ -123,18 +124,46 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
     _liveMatchTimer = Timer.periodic(const Duration(seconds: 60), (_) async {
       if (state is! MatchDetailLoaded) return;
       try {
+        MatchItem? updatedLiveMatch;
+        try {
+          final liveGroups = await _getLiveMatchesUseCase();
+          for (final group in liveGroups) {
+            for (final m in group.matches) {
+              if (m.id == matchId) {
+                updatedLiveMatch = m;
+                break;
+              }
+            }
+          }
+        } catch (_) {}
+
         final results = await Future.wait([
           _getIncidentsUseCase(matchId, isLive: true),
           _getLineupsUseCase(matchId, isLive: true),
           _getStatisticsUseCase(matchId, isLive: true),
         ]);
+
         if (state is MatchDetailLoaded) {
           final current = state as MatchDetailLoaded;
+          final incidents = results[0] as List<IncidentItem>;
+
           emit(current.copyWith(
-            incidents: results[0] as List<IncidentItem>,
+            match: updatedLiveMatch ?? current.match,
+            incidents: incidents,
             lineups: results[1] as LineupItem,
             statistics: results[2] as List<StatisticItem>,
           ));
+
+          if (updatedLiveMatch != null && NavigatorUtil.context != null && NavigatorUtil.context!.mounted) {
+            final lastEvent = incidents.isNotEmpty
+                ? IncidentFormatterUtil.formatIncident(NavigatorUtil.context!, incidents.last)
+                : null;
+            await _liveActivityService.updateMatchActivity(
+              updatedLiveMatch,
+              leagueName: updatedLiveMatch.leagueName,
+              lastEvent: lastEvent,
+            );
+          }
         }
       } catch (e) {
         debugPrint('Live match detail periodic update error: $e');

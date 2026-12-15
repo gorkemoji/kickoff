@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/common/constant/app_colors.dart';
+import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/model/base_button_model.dart';
 import 'package:kickoff/app/common/widget/base_button.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
@@ -106,39 +107,74 @@ class MatchDetailBody extends StatelessWidget {
                                 cornerRadius: AppBorderRadius.extraLarge.value,
                               ),
                             ),
-                            child: Padding(
-                              padding: EdgeInsets.all(AppSpacing.sm.value),
-                              child: Column(
-                                children: [
-                                  const MatchDetailTabSegment(),
-                                  AppSpacing.xs.vertical,
-                                  Expanded(
-                                    child: switch (state) {
-                                      MatchDetailLoading() => const MatchDetailShimmerWidget(),
-                                      MatchDetailError(:final message) => BaseErrorWidget(error: message, color: AppColors.textPrimary),
-                                      MatchDetailLoaded(:final incidents, :final lineups, :final statistics, :final selectedTabIndex) => switch (selectedTabIndex) {
-                                          1 => LineupsTabWidget(lineups: lineups),
-                                          2 => StatisticsTabWidget(statistics: statistics),
-                                          _ => IncidentsTabWidget(incidents: incidents),
-                                        },
-                                      _ => const SizedBox.shrink(),
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
+                            child: Column(
+                              children: [
+                                const MatchDetailTabSegment(),
+                                AppSpacing.xs.vertical,
+                                Expanded(
+                                  child: switch (state) {
+                                    MatchDetailLoading() => const MatchDetailShimmerWidget(),
+                                    MatchDetailError(:final message) => BaseErrorWidget(error: message, color: AppColors.textPrimary),
+                                    MatchDetailLoaded(:final incidents, :final lineups, :final statistics, :final selectedTabIndex) => switch (selectedTabIndex) {
+                                        1 => LineupsTabWidget(lineups: lineups),
+                                        2 => StatisticsTabWidget(statistics: statistics),
+                                        _ => IncidentsTabWidget(incidents: incidents),
+                                      },
+                                    _ => const SizedBox.shrink(),
+                                  },
+                                ),
+                              ],
+                            ).paddingAll(AppSpacing.sm.value),
                           ),
                         ),
                       )
                     else
-                      const Spacer(),
+                      Expanded(
+                        child: Container(
+                          margin: EdgeInsets.symmetric(horizontal: AppSpacing.lg.value),
+                          decoration: BoxDecoration(
+                            color: AppColors.darkGrey.withValues(alpha: 0.30),
+                            borderRadius: AppBorderRadius.extraLarge.radius,
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+                          ),
+                          child: LiquidGlassLens(
+                            style: LiquidGlassStyle(
+                              blur: 10,
+                              color: AppColors.darkGrey.withValues(alpha: 0.25),
+                              shape: LiquidGlassShape.roundedRectangle(
+                                cornerRadius: AppBorderRadius.extraLarge.value,
+                              ),
+                            ),
+                            child: Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    isPostponed ? PhosphorIcons.calendarXBold : PhosphorIcons.clockBold,
+                                    size: 40,
+                                    color: AppColors.accent,
+                                  ),
+                                  AppSpacing.sm.vertical,
+                                  Text(
+                                    isPostponed
+                                        ? context.locale.matchPostponedOrCanceled
+                                        : context.locale.matchNotStartedYet,
+                                    style: AppTypography.s14W400.copyWith(color: Colors.white70),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ).paddingAll(24),
+                            ),
+                          ),
+                        ),
+                      ),
 
                     AppSpacing.sm.vertical,
 
                     // 3. Geçmiş Maçlar (H2H) Bölümü (Alt Butonun Tam Üstünde)
                     if (state is MatchDetailLoading)
                       const PastMatchesShimmerWidget()
-                    else if (state is MatchDetailLoaded && state.pastMatches.isNotEmpty)
+                    else if (state is MatchDetailLoaded)
                       PastMatchesWidget(
                         homeTeam: activeMatch.homeTeam,
                         awayTeam: activeMatch.awayTeam,
@@ -147,40 +183,37 @@ class MatchDetailBody extends StatelessWidget {
 
                     // 4. Alt Butonlar (Live Activity / Bildirim)
                     if (showTrackLiveButton || showNotificationButton)
-                      Padding(
-                        padding: EdgeInsets.all(AppSpacing.lg.value),
-                        child: Row(
-                          children: [
-                            if (showTrackLiveButton)
-                              Expanded(
-                                child: BaseButton(
-                                  model: BaseButtonModel(
-                                    color: AppColors.darkGrey,
-                                    titleColor: Colors.white,
-                                    onTap: onTrackLive ?? () {},
-                                    title: context.locale.trackLive,
-                                    borderRadius: AppBorderRadius.extraLarge.value,
-                                  ),
+                      Row(
+                        children: [
+                          if (showTrackLiveButton)
+                            Expanded(
+                              child: BaseButton(
+                                model: BaseButtonModel(
+                                  color: AppColors.darkGrey,
+                                  titleColor: Colors.white,
+                                  onTap: onTrackLive ?? () {},
+                                  title: context.locale.trackLive,
+                                  borderRadius: AppBorderRadius.extraLarge.value,
                                 ),
                               ),
-                            if (showTrackLiveButton && showNotificationButton) AppSpacing.md.horizontal,
-                            if (showNotificationButton)
-                              Expanded(
-                                child: BaseButton(
-                                  model: BaseButtonModel(
-                                    color: AppColors.darkGrey,
-                                    titleColor: AppColors.accent,
-                                    icon: PhosphorIcons.bellBold,
-                                    iconColor: AppColors.accent,
-                                    onTap: onEnableNotification ?? () {},
-                                    title: context.locale.getNotifications,
-                                    borderRadius: AppBorderRadius.extraLarge.value,
-                                  ),
+                            ),
+                          if (showTrackLiveButton && showNotificationButton) AppSpacing.md.horizontal,
+                          if (showNotificationButton)
+                            Expanded(
+                              child: BaseButton(
+                                model: BaseButtonModel(
+                                  color: AppColors.darkGrey,
+                                  titleColor: AppColors.accent,
+                                  icon: PhosphorIcons.bellBold,
+                                  iconColor: AppColors.accent,
+                                  onTap: onEnableNotification ?? () {},
+                                  title: context.locale.getNotifications,
+                                  borderRadius: AppBorderRadius.extraLarge.value,
                                 ),
                               ),
-                          ],
-                        ),
-                      ),
+                            ),
+                        ],
+                      ).paddingAll(AppSpacing.lg.value),
                   ],
                 ),
               ),

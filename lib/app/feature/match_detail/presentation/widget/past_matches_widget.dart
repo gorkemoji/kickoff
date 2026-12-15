@@ -5,6 +5,7 @@ import 'package:kickoff/app/feature/match_detail/presentation/widget/form_guide_
 import 'package:kickoff/app/feature/match_detail/presentation/widget/probability_card.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
+import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/extension/padding_extension.dart';
@@ -24,7 +25,23 @@ class PastMatchesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (pastMatches.isEmpty) return const SizedBox.shrink();
+    if (pastMatches.isEmpty) {
+      return Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: AppColors.darkGrey.withValues(alpha: 0.5),
+          borderRadius: AppBorderRadius.medium.radius,
+          border: Border.all(color: Colors.white10),
+        ),
+        child: Center(
+          child: Text(
+            context.locale.noPastMatchesHistory,
+            style: AppTypography.s12W400.copyWith(color: Colors.white60),
+          ),
+        ),
+      );
+    }
 
     final homeAbbr = H2hCalculatorUtil.getAbbreviation(homeTeam.abbreviation, homeTeam.name);
     final awayAbbr = H2hCalculatorUtil.getAbbreviation(awayTeam.abbreviation, awayTeam.name);

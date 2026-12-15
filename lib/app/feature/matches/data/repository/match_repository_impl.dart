@@ -36,7 +36,7 @@ class MatchRepositoryImpl implements MatchRepository {
     if (!forceRefresh) {
       final cachedJson = await localDataSource.getCachedMatches(date);
       if (cachedJson != null) {
-        debugPrint('Loaded from Hive cache for date: $date');
+        debugPrint('Loaded matches list from Hive cache for date: $date');
         return _parseStages(cachedJson);
       }
     }
@@ -48,7 +48,7 @@ class MatchRepositoryImpl implements MatchRepository {
       return _parseStages(rawJson);
     } else {
       try {
-        debugPrint('Fetching live matches from API for date: $date');
+        debugPrint('Fetching matches from API for date: $date');
         final rawJson = await remoteDataSource!.getMatchesByDate(date);
         await localDataSource.cacheMatches(date, rawJson);
         return _parseStages(rawJson);
@@ -97,14 +97,19 @@ class MatchRepositoryImpl implements MatchRepository {
   @override
   Future<List<IncidentItem>> getIncidents(String matchId, {bool isLive = false}) async {
     try {
-      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+      final cachedData = await matchDetailLocalDataSource.getCachedDetail(
         type: 'incidents',
         matchId: matchId,
         isLive: isLive,
       );
 
-      if (cachedJson != null) {
-        return IncidentModel.fromJson(cachedJson);
+      if (cachedData != null) {
+        debugPrint('Loaded incidents from Hive cache for matchId: $matchId');
+        if (cachedData is Map<String, dynamic>) {
+          return IncidentModel.fromJson(cachedData);
+        } else if (cachedData is Map) {
+          return IncidentModel.fromJson(Map<String, dynamic>.from(cachedData));
+        }
       }
 
       final Map<String, dynamic> rawJson;
@@ -116,7 +121,7 @@ class MatchRepositoryImpl implements MatchRepository {
       await matchDetailLocalDataSource.cacheDetail(
         type: 'incidents',
         matchId: matchId,
-        rawJson: rawJson,
+        rawData: rawJson,
       );
       return IncidentModel.fromJson(rawJson);
     } catch (_) {
@@ -127,14 +132,19 @@ class MatchRepositoryImpl implements MatchRepository {
   @override
   Future<LineupItem> getLineups(String matchId, {bool isLive = false}) async {
     try {
-      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+      final cachedData = await matchDetailLocalDataSource.getCachedDetail(
         type: 'lineups',
         matchId: matchId,
         isLive: isLive,
       );
 
-      if (cachedJson != null) {
-        return LineupModel.fromJson(cachedJson);
+      if (cachedData != null) {
+        debugPrint('Loaded lineups from Hive cache for matchId: $matchId');
+        if (cachedData is Map<String, dynamic>) {
+          return LineupModel.fromJson(cachedData);
+        } else if (cachedData is Map) {
+          return LineupModel.fromJson(Map<String, dynamic>.from(cachedData));
+        }
       }
 
       final Map<String, dynamic> rawJson;
@@ -146,7 +156,7 @@ class MatchRepositoryImpl implements MatchRepository {
       await matchDetailLocalDataSource.cacheDetail(
         type: 'lineups',
         matchId: matchId,
-        rawJson: rawJson,
+        rawData: rawJson,
       );
       return LineupModel.fromJson(rawJson);
     } catch (_) {
@@ -162,14 +172,19 @@ class MatchRepositoryImpl implements MatchRepository {
   @override
   Future<List<StatisticItem>> getStatistics(String matchId, {bool isLive = false}) async {
     try {
-      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+      final cachedData = await matchDetailLocalDataSource.getCachedDetail(
         type: 'statistics',
         matchId: matchId,
         isLive: isLive,
       );
 
-      if (cachedJson != null) {
-        return StatisticModel.fromJson(cachedJson);
+      if (cachedData != null) {
+        debugPrint('Loaded statistics from Hive cache for matchId: $matchId');
+        if (cachedData is Map<String, dynamic>) {
+          return StatisticModel.fromJson(cachedData);
+        } else if (cachedData is Map) {
+          return StatisticModel.fromJson(Map<String, dynamic>.from(cachedData));
+        }
       }
 
       final Map<String, dynamic> rawJson;
@@ -181,7 +196,7 @@ class MatchRepositoryImpl implements MatchRepository {
       await matchDetailLocalDataSource.cacheDetail(
         type: 'statistics',
         matchId: matchId,
-        rawJson: rawJson,
+        rawData: rawJson,
       );
       return StatisticModel.fromJson(rawJson);
     } catch (_) {
@@ -192,14 +207,19 @@ class MatchRepositoryImpl implements MatchRepository {
   @override
   Future<List<H2hMatchItem>> getPastMatches(String matchId) async {
     try {
-      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+      final cachedData = await matchDetailLocalDataSource.getCachedDetail(
         type: 'past_matches',
         matchId: matchId,
         isLive: false,
       );
 
-      if (cachedJson != null) {
-        return H2hMatchModel.fromJson(cachedJson);
+      if (cachedData != null) {
+        debugPrint('Loaded past_matches from Hive cache for matchId: $matchId');
+        if (cachedData is Map<String, dynamic>) {
+          return H2hMatchModel.fromJson(cachedData);
+        } else if (cachedData is Map) {
+          return H2hMatchModel.fromJson(Map<String, dynamic>.from(cachedData));
+        }
       }
 
       final Map<String, dynamic> rawJson;
@@ -211,7 +231,7 @@ class MatchRepositoryImpl implements MatchRepository {
       await matchDetailLocalDataSource.cacheDetail(
         type: 'past_matches',
         matchId: matchId,
-        rawJson: rawJson,
+        rawData: rawJson,
       );
       return H2hMatchModel.fromJson(rawJson);
     } catch (_) {

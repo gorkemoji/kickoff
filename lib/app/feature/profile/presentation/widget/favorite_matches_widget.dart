@@ -6,6 +6,7 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_team.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/navigator_util.dart';
 import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -91,25 +92,22 @@ class FavoriteMatchesWidget extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: status == MatchStatus.live ? AppColors.accent : Colors.white10,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              status == MatchStatus.upcoming
-                                  ? 'VS'
-                                  : '$homeScore - $awayScore',
-                              style: AppTypography.s12W400.copyWith(
-                                color: status == MatchStatus.live ? AppColors.textSecondary : Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: status == MatchStatus.live ? AppColors.accent : Colors.white10,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            status == MatchStatus.upcoming
+                                ? 'VS'
+                                : '$homeScore - $awayScore',
+                            style: AppTypography.s12W400.copyWith(
+                              color: status == MatchStatus.live ? AppColors.textSecondary : Colors.white,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                        ),
+                        ).paddingSymmetric(horizontal: 10),
                         Flexible(
                           child: Text(
                             awayName,

@@ -153,5 +153,9 @@
   "weakPassword": "Şifre en az 6 karakter olmalıdır.",
   "tooManyRequests": "Çok fazla başarısız deneme. Lütfen daha sonra deneyin.",
   "requiresRecentLogin": "Hesap silme işlemi güvenlik nedeniyle yeniden giriş yapmanızı gerektiriyor.",
-  "lastMatch": "Son Maç"
+  "lastMatch": "Günün Maçı",
+  "noMatchesTodayInLeague": "Bu ligde bugün oynanacak maç bulunmuyor.",
+  "matchNotStartedYet": "Maç henüz başlamadı. Başlama saatinde canlı skor ve detaylar görüntülenecektir.",
+  "matchPostponedOrCanceled": "Bu maç ertelendi veya iptal edildi.",
+  "noPastMatchesHistory": "Bu iki takım daha önce karşı karşıya gelmedi."
 }
