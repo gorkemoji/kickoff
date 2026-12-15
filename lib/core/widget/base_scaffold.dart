@@ -14,8 +14,13 @@ class BaseScaffold extends StatelessWidget {
   final bool extendBodyBehindAppBar;
   final bool extendBody;
   final bool withSafeArea;
+  final bool? resizeToAvoidBottomInset;
 
-  const BaseScaffold({super.key, this.appBar, required this.body, this.bottomNavigationBar,
+  const BaseScaffold({
+    super.key,
+    this.appBar,
+    required this.body,
+    this.bottomNavigationBar,
     this.floatingActionButton,
     this.backgroundImage,
     this.gradient,
@@ -23,6 +28,7 @@ class BaseScaffold extends StatelessWidget {
     this.extendBodyBehindAppBar = false,
     this.extendBody = false,
     this.withSafeArea = false,
+    this.resizeToAvoidBottomInset = false,
   });
 
   @override
@@ -33,7 +39,7 @@ class BaseScaffold extends StatelessWidget {
             top: true,
             left: false,
             right: false,
-            child: body.paddingSymmetric(horizontal: AppSpacing.xl.value)
+            child: body.paddingSymmetric(horizontal: AppSpacing.xl.value),
           )
         : body;
     final hasDecoration = gradient != null || backgroundImage != null;
@@ -42,6 +48,7 @@ class BaseScaffold extends StatelessWidget {
       backgroundColor: backgroundColor,
       extendBodyBehindAppBar: extendBodyBehindAppBar,
       extendBody: extendBody,
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       appBar: appBar,
       body: hasDecoration
           ? Container(
