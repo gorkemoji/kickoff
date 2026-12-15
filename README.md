@@ -115,7 +115,7 @@ lib/
 > [!IMPORTANT]
 > **En Önemli Mühendislik Kısıtı:**
 > RapidAPI Livescore / API-Football **Free Basic Plan** aylık/günlük istek kotası oldukça sınırlıdır.
-> - **Günlük Kota Limiti:** **500 İstek / Ay**
+> - **Kota Limiti:** **500 İstek / Ay**
 
 ### 📐 Önbellek ve İstek Yönetimi Stratejisi (Caching & Quota Engineering)
 
@@ -130,18 +130,22 @@ Uygulamanın kota limitini aşmaması ve kesintisiz çalışması için **Çok K
    └── HAYIR ➔ RapidAPI'ye Git ➔ Hive'a Yaz (TTL Başlat)
 ```
 
-#### Önbellek Süreleri (TTL Budgeting Table)
+#### Önbellek Süreleri (Cache Durations Table)
 
-| Veri Tipi | Önbellek Süresi (TTL) | Gerekçe |
+| Veri | Süre | Not |
 | --- | --- | --- |
-| **Canlı Maçlar (Live Matches)** | **30 Saniye** | Canlı maç skorları her 30 saniyede bir güncellenir. |
-| **Bugünün Maçları (Canlı Maç Yoksa)** | **3 Dakika** | Günün maçları seyrek güncellenir. |
-| **Geçmiş / Gelecek Günlerin Maçları** | **15 Dakika** | Biten veya gelecek maç verileri değişmediği için 15 dakika saklanır. |
-| **Popüler Ligler Listesi** | **1 Saat** | Lig listeleri sabit veridir. |
-| **Haber Akışı** | **5 Dakika** | Son dakika haberleri önbelleğe alınır. |
+| **Bugünün maçları, canlı maç varken** | **60 saniye** | Yalnızca ekran açık ve öndeyken yenilenir. |
+| **Bugünün maçları, canlı maç yokken** | **10 dakika** | Sıradaki maçın başlama saatine kadar istek atma. |
+| **Geçmiş günlerin maçları** | **24 saat** | Sonuçlar artık değişmez. |
+| **Gelecek günlerin maçları** | **6 saat** | Saat değişiklikleri için. |
+| **Bitmiş maçın olayları, kadrosu, istatistiği** | **7 gün** | Değişmeyen veri. |
+| **Canlı maçın olayları ve istatistiği** | **60 saniye** | Yalnızca açık olan sekme yenilenir. |
+| **Arama sonuçları** | **1 saat** | Aynı sorgu tekrar istek atmaz. |
+| **Puan durumu** | **1 saat** | Lig sıralaması saklanır. |
+| **Takım detayı** | **12 saat** | 563 KB'lık cevap; en pahalı istek. |
 
 #### Kota İyileştirmeleri:
-1. **Debounced Arama (300 ms):** Arama kutusuna yazılan her harfte istek atılmaz, kullanıcı yazmayı bitirdikten 400 ms sonra tek bir istek atılır.
+1. **Debounced Arama (300 ms):** Arama kutusuna yazılan her harfte istek atılmaz, kullanıcı yazmayı bitirdikten 300 ms sonra tek bir istek atılır.
 2. **Kullanıcı Tetikli Yenileme (Pull-to-Refresh):** Yalnızca kullanıcı ekranı aşağı çektiğinde `forceRefresh: true` tetiği çalışır ve önbellek baypas edilerek API'ye gidilir.
 3. **App Lifecycle Dinleme:** Uygulama arka plana geçtiğinde (`onPause`) canlı maç zamanlayıcısı durdurulur (`Timer.cancel()`), ön plana geldiğinde (`onResume`) tekrar başlatılır. Böylece arka planda gereksiz API tüketimi yapılmaz.
 
