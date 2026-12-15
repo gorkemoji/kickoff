@@ -37,13 +37,13 @@ class MatchCubit extends Cubit<MatchState> {
     );
   }
 
-  Future<void> fetchMatches({DateTime? date, MatchFilter? filter}) async {
+  Future<void> fetchMatches({DateTime? date, MatchFilter? filter, bool forceRefresh = false}) async {
     if (date != null) _currentDate = date;
     if (filter != null) _currentFilter = filter;
 
     _stopLiveTimer();
     emit(const MatchLoading());
-    await _loadData(forceRefresh: true);
+    await _loadData(forceRefresh: forceRefresh);
   }
 
   Future<void> refresh() async {

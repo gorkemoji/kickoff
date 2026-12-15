@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:kickoff/core/storage/hive_client.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -12,19 +13,26 @@ class AuthService {
     try {
       final credential = await _auth.createUserWithEmailAndPassword(email: email, password: password);
       return credential;
-    } on FirebaseAuthException { rethrow; }
+    } on FirebaseAuthException {
+      rethrow;
+    }
   }
 
   Future<UserCredential?> signInWithEmailAndPassword({required String email, required String password}) async {
     try {
       final credential = await _auth.signInWithEmailAndPassword(email: email, password: password);
       return credential;
-    } on FirebaseAuthException { rethrow; }
+    } on FirebaseAuthException {
+      rethrow;
+    }
   }
 
   Future<void> sendPasswordResetEmail({required String email}) async {
-    try { await _auth.sendPasswordResetEmail(email: email); }
-    on FirebaseAuthException { rethrow; }
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException {
+      rethrow;
+    }
   }
 
   Future<void> sendEmailVerification() async {
@@ -46,13 +54,25 @@ class AuthService {
     try {
       final favoriteDocs = await FirebaseFirestore.instance.collection('users').doc(uid).collection('favorite_teams').get();
 
-      for (final doc in favoriteDocs.docs) { await doc.reference.delete(); }
+      for (final doc in favoriteDocs.docs) {
+        await doc.reference.delete();
+      }
       await FirebaseFirestore.instance.collection('users').doc(uid).delete();
-    } catch (e) { debugPrint('Firestore user data deletion warning: $e'); }
+    } catch (e) {
+      debugPrint('Firestore user data deletion warning: $e');
+    }
 
-    try { await user.delete(); }
-    on FirebaseAuthException { rethrow; }
+    await HiveClient.clearAllBoxes();
+
+    try {
+      await user.delete();
+    } on FirebaseAuthException {
+      rethrow;
+    }
   }
 
-  Future<void> signOut() async => await _auth.signOut();
+  Future<void> signOut() async {
+    await HiveClient.clearAllBoxes();
+    await _auth.signOut();
+  }
 }

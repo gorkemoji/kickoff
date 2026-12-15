@@ -19,12 +19,12 @@ abstract class MatchesCacheHelper {
     final targetDay = DateTime(year, month, day);
 
     if (targetDay.isBefore(today)) {
-      return const Duration(minutes: 15);
+      return const Duration(hours: 24);
     } else if (targetDay.isAfter(today)) {
-      return const Duration(minutes: 15);
+      return const Duration(hours: 6);
     } else {
       final hasLive = hasLiveMatch(rawData);
-      return hasLive ? const Duration(seconds: 30) : const Duration(minutes: 3);
+      return hasLive ? const Duration(seconds: 60) : const Duration(minutes: 10);
     }
   }
 

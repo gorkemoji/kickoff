@@ -5,5 +5,6 @@ class GetStatisticsUseCase {
   final MatchRepository _repository;
   const GetStatisticsUseCase(this._repository);
 
-  Future<List<StatisticItem>> call(String matchId) => _repository.getStatistics(matchId);
+  Future<List<StatisticItem>> call(String matchId, {bool isLive = false}) =>
+      _repository.getStatistics(matchId, isLive: isLive);
 }

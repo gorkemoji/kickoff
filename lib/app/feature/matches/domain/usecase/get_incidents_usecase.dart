@@ -5,5 +5,6 @@ class GetIncidentsUseCase {
   final MatchRepository _repository;
   const GetIncidentsUseCase(this._repository);
 
-  Future<List<IncidentItem>> call(String matchId) => _repository.getIncidents(matchId);
+  Future<List<IncidentItem>> call(String matchId, {bool isLive = false}) =>
+      _repository.getIncidents(matchId, isLive: isLive);
 }

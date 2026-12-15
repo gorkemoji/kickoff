@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:kickoff/app/feature/matches/data/datasource/match_detail_local_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_local_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_mock_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_remote_datasource.dart';
@@ -18,12 +19,14 @@ class MatchRepositoryImpl implements MatchRepository {
   final MatchMockDataSource? mockDataSource;
   final MatchRemoteDataSource? remoteDataSource;
   final MatchesLocalDataSource localDataSource;
+  final MatchDetailLocalDataSource matchDetailLocalDataSource;
   final bool isMock;
 
   MatchRepositoryImpl({
     this.mockDataSource,
     this.remoteDataSource,
     required this.localDataSource,
+    required this.matchDetailLocalDataSource,
     required this.isMock,
   });
 
@@ -78,28 +81,43 @@ class MatchRepositoryImpl implements MatchRepository {
     return groups
         .map(
           (g) => MatchGroup(
-        stageId: g.stageId,
-        leagueName: g.leagueName,
-        country: g.country,
-        countryCode: g.countryCode,
-        stageCode: g.stageCode,
-        badgeUrl: g.badgeUrl,
-        matches: g.matches.where((m) => m.isLive).toList(),
-      ),
-    )
+            stageId: g.stageId,
+            leagueName: g.leagueName,
+            country: g.country,
+            countryCode: g.countryCode,
+            stageCode: g.stageCode,
+            badgeUrl: g.badgeUrl,
+            matches: g.matches.where((m) => m.isLive).toList(),
+          ),
+        )
         .where((g) => g.matches.isNotEmpty)
         .toList();
   }
 
   @override
-  Future<List<IncidentItem>> getIncidents(String matchId) async {
+  Future<List<IncidentItem>> getIncidents(String matchId, {bool isLive = false}) async {
     try {
+      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+        type: 'incidents',
+        matchId: matchId,
+        isLive: isLive,
+      );
+
+      if (cachedJson != null) {
+        return IncidentModel.fromJson(cachedJson);
+      }
+
       final Map<String, dynamic> rawJson;
       if (isMock) {
         rawJson = await mockDataSource!.getIncidents(matchId);
       } else {
         rawJson = await remoteDataSource!.getIncidents(matchId);
       }
+      await matchDetailLocalDataSource.cacheDetail(
+        type: 'incidents',
+        matchId: matchId,
+        rawJson: rawJson,
+      );
       return IncidentModel.fromJson(rawJson);
     } catch (_) {
       return [];
@@ -107,14 +125,29 @@ class MatchRepositoryImpl implements MatchRepository {
   }
 
   @override
-  Future<LineupItem> getLineups(String matchId) async {
+  Future<LineupItem> getLineups(String matchId, {bool isLive = false}) async {
     try {
+      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+        type: 'lineups',
+        matchId: matchId,
+        isLive: isLive,
+      );
+
+      if (cachedJson != null) {
+        return LineupModel.fromJson(cachedJson);
+      }
+
       final Map<String, dynamic> rawJson;
       if (isMock) {
         rawJson = await mockDataSource!.getLineups(matchId);
       } else {
         rawJson = await remoteDataSource!.getLineups(matchId);
       }
+      await matchDetailLocalDataSource.cacheDetail(
+        type: 'lineups',
+        matchId: matchId,
+        rawJson: rawJson,
+      );
       return LineupModel.fromJson(rawJson);
     } catch (_) {
       return const LineupItem(
@@ -127,14 +160,29 @@ class MatchRepositoryImpl implements MatchRepository {
   }
 
   @override
-  Future<List<StatisticItem>> getStatistics(String matchId) async {
+  Future<List<StatisticItem>> getStatistics(String matchId, {bool isLive = false}) async {
     try {
+      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+        type: 'statistics',
+        matchId: matchId,
+        isLive: isLive,
+      );
+
+      if (cachedJson != null) {
+        return StatisticModel.fromJson(cachedJson);
+      }
+
       final Map<String, dynamic> rawJson;
       if (isMock) {
         rawJson = await mockDataSource!.getStatistics(matchId);
       } else {
         rawJson = await remoteDataSource!.getStatistics(matchId);
       }
+      await matchDetailLocalDataSource.cacheDetail(
+        type: 'statistics',
+        matchId: matchId,
+        rawJson: rawJson,
+      );
       return StatisticModel.fromJson(rawJson);
     } catch (_) {
       return [];
@@ -144,12 +192,27 @@ class MatchRepositoryImpl implements MatchRepository {
   @override
   Future<List<H2hMatchItem>> getPastMatches(String matchId) async {
     try {
+      final cachedJson = await matchDetailLocalDataSource.getCachedDetail(
+        type: 'past_matches',
+        matchId: matchId,
+        isLive: false,
+      );
+
+      if (cachedJson != null) {
+        return H2hMatchModel.fromJson(cachedJson);
+      }
+
       final Map<String, dynamic> rawJson;
       if (isMock) {
         rawJson = await mockDataSource!.getPastMatches(matchId);
       } else {
         rawJson = await remoteDataSource!.getPastMatches(matchId);
       }
+      await matchDetailLocalDataSource.cacheDetail(
+        type: 'past_matches',
+        matchId: matchId,
+        rawJson: rawJson,
+      );
       return H2hMatchModel.fromJson(rawJson);
     } catch (_) {
       return [];

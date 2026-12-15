@@ -43,9 +43,7 @@ class SettingsBody extends StatelessWidget {
             subtitle: context.locale.touchToRead,
             onTap: () => NavigatorUtil.push(context, const KvkkView()),
           ),
-
           AppSpacing.xl.vertical,
-
           Text(
             context.locale.accountSettings,
             style: AppTypography.s16W600.copyWith(color: AppColors.accent),
@@ -56,7 +54,11 @@ class SettingsBody extends StatelessWidget {
             title: context.locale.signOut,
             iconColor: Colors.amber,
             titleColor: Colors.amber,
-            onTap: () => context.read<AuthCubit>().logout(),
+            onTap: () async {
+              final nav = NavigatorUtil.navigatorKey.currentState;
+              await context.read<AuthCubit>().logout();
+              nav?.popUntil((route) => route.isFirst);
+            },
           ),
           SettingsTileWidget(
             icon: PhosphorIcons.trashBold,
@@ -65,7 +67,11 @@ class SettingsBody extends StatelessWidget {
             titleColor: Colors.red,
             onTap: () => DialogUtil.showDeleteAccountDialog(
               context,
-              onConfirm: () => context.read<AuthCubit>().deleteAccount(),
+              onConfirm: () async {
+                final nav = NavigatorUtil.navigatorKey.currentState;
+                await context.read<AuthCubit>().deleteAccount();
+                nav?.popUntil((route) => route.isFirst);
+              },
             ),
           ),
         ],

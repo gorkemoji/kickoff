@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/common/service/demo_match_simulator.dart';
@@ -34,6 +35,8 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
   final DemoMatchSimulator _demoMatchSimulator;
   final FavoriteService _favoriteService;
 
+  Timer? _liveMatchTimer;
+
   MatchDetailCubit(
     this._getIncidentsUseCase,
     this._getLineupsUseCase,
@@ -48,6 +51,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
   ) : super(const MatchDetailInitial());
 
   Future<void> loadMatchDetail(String matchId, {MatchItem? initialMatch}) async {
+    _stopLiveMatchTimer();
     emit(const MatchDetailLoading());
     try {
       MatchItem? currentMatch = initialMatch;
@@ -81,10 +85,12 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
         } catch (_) {}
       }
 
+      final isLive = currentMatch?.isLive ?? false;
+
       final results = await Future.wait([
-        _getIncidentsUseCase(matchId),
-        _getLineupsUseCase(matchId),
-        _getStatisticsUseCase(matchId),
+        _getIncidentsUseCase(matchId, isLive: isLive),
+        _getLineupsUseCase(matchId, isLive: isLive),
+        _getStatisticsUseCase(matchId, isLive: isLive),
         _getPastMatchesUseCase(matchId),
       ]);
 
@@ -103,9 +109,42 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
         pastMatches: pastMatches,
         isFavorite: isFav,
       ));
+
+      if (isLive) {
+        _startLiveMatchTimer(matchId);
+      }
     } catch (e) {
       emit(MatchDetailError(e.toString()));
     }
+  }
+
+  void _startLiveMatchTimer(String matchId) {
+    _stopLiveMatchTimer();
+    _liveMatchTimer = Timer.periodic(const Duration(seconds: 60), (_) async {
+      if (state is! MatchDetailLoaded) return;
+      try {
+        final results = await Future.wait([
+          _getIncidentsUseCase(matchId, isLive: true),
+          _getLineupsUseCase(matchId, isLive: true),
+          _getStatisticsUseCase(matchId, isLive: true),
+        ]);
+        if (state is MatchDetailLoaded) {
+          final current = state as MatchDetailLoaded;
+          emit(current.copyWith(
+            incidents: results[0] as List<IncidentItem>,
+            lineups: results[1] as LineupItem,
+            statistics: results[2] as List<StatisticItem>,
+          ));
+        }
+      } catch (e) {
+        debugPrint('Live match detail periodic update error: $e');
+      }
+    });
+  }
+
+  void _stopLiveMatchTimer() {
+    _liveMatchTimer?.cancel();
+    _liveMatchTimer = null;
   }
 
   Future<bool> toggleFavorite(MatchItem match) async {
@@ -207,6 +246,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
 
   @override
   Future<void> close() {
+    _stopLiveMatchTimer();
     _demoMatchSimulator.stopSimulation();
     return super.close();
   }

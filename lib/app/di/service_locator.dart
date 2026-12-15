@@ -13,6 +13,7 @@ import 'package:kickoff/app/feature/dashboard/data/repository/dashboard_news_rep
 import 'package:kickoff/app/feature/dashboard/domain/repository/dashboard_news_repository.dart';
 import 'package:kickoff/app/feature/dashboard/domain/usecase/get_latest_news_usecase.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/cubit/dashboard_cubit.dart';
+import 'package:kickoff/app/feature/league_detail/data/datasource/league_detail_local_datasource.dart';
 import 'package:kickoff/app/feature/league_detail/data/datasource/league_detail_mock_datasource.dart';
 import 'package:kickoff/app/feature/league_detail/data/datasource/league_detail_remote_datasource.dart';
 import 'package:kickoff/app/feature/league_detail/data/repository/league_detail_repository_impl.dart';
@@ -28,6 +29,7 @@ import 'package:kickoff/app/feature/leagues/domain/usecase/get_popular_leagues_u
 import 'package:kickoff/app/feature/leagues/presentation/cubit/leagues_cubit.dart';
 import 'package:kickoff/app/feature/main/presentation/cubit/main_cubit.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
+import 'package:kickoff/app/feature/matches/data/datasource/match_detail_local_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_local_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_mock_datasource.dart';
 import 'package:kickoff/app/feature/matches/data/datasource/matches_remote_datasource.dart';
@@ -124,6 +126,9 @@ Future<void> initDependencies() async {
     ..registerLazySingleton<MatchesLocalDataSource>(
       () => MatchLocalDataSourceImpl(),
     )
+    ..registerLazySingleton<MatchDetailLocalDataSource>(
+      () => MatchDetailLocalDataSource(),
+    )
     ..registerLazySingleton<MatchMockDataSource>(
       () => MatchMockDataSource(),
     )
@@ -134,6 +139,7 @@ Future<void> initDependencies() async {
       () => MatchRepositoryImpl(
         isMock: AppConfig.isMockMode,
         localDataSource: sl<MatchesLocalDataSource>(),
+        matchDetailLocalDataSource: sl<MatchDetailLocalDataSource>(),
         mockDataSource: sl<MatchMockDataSource>(),
         remoteDataSource: sl<MatchRemoteDataSource>(),
       ),
@@ -248,6 +254,9 @@ Future<void> initDependencies() async {
 
   // League Detail
   sl
+    ..registerLazySingleton<LeagueDetailLocalDataSource>(
+      () => LeagueDetailLocalDataSource(),
+    )
     ..registerLazySingleton<LeagueDetailMockDataSource>(
       () => LeagueDetailMockDataSource(),
     )
@@ -256,6 +265,7 @@ Future<void> initDependencies() async {
     )
     ..registerLazySingleton<LeagueDetailRepository>(
       () => LeagueDetailRepositoryImpl(
+        localDataSource: sl<LeagueDetailLocalDataSource>(),
         isMock: AppConfig.isMockMode,
         mockDataSource: sl<LeagueDetailMockDataSource>(),
         remoteDataSource: sl<LeagueDetailRemoteDataSource>(),
@@ -281,10 +291,10 @@ Future<void> initDependencies() async {
     )
     ..registerLazySingleton<TeamDetailRepository>(
       () => TeamDetailRepositoryImpl(
-        isMock: AppConfig.isMockMode,
         localDataSource: sl<TeamDetailLocalDataSource>(),
         mockDataSource: sl<TeamDetailMockDataSource>(),
         remoteDataSource: sl<TeamDetailRemoteDataSource>(),
+        isMock: AppConfig.isMockMode,
       ),
     )
     ..registerLazySingleton<GetTeamDetailUseCase>(

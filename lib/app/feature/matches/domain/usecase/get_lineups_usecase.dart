@@ -5,5 +5,6 @@ class GetLineupsUseCase {
   final MatchRepository _repository;
   const GetLineupsUseCase(this._repository);
 
-  Future<LineupItem> call(String matchId) => _repository.getLineups(matchId);
+  Future<LineupItem> call(String matchId, {bool isLive = false}) =>
+      _repository.getLineups(matchId, isLive: isLive);
 }
