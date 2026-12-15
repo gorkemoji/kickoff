@@ -35,7 +35,44 @@ class DashboardCubit extends Cubit<DashboardState> {
       final newsList = results[1] as List<NewsItem>;
       final popularGroups = results[2] as List<MatchGroup>;
 
-      final displayGroups = popularGroups.isNotEmpty ? popularGroups : todayGroups;
+      final Map<String, List<MatchItem>> todayMatchesMap = {};
+      for (final group in todayGroups) {
+        todayMatchesMap[group.stageId] = group.matches;
+      }
+
+      final List<MatchGroup> mergedPopularGroups = [];
+
+      for (final popGroup in popularGroups) {
+        List<MatchItem> matches = todayMatchesMap[popGroup.stageId] ?? [];
+
+        if (matches.isEmpty) {
+          final matchedTodayGroup = todayGroups.firstWhere(
+            (g) => g.leagueName.toLowerCase().contains(popGroup.leagueName.toLowerCase()) ||
+                popGroup.leagueName.toLowerCase().contains(g.leagueName.toLowerCase()),
+            orElse: () => const MatchGroup(
+              stageId: '',
+              leagueName: '',
+              country: '',
+              countryCode: '',
+              stageCode: '',
+              matches: [],
+            ),
+          );
+          matches = matchedTodayGroup.matches;
+        }
+
+        mergedPopularGroups.add(MatchGroup(
+          stageId: popGroup.stageId,
+          leagueName: popGroup.leagueName,
+          country: popGroup.country,
+          countryCode: popGroup.countryCode,
+          stageCode: popGroup.stageCode,
+          badgeUrl: popGroup.badgeUrl,
+          matches: matches,
+        ));
+      }
+
+      final displayGroups = (mergedPopularGroups.isNotEmpty) ? mergedPopularGroups : todayGroups;
 
       emit(DashboardLoaded(leagueGroups: displayGroups, newsList: newsList));
     } catch (e) {

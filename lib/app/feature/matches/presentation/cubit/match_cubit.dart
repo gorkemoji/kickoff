@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/common/constant/app_config.dart';
+import 'package:kickoff/app/common/service/live_activity_service.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_filter.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
@@ -11,7 +12,6 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_live_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usecase.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
-import 'package:kickoff/app/common/service/live_activity_service.dart';
 
 part 'match_state.dart';
 
@@ -43,12 +43,12 @@ class MatchCubit extends Cubit<MatchState> {
 
     _stopLiveTimer();
     emit(const MatchLoading());
-    await _loadData();
+    await _loadData(forceRefresh: true);
   }
 
   Future<void> refresh() async {
     if (_isFetching) return;
-    await _loadData(isSilentRefresh: true);
+    await _loadData(isSilentRefresh: true, forceRefresh: true);
   }
 
   Future<void> setFilter(MatchFilter filter) async {
@@ -59,7 +59,7 @@ class MatchCubit extends Cubit<MatchState> {
     await _loadData();
   }
 
-  Future<void> _loadData({bool isSilentRefresh = false}) async {
+  Future<void> _loadData({bool isSilentRefresh = false, bool forceRefresh = false}) async {
     if (_isFetching) return;
     _isFetching = true;
 
@@ -70,7 +70,7 @@ class MatchCubit extends Cubit<MatchState> {
         groups = await _getLiveMatchesUseCase();
       } else if (_currentFilter == MatchFilter.finished) {
         final dateQuery = _currentDate.toApiDateString();
-        final rawGroups = await _getMatchesByDateUseCase(dateQuery);
+        final rawGroups = await _getMatchesByDateUseCase(dateQuery, forceRefresh: forceRefresh);
         groups = rawGroups
             .map(
               (g) => MatchGroup(
@@ -87,7 +87,7 @@ class MatchCubit extends Cubit<MatchState> {
             .toList();
       } else {
         final dateQuery = _currentDate.toApiDateString();
-        groups = await _getMatchesByDateUseCase(dateQuery);
+        groups = await _getMatchesByDateUseCase(dateQuery, forceRefresh: forceRefresh);
 
         if (_currentDate.isToday) {
           try {

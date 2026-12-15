@@ -7,6 +7,7 @@ class MatchGroupModel {
   final String cnm;
   final String ccd;
   final String scd;
+  final String? compN;
   final String? badgeUrl;
   final List<MatchItemModel> events;
 
@@ -16,19 +17,21 @@ class MatchGroupModel {
     required this.cnm,
     required this.ccd,
     required this.scd,
+    this.compN,
     this.badgeUrl,
     required this.events,
   });
 
-  factory MatchGroupModel.fromJson(Map<String, dynamic> json) { // stages nesnesini okuyup events dizisini matchitemmodel nesnesi yapar
+  factory MatchGroupModel.fromJson(Map<String, dynamic> json) {
     final rawEvents = json['Events'] as List<dynamic>? ?? [];
 
-    return MatchGroupModel( //jsondan ayıklayıp kendi tipinde döner
+    return MatchGroupModel(
       sid: json['Sid']?.toString() ?? '',
       snm: json['Snm']?.toString() ?? '',
       cnm: json['Cnm']?.toString() ?? '',
       ccd: json['Ccd']?.toString() ?? '',
       scd: json['Scd']?.toString() ?? '',
+      compN: json['CompN']?.toString() ?? json['CompD']?.toString(),
       badgeUrl: json['badgeUrl']?.toString(),
       events: rawEvents.map((e) {
         final map = e is Map<String, dynamic> ? e : Map<String, dynamic>.from(e as Map);
@@ -37,9 +40,25 @@ class MatchGroupModel {
     );
   }
 
-  MatchGroup toEntity() { // entitye çevirir
-    return MatchGroup(stageId: sid, leagueName: snm, country: cnm, countryCode: ccd,
-      stageCode: scd, badgeUrl: badgeUrl,
+  MatchGroup toEntity() {
+    String displayLeagueName = snm;
+    if (snm.toLowerCase().contains('league stage') ||
+        snm.toLowerCase().contains('group stage') ||
+        snm.trim().isEmpty) {
+      if (compN != null && compN!.trim().isNotEmpty) {
+        displayLeagueName = compN!;
+      } else if (cnm.trim().isNotEmpty) {
+        displayLeagueName = cnm;
+      }
+    }
+
+    return MatchGroup(
+      stageId: sid,
+      leagueName: displayLeagueName,
+      country: cnm,
+      countryCode: ccd,
+      stageCode: scd,
+      badgeUrl: badgeUrl,
       matches: events.map((e) => e.toEntity()).toList(),
     );
   }

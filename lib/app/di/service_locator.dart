@@ -216,6 +216,7 @@ Future<void> initDependencies() async {
       sl<LiveActivityService>(),
       sl<NotificationService>(),
       sl<DemoMatchSimulator>(),
+      sl<FavoriteService>(),
     ),
   );
 
@@ -241,6 +242,7 @@ Future<void> initDependencies() async {
       () => DashboardCubit(
         sl<GetMatchesByDateUseCase>(),
         sl<GetLatestNewsUseCase>(),
+        sl<GetPopularLeaguesUseCase>(),
       ),
     );
 

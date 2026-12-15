@@ -2,6 +2,20 @@ import 'package:kickoff/app/feature/match_detail/presentation/util/h2h_summary.d
 import 'package:kickoff/app/feature/matches/domain/entity/h2h_match_item.dart';
 
 class H2hCalculatorUtil {
+  // Türkçe karakter ve özel sembol temizleme metodu
+  static String _normalize(String input) {
+    return input
+        .toLowerCase()
+        .replaceAll('ş', 's')
+        .replaceAll('ç', 'c')
+        .replaceAll('ğ', 'g')
+        .replaceAll('ü', 'u')
+        .replaceAll('ö', 'o')
+        .replaceAll('ı', 'i')
+        .replaceAll('İ', 'i')
+        .replaceAll(RegExp(r'[^a-z0-9]'), '');
+  }
+
   // Takım kısaltmasını türetir (Varsa mevcut kısaltma, yoksa adının ilk 3 harfi)
   static String getAbbreviation(String? abbr, String teamName) {
     if (abbr != null && abbr.trim().isNotEmpty) return abbr.trim().toUpperCase();
@@ -10,10 +24,18 @@ class H2hCalculatorUtil {
     return cleanName.toUpperCase();
   }
 
-  static H2hSummary calculateSummary({required String homeName, required String awayName, required List<H2hMatchItem> pastMatches}) {
+  static H2hSummary calculateSummary({
+    required String homeName,
+    required String awayName,
+    required List<H2hMatchItem> pastMatches,
+  }) {
     if (pastMatches.isEmpty) {
-      return const H2hSummary(homePercent: 33, awayPercent: 33, drawPercent: 34,
-        homeForm: [], awayForm: [],
+      return const H2hSummary(
+        homePercent: 33,
+        awayPercent: 33,
+        drawPercent: 34,
+        homeForm: [],
+        awayForm: [],
       );
     }
 
@@ -24,10 +46,15 @@ class H2hCalculatorUtil {
     final homeForm = <String>[];
     final awayForm = <String>[];
 
+    final normHome = _normalize(homeName);
+
     for (final m in pastMatches) {
+      final normMHome = _normalize(m.homeTeamName);
+
+      final isHomeMatch = normMHome.contains(normHome) || normHome.contains(normMHome);
+
       if (m.homeScore > m.awayScore) {
-        if (m.homeTeamName.toLowerCase().contains(homeName.toLowerCase()) ||
-            homeName.toLowerCase().contains(m.homeTeamName.toLowerCase())) {
+        if (isHomeMatch) {
           homeWins++;
           if (homeForm.length < 5) homeForm.add('W');
           if (awayForm.length < 5) awayForm.add('L');
@@ -37,8 +64,7 @@ class H2hCalculatorUtil {
           if (homeForm.length < 5) homeForm.add('L');
         }
       } else if (m.awayScore > m.homeScore) {
-        if (m.awayTeamName.toLowerCase().contains(awayName.toLowerCase()) ||
-            awayName.toLowerCase().contains(m.awayTeamName.toLowerCase())) {
+        if (!isHomeMatch) {
           awayWins++;
           if (awayForm.length < 5) awayForm.add('W');
           if (homeForm.length < 5) homeForm.add('L');
@@ -57,8 +83,12 @@ class H2hCalculatorUtil {
     final int awayPercent = total > 0 ? ((awayWins / total) * 100).round() : 33;
     final int drawPercent = (100 - homePercent - awayPercent).clamp(0, 100);
 
-    return H2hSummary(homePercent: homePercent, awayPercent: awayPercent, drawPercent: drawPercent,
-      homeForm: homeForm, awayForm: awayForm,
+    return H2hSummary(
+      homePercent: homePercent,
+      awayPercent: awayPercent,
+      drawPercent: drawPercent,
+      homeForm: homeForm,
+      awayForm: awayForm,
     );
   }
 }

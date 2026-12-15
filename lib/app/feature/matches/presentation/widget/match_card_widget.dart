@@ -3,6 +3,7 @@ import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/common/widget/common_live_circle.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/view/match_detail_view.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
+import 'package:kickoff/app/feature/matches/presentation/util/color_parser_util.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_score_container.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
@@ -24,6 +25,9 @@ class MatchCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final homeColor = ColorParserUtil.parseHexColor(match.homeTeam.firstColor);
+    final awayColor = ColorParserUtil.parseHexColor(match.awayTeam.firstColor);
+
     return GestureDetector(
       onTap: () => NavigatorUtil.push(
         context,
@@ -57,22 +61,51 @@ class MatchCardWidget extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        match.homeTeam.name,
-                        textAlign: TextAlign.end,
-                        style: AppTypography.s14W400,
-                        overflow: TextOverflow.ellipsis,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          if (homeColor != null) ...[
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(color: homeColor, shape: BoxShape.circle),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Flexible(
+                            child: Text(
+                              match.homeTeam.name,
+                              textAlign: TextAlign.end,
+                              style: AppTypography.s14W400,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     AppSpacing.md.horizontal,
                     MatchScoreContainer(match: match, showDate: showDate),
                     AppSpacing.md.horizontal,
                     Expanded(
-                      child: Text(
-                        match.awayTeam.name,
-                        textAlign: TextAlign.start,
-                        style: AppTypography.s14W400,
-                        overflow: TextOverflow.ellipsis,
+                      child: Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              match.awayTeam.name,
+                              textAlign: TextAlign.start,
+                              style: AppTypography.s14W400,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          if (awayColor != null) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(color: awayColor, shape: BoxShape.circle),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                   ],

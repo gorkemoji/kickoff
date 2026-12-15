@@ -4,19 +4,18 @@ import 'package:kickoff/app/common/model/base_circle_button_model.dart';
 import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
-import 'package:kickoff/app/feature/match_detail/presentation/mixin/match_detail_mixin.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/extension/match_detail_extension.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/liquid_glass_capsule_actions_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/live_badge_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_body.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
-import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/core/model/base_app_bar_model.dart';
 import 'package:kickoff/core/widget/base_app_bar.dart';
 import 'package:kickoff/core/widget/base_scaffold.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-class MatchDetailView extends StatelessWidget with MatchDetailMixin {
+class MatchDetailView extends StatelessWidget {
   final MatchItem match;
   final String leagueName;
 
@@ -35,7 +34,7 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
           return BlocBuilder<MatchDetailCubit, MatchDetailState>(
             builder: (context, state) {
               final activeMatch = (state is MatchDetailLoaded && state.match != null) ? state.match! : match;
-              final isUpcoming = activeMatch.status == MatchStatus.upcoming;
+              final isFav = state is MatchDetailLoaded ? state.isFavorite : false;
 
               return BaseScaffold(
                 backgroundColor: Colors.black,
@@ -52,27 +51,23 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
                     ),
                     titleWidget: activeMatch.isLive ? const LiveBadgeWidget() : null,
                     actions: [
-                      if (!isUpcoming)
-                        LiquidGlassCapsuleActionsWidget(
-                          onTap1: () => sendTestNotification(context, activeMatch),
-                          icon1: PhosphorIcons.bellRingingBold,
-                          iconColor1: AppColors.accent,
-                          onTap2: () => openDetailsBottomSheet(context),
-                          icon2: PhosphorIcons.info,
-                          iconColor2: AppColors.textPrimary,
-                        )
-                      else
-                        BaseCircleButton(
-                          model: BaseCircleButtonModel(
-                            onTap: () => sendTestNotification(context, activeMatch),
-                            icon: PhosphorIcons.bellRingingBold,
-                            iconColor: AppColors.accent,
-                          ),
-                        ),
+                      LiquidGlassCapsuleActionsWidget(
+                        onTap1: () => sendTestNotification(context, activeMatch),
+                        icon1: PhosphorIcons.bellRingingBold,
+                        iconColor1: AppColors.accent,
+                        onTap2: () => toggleFavoriteMatch(context, activeMatch),
+                        icon2: isFav ? PhosphorIcons.starFill : PhosphorIcons.starBold,
+                        iconColor2: isFav ? AppColors.accent : AppColors.textPrimary,
+                      ),
                     ],
                   ),
                 ),
-                body: MatchDetailBody(match: match, leagueName: leagueName),
+                body: MatchDetailBody(
+                  match: match,
+                  leagueName: leagueName,
+                  onTrackLive: () => startLiveActivity(context, activeMatch, leagueName),
+                  onEnableNotification: () => enableMatchNotification(context, activeMatch),
+                ),
               );
             },
           );

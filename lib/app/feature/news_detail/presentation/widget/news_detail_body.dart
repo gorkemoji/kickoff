@@ -2,7 +2,6 @@ import 'package:kickoff/app/common/constant/app_colors.dart';
 import 'package:kickoff/app/common/constant/app_typography.dart';
 import 'package:kickoff/app/feature/dashboard/domain/entity/news_item.dart';
 import 'package:kickoff/app/feature/dashboard/presentation/util/news_time_formatter_util.dart';
-import 'package:kickoff/app/feature/news_detail/presentation/mixin/news_detail_mixin.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/l10n_extension.dart';
@@ -10,7 +9,7 @@ import 'package:kickoff/core/widget/base_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-class NewsDetailBody extends StatelessWidget with NewsDetailMixin {
+class NewsDetailBody extends StatelessWidget {
   final NewsItem news;
 
   const NewsDetailBody({super.key, required this.news});

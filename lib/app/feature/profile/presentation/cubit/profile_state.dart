@@ -12,12 +12,14 @@ class ProfileInitial extends ProfileState { const ProfileInitial(); }
 class ProfileLoaded extends ProfileState {
   final String email;
   final List<Map<String, dynamic>> favoriteTeams;
+  final List<Map<String, dynamic>> favoriteMatches;
 
   const ProfileLoaded({
     required this.email,
     this.favoriteTeams = const [],
+    this.favoriteMatches = const [],
   });
 
   @override
-  List<Object?> get props => [email, favoriteTeams];
+  List<Object?> get props => [email, favoriteTeams, favoriteMatches];
 }

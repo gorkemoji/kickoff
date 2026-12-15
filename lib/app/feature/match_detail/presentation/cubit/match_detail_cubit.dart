@@ -15,6 +15,7 @@ import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usec
 import 'package:kickoff/app/feature/matches/domain/usecase/get_past_matches_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_statistics_usecase.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
+import 'package:kickoff/core/service/favorite_service.dart';
 import 'package:kickoff/core/service/notification_service.dart';
 import 'package:kickoff/core/util/incident_formatter_util.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,6 +32,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
   final LiveActivityService _liveActivityService;
   final NotificationService _notificationService;
   final DemoMatchSimulator _demoMatchSimulator;
+  final FavoriteService _favoriteService;
 
   MatchDetailCubit(
     this._getIncidentsUseCase,
@@ -42,6 +44,7 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
     this._liveActivityService,
     this._notificationService,
     this._demoMatchSimulator,
+    this._favoriteService,
   ) : super(const MatchDetailInitial());
 
   Future<void> loadMatchDetail(String matchId, {MatchItem? initialMatch}) async {
@@ -90,16 +93,29 @@ class MatchDetailCubit extends Cubit<MatchDetailState> {
       final statistics = results[2] as List<StatisticItem>;
       final pastMatches = results[3] as List<H2hMatchItem>;
 
+      final isFav = await _favoriteService.isMatchFavorite(matchId);
+
       emit(MatchDetailLoaded(
         match: currentMatch,
         incidents: incidents,
         lineups: lineups,
         statistics: statistics,
         pastMatches: pastMatches,
+        isFavorite: isFav,
       ));
     } catch (e) {
       emit(MatchDetailError(e.toString()));
     }
+  }
+
+  Future<bool> toggleFavorite(MatchItem match) async {
+    final newFavStatus = await _favoriteService.toggleFavoriteMatch(match);
+
+    if (state is MatchDetailLoaded) {
+      final current = state as MatchDetailLoaded;
+      emit(current.copyWith(isFavorite: newFavStatus));
+    }
+    return newFavStatus;
   }
 
   Future<bool> startLiveActivity(BuildContext context, MatchItem match, {String leagueName = 'LEAGUE'}) async {

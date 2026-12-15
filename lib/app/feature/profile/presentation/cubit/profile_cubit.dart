@@ -10,22 +10,43 @@ class ProfileCubit extends Cubit<ProfileState> {
   final FavoriteService _favoriteService;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  StreamSubscription? _favoritesSubscription;
+  StreamSubscription? _teamsSubscription;
+  StreamSubscription? _matchesSubscription;
 
-  ProfileCubit(this._favoriteService) : super(const ProfileInitial()) { _init(); }
+  ProfileCubit(this._favoriteService) : super(const ProfileInitial()) {
+    _init();
+  }
 
   void _init() {
     final user = _auth.currentUser;
     final email = user?.email ?? 'user@example.com';
 
-    _favoritesSubscription = _favoriteService.getFavoriteTeamsStream().listen((teams) {
-      emit(ProfileLoaded(email: email, favoriteTeams: teams));
+    List<Map<String, dynamic>> currentTeams = [];
+    List<Map<String, dynamic>> currentMatches = [];
+
+    _teamsSubscription = _favoriteService.getFavoriteTeamsStream().listen((teams) {
+      currentTeams = teams;
+      emit(ProfileLoaded(
+        email: email,
+        favoriteTeams: currentTeams,
+        favoriteMatches: currentMatches,
+      ));
+    });
+
+    _matchesSubscription = _favoriteService.getFavoriteMatchesStream().listen((matches) {
+      currentMatches = matches;
+      emit(ProfileLoaded(
+        email: email,
+        favoriteTeams: currentTeams,
+        favoriteMatches: currentMatches,
+      ));
     });
   }
 
   @override
   Future<void> close() {
-    _favoritesSubscription?.cancel();
+    _teamsSubscription?.cancel();
+    _matchesSubscription?.cancel();
     return super.close();
   }
 }
