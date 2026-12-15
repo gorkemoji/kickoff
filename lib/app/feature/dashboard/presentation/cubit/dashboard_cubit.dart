@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kickoff/app/feature/dashboard/domain/entity/news_item.dart';
 import 'package:kickoff/app/feature/dashboard/domain/usecase/get_latest_news_usecase.dart';
+import 'package:kickoff/app/feature/leagues/domain/usecase/get_popular_leagues_usecase.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_group.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
 import 'package:kickoff/app/feature/matches/domain/usecase/get_matches_date_usecase.dart';
@@ -12,20 +13,34 @@ part 'dashboard_state.dart';
 class DashboardCubit extends Cubit<DashboardState> {
   final GetMatchesByDateUseCase _getMatchesByDateUseCase;
   final GetLatestNewsUseCase _getLatestNewsUseCase;
+  final GetPopularLeaguesUseCase _getPopularLeaguesUseCase;
 
-  DashboardCubit(this._getMatchesByDateUseCase, this._getLatestNewsUseCase) : super(const DashboardInitial());
+  DashboardCubit(
+    this._getMatchesByDateUseCase,
+    this._getLatestNewsUseCase,
+    this._getPopularLeaguesUseCase,
+  ) : super(const DashboardInitial());
 
   Future<void> loadDashboard() async {
     emit(const DashboardLoading());
     try {
       final todayStr = DateTime.now().toApiDateString();
-      final results = await Future.wait([_getMatchesByDateUseCase(todayStr), _getLatestNewsUseCase()]);
+      final results = await Future.wait([
+        _getMatchesByDateUseCase(todayStr),
+        _getLatestNewsUseCase(),
+        _getPopularLeaguesUseCase(),
+      ]);
 
-      final groups = results[0] as List<MatchGroup>;
+      final todayGroups = results[0] as List<MatchGroup>;
       final newsList = results[1] as List<NewsItem>;
+      final popularGroups = results[2] as List<MatchGroup>;
 
-      emit(DashboardLoaded(leagueGroups: groups, newsList: newsList));
-    } catch (e) { emit(DashboardError(e.toString())); }
+      final displayGroups = popularGroups.isNotEmpty ? popularGroups : todayGroups;
+
+      emit(DashboardLoaded(leagueGroups: displayGroups, newsList: newsList));
+    } catch (e) {
+      emit(DashboardError(e.toString()));
+    }
   }
 
   void selectLeague(int index) {
