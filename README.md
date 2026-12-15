@@ -115,7 +115,7 @@ lib/
 > [!IMPORTANT]
 > **En Önemli Mühendislik Kısıtı:**
 > RapidAPI Livescore / API-Football **Free Basic Plan** aylık/günlük istek kotası oldukça sınırlıdır.
-> - **Günlük Kota Limiti:** **100 İstek / Gün** (Aylık ~3.000 İstek)
+> - **Günlük Kota Limiti:** **500 İstek / Ay**
 
 ### 📐 Önbellek ve İstek Yönetimi Stratejisi (Caching & Quota Engineering)
 
@@ -141,7 +141,7 @@ Uygulamanın kota limitini aşmaması ve kesintisiz çalışması için **Çok K
 | **Haber Akışı** | **5 Dakika** | Son dakika haberleri önbelleğe alınır. |
 
 #### Kota İyileştirmeleri:
-1. **Debounced Arama (400 ms):** Arama kutusuna yazılan her harfte istek atılmaz, kullanıcı yazmayı bitirdikten 400 ms sonra tek bir istek atılır.
+1. **Debounced Arama (300 ms):** Arama kutusuna yazılan her harfte istek atılmaz, kullanıcı yazmayı bitirdikten 400 ms sonra tek bir istek atılır.
 2. **Kullanıcı Tetikli Yenileme (Pull-to-Refresh):** Yalnızca kullanıcı ekranı aşağı çektiğinde `forceRefresh: true` tetiği çalışır ve önbellek baypas edilerek API'ye gidilir.
 3. **App Lifecycle Dinleme:** Uygulama arka plana geçtiğinde (`onPause`) canlı maç zamanlayıcısı durdurulur (`Timer.cancel()`), ön plana geldiğinde (`onResume`) tekrar başlatılır. Böylece arka planda gereksiz API tüketimi yapılmaz.
 
