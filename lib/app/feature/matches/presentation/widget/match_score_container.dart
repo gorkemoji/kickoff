@@ -5,8 +5,8 @@ import 'package:kickoff/app/feature/matches/domain/entity/match_status.dart';
 import 'package:kickoff/app/feature/matches/domain/helper/match_score_helper.dart';
 import 'package:kickoff/core/constant/app_border_radius.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
-import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:kickoff/core/extension/date_extension.dart';
+import 'package:kickoff/core/extension/l10n_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MatchScoreContainer extends StatelessWidget {
@@ -25,6 +25,9 @@ class MatchScoreContainer extends StatelessWidget {
       textColor = AppColors.textSecondary;
     } else if (match.status == MatchStatus.upcoming) {
       containerColor = AppColors.lightGrey;
+      textColor = AppColors.textSecondary;
+    } else if (match.status == MatchStatus.postponed) {
+      containerColor = AppColors.lightGrey.withValues(alpha: 0.8);
       textColor = AppColors.textSecondary;
     }
 
@@ -61,7 +64,8 @@ class MatchScoreContainer extends StatelessWidget {
     final bool hasIncidentNote = dateSubtitle != null &&
         dateSubtitle.trim().isNotEmpty &&
         dateSubtitle.trim().toUpperCase() != 'LIVE' &&
-        dateSubtitle.trim().toUpperCase() != 'CANLI';
+        dateSubtitle.trim().toUpperCase() != 'CANLI' &&
+        dateSubtitle.trim().toUpperCase() != scoreText.trim().toUpperCase();
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: AppSpacing.sm.value, vertical: AppSpacing.xs.value),
