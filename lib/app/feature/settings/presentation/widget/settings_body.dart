@@ -22,19 +22,16 @@ class SettingsBody extends StatelessWidget {
         crossAxisAlignment: .start,
         children: [
           Text(
-            context.locale.appSettings,
-            style: AppTypography.s16W600.copyWith(color: AppColors.accent),
+            context.locale.settings.toUpperCase(),
+            style: AppTypography.fS36W600.copyWith(color: Colors.white),
           ),
-          AppSpacing.sm.vertical,
+          AppSpacing.xl.vertical,
           SettingsTileWidget(
             icon: PhosphorIcons.translateBold,
             title: context.locale.language,
             trailing: const LanguageSwitchWidget(),
           ),
-
           AppSpacing.xl.vertical,
-
-          // 2. Yasal ve Gizlilik (Legal & Privacy)
           Text(
             context.locale.legalAndPrivacy,
             style: AppTypography.s16W600.copyWith(color: AppColors.accent),
@@ -49,7 +46,6 @@ class SettingsBody extends StatelessWidget {
 
           AppSpacing.xl.vertical,
 
-          // 3. Hesap Ayarları (Account Settings)
           Text(
             context.locale.accountSettings,
             style: AppTypography.s16W600.copyWith(color: AppColors.accent),
