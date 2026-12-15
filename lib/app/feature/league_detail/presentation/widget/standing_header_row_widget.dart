@@ -12,7 +12,7 @@ class StandingHeaderRowWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.md.value,
+        horizontal: AppSpacing.sm.value,
         vertical: AppSpacing.sm.value,
       ),
       decoration: BoxDecoration(
@@ -22,20 +22,20 @@ class StandingHeaderRowWidget extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 28,
-            child: Text('#', style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
+            width: 20,
+            child: Text('#', textAlign: TextAlign.center, style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
           ),
-          AppSpacing.sm.horizontal,
+          AppSpacing.xs.horizontal,
           Expanded(
             child: Text(context.locale.team.toUpperCase(), style: AppTypography.s12W400),
           ),
-          SizedBox(width: 36, child: Text(context.locale.tablePlayed, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 36, child: Text(context.locale.tableWin, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 36, child: Text(context.locale.tableDraw, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 36, child: Text(context.locale.tableLoss, textAlign: TextAlign.center, style: AppTypography.s12W400)),
-          SizedBox(width: 44, child: Text(context.locale.tableGD, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 28, child: Text(context.locale.tablePlayed, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 28, child: Text(context.locale.tableWin, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 28, child: Text(context.locale.tableDraw, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 28, child: Text(context.locale.tableLoss, textAlign: TextAlign.center, style: AppTypography.s12W400)),
+          SizedBox(width: 32, child: Text(context.locale.tableGD, textAlign: TextAlign.center, style: AppTypography.s12W400)),
           SizedBox(
-            width: 44,
+            width: 32,
             child: Text(context.locale.tablePoints, textAlign: TextAlign.center, style: AppTypography.s12W400.copyWith(color: AppColors.accent)),
           ),
         ],

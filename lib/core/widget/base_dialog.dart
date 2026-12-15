@@ -36,8 +36,7 @@ class BaseDialog extends StatelessWidget {
     return Dialog(
       backgroundColor: bgColor,
       shape: RoundedRectangleBorder(borderRadius: AppBorderRadius.medium.radius),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: Column(mainAxisSize: .min,
         children: [
           Icon(icon, color: iconColor, size: AppSizes.displayMedium.value),
           AppSpacing.md.vertical,

@@ -24,8 +24,7 @@ class RegisterBody extends StatelessWidget {
     return Form(
       key: cubit.formKey,
       child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(crossAxisAlignment: .start,
           children: [
             AuthHeaderWidget(
               title: context.locale.createAccount,
@@ -70,7 +69,7 @@ class RegisterBody extends StatelessWidget {
             BlocBuilder<RegisterCubit, RegisterState>(
               builder: (context, state) {
                 return SizedBox(
-                  width: double.infinity,
+                  width: .infinity,
                   child: BaseButton(
                     model: BaseButtonModel(
                       borderRadius: AppBorderRadius.extraLarge.value,

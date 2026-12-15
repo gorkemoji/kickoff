@@ -32,8 +32,8 @@ class StandingRowWidget extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.symmetric(vertical: AppSpacing.xs.value),
         padding: EdgeInsets.symmetric(
-          horizontal: AppSpacing.md.value,
-          vertical: AppSpacing.md.value,
+          horizontal: AppSpacing.sm.value,
+          vertical: AppSpacing.sm.value,
         ),
         decoration: BoxDecoration(
           color: isTop3 ? AppColors.accent.withValues(alpha: 0.12) : AppColors.darkGrey.withValues(alpha: 0.6),
@@ -43,40 +43,41 @@ class StandingRowWidget extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(
-              width: 28,
+              width: 20,
               child: Text(
                 '${item.rank}',
+                textAlign: TextAlign.center,
                 style: AppTypography.s12W400.copyWith(
                   color: isTop3 ? AppColors.accent : Colors.white,
                   fontWeight: isTop3 ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
             ),
-            AppSpacing.sm.horizontal,
+            AppSpacing.xs.horizontal,
             Expanded(
               child: Row(
                 children: [
                   if (logoUrl.isNotEmpty) ...[
-                    BaseNetworkImage(logoUrl, width: 22, height: 22, fit: BoxFit.contain, errorWidget: const SizedBox.shrink()),
-                    AppSpacing.sm.horizontal,
+                    BaseNetworkImage(logoUrl, width: 20, height: 20, fit: BoxFit.contain, errorWidget: const SizedBox.shrink()),
+                    AppSpacing.xs.horizontal,
                   ],
                   Expanded(
                     child: Text(
                       item.teamName,
-                      style: AppTypography.s14W400.copyWith(color: Colors.white),
-                      maxLines: 1,
-                      overflow: TextOverflow.visible,
+                      style: AppTypography.s12W400.copyWith(color: Colors.white, height: 1.2),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(width: 36, child: Text('${item.played}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
-            SizedBox(width: 36, child: Text('${item.win}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
-            SizedBox(width: 36, child: Text('${item.draw}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
-            SizedBox(width: 36, child: Text('${item.loss}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
+            SizedBox(width: 28, child: Text('${item.played}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
+            SizedBox(width: 28, child: Text('${item.win}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
+            SizedBox(width: 28, child: Text('${item.draw}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
+            SizedBox(width: 28, child: Text('${item.loss}', textAlign: TextAlign.center, style: AppTypography.s12W400)),
             SizedBox(
-              width: 44,
+              width: 32,
               child: Text(
                 '${item.goalDifference > 0 ? '+' : ''}${item.goalDifference}',
                 textAlign: TextAlign.center,
@@ -84,7 +85,7 @@ class StandingRowWidget extends StatelessWidget {
               ),
             ),
             SizedBox(
-              width: 44,
+              width: 32,
               child: Text(
                 '${item.points}',
                 textAlign: TextAlign.center,

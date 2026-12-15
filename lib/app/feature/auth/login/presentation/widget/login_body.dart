@@ -25,8 +25,7 @@ class LoginBody extends StatelessWidget {
     return Form(
       key: cubit.formKey,
       child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(crossAxisAlignment: .start,
           children: [
             AuthHeaderWidget(
               title: context.locale.welcomeBack,
@@ -51,8 +50,7 @@ class LoginBody extends StatelessWidget {
               },
             ),
             AppSpacing.sm.vertical,
-            Align(
-              alignment: Alignment.centerRight,
+            Align(alignment: .centerRight,
               child: TextButton(
                 onPressed: () => NavigatorUtil.push(context, const ResetPasswordView()),
                 child: Text(
@@ -64,8 +62,7 @@ class LoginBody extends StatelessWidget {
             AppSpacing.sm.vertical,
             BlocBuilder<LoginCubit, LoginState>(
               builder: (context, state) {
-                return SizedBox(
-                  width: double.infinity,
+                return SizedBox(width: .infinity,
                   child: BaseButton(
                     model: BaseButtonModel(
                       borderRadius: AppBorderRadius.extraLarge.value,

@@ -14,22 +14,21 @@ class StandingsTabWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (standings.isEmpty) return const BaseNotFoundWidget();
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      physics: const BouncingScrollPhysics(),
-      child: Container(
-        width: 560,
-        padding: EdgeInsets.all(AppSpacing.lg.value),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              const StandingHeaderRowWidget(),
-              AppSpacing.sm.vertical,
-              ...standings.map((item) => StandingRowWidget(item: item)),
-            ],
+    return Column(
+      children: [
+        const StandingHeaderRowWidget(),
+        AppSpacing.xs.vertical,
+        Expanded(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            child: Column(
+              children: [
+                ...standings.map((item) => StandingRowWidget(item: item)),
+              ],
+            ),
           ),
-        ),
-      ),
+        )
+      ],
     );
   }
 }

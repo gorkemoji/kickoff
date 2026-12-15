@@ -19,8 +19,7 @@ class ResetPasswordBody extends StatelessWidget {
     return Form(
       key: cubit.formKey,
       child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(crossAxisAlignment: .start,
           children: [
             AuthHeaderWidget(
               title: context.locale.forgotPassword,

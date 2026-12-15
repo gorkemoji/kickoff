@@ -16,13 +16,11 @@ class OnboardingTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(mainAxisAlignment: .end, crossAxisAlignment: .start,
         children: [
           Text(context.locale.onboardingTitle, textAlign: TextAlign.start, style: AppTypography.s32WBold),
           AppSpacing.md.vertical,
-          Text(context.locale.onboardingSubtitle, textAlign: TextAlign.start, style: AppTypography.s16W600),
+          Text(context.locale.onboardingSubtitle, textAlign: .start, style: AppTypography.s16W600),
           AppSpacing.xl.vertical,
           SizedBox(
             width: double.infinity,
