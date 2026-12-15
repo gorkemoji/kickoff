@@ -4,6 +4,7 @@ import 'package:kickoff/app/feature/search/presentation/cubit/search_cubit.dart'
 import 'package:kickoff/app/feature/search/presentation/widget/recent_searches_widget.dart';
 import 'package:kickoff/app/feature/search/presentation/widget/search_group_section_widget.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/widget/base_error_widget.dart';
 import 'package:kickoff/core/widget/base_not_found_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,11 +24,8 @@ class SearchResultContentWidget extends StatelessWidget {
               onSelect: (q) => cubit.search(q),
               onClear: () => cubit.clearRecentSearches(),
             ),
-          SearchLoading() => const Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 40),
-                child: CircularProgressIndicator(color: AppColors.accent),
-              ),
+          SearchLoading() => Center(
+              child: CircularProgressIndicator(color: AppColors.accent).paddingSymmetric(vertical: AppSpacing.xxl.value)
             ),
           SearchError(:final message) => BaseErrorWidget(error: message, color: Colors.redAccent),
           SearchLoaded(:final result, :final recentSearches) => result.isEmpty

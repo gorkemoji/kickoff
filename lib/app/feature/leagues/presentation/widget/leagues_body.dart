@@ -19,7 +19,7 @@ class LeaguesBody extends StatelessWidget {
       color: AppColors.accent,
       onRefresh: () => context.read<LeaguesCubit>().loadLeagues(forceRefresh: true),
       child: Column(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BaseHeaderWidget(
             title: context.locale.explore,
@@ -28,27 +28,28 @@ class LeaguesBody extends StatelessWidget {
           AppSpacing.md.vertical,
           Expanded(
             child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 120),
               child: BlocBuilder<LeaguesCubit, LeaguesState>(
                 builder: (context, state) {
                   return switch (state) {
                     LeaguesLoading() => const MatchListShimmerWidget(),
                     LeaguesError(:final message) => BaseErrorWidget(
-                      error: message,
-                      color: AppColors.textPrimary,
-                    ),
+                        error: message,
+                        color: AppColors.textPrimary,
+                      ),
                     LeaguesLoaded(:final leagues) => leagues.isEmpty
                         ? const BaseNotFoundWidget()
                         : Column(
                             children: leagues.map((g) => LeagueCardWidget(group: g)).toList(),
-                        ),
+                          ),
                     _ => const SizedBox.shrink(),
                   };
                 },
               ),
             ),
-          )
+          ),
         ],
-      )
+      ),
     );
   }
 }
