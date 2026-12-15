@@ -21,7 +21,7 @@ class MatchListView extends StatelessWidget {
     return BlocProvider(
       create: (context) => sl<MatchCubit>()..fetchMatches(),
       child: BaseScaffold(
-        withSafeArea: true,
+        withSafeArea: false,
         appBar: BaseAppBar(
           model: BaseAppBarModel(
             leading: const BaseIconLeading(),

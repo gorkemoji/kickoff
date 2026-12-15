@@ -28,6 +28,7 @@ class DateStripWidget extends StatelessWidget {
           child: ListView.separated(
             padding: EdgeInsets.symmetric(vertical: AppSpacing.xs.value),
             scrollDirection: Axis.horizontal,
+            clipBehavior: .none,
             itemCount: dates.length,
             separatorBuilder: (_, _) => AppSpacing.sm.horizontal,
             itemBuilder: (context, index) {

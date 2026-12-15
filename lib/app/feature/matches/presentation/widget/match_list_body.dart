@@ -9,7 +9,9 @@ import 'package:kickoff/app/feature/matches/presentation/widget/match_empty_stat
 import 'package:kickoff/app/feature/matches/presentation/widget/match_error_state_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_list_shimmer_widget.dart';
 import 'package:kickoff/app/feature/matches/presentation/widget/match_refresh_container.dart';
+import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/extension/l10n_extension.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:kickoff/core/util/snack_bar_util.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -77,6 +79,6 @@ class MatchListBody extends StatelessWidget {
           ),
         ),
       ],
-    );
+    ).paddingSymmetric(horizontal: AppSpacing.xl.value);
   }
 }
