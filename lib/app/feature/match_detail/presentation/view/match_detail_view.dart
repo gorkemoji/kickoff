@@ -4,6 +4,7 @@ import 'package:kickoff/app/common/widget/base_circle_button.dart';
 import 'package:kickoff/app/di/service_locator.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/cubit/match_detail_cubit.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/mixin/match_detail_mixin.dart';
+import 'package:kickoff/app/feature/match_detail/presentation/widget/liquid_glass_capsule_actions_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/live_badge_widget.dart';
 import 'package:kickoff/app/feature/match_detail/presentation/widget/match_detail_body.dart';
 import 'package:kickoff/app/feature/matches/domain/entity/match_item.dart';
@@ -46,17 +47,21 @@ class MatchDetailView extends StatelessWidget with MatchDetailMixin {
                   ),
                   titleWidget: activeMatch.isLive ? const LiveBadgeWidget() : null,
                   actions: [
-                    BaseCircleButton(
-                      onTap: () => sendTestNotification(context, activeMatch),
-                      icon: PhosphorIcons.bellRingingBold,
-                      iconColor: AppColors.accent,
-                    ),
-                    if (!isUpcoming) ...[
+                    if (!isUpcoming)
+                      LiquidGlassCapsuleActionsWidget(
+                        onTap1: () => sendTestNotification(context, activeMatch),
+                        icon1: PhosphorIcons.bellRingingBold,
+                        iconColor1: AppColors.accent,
+                        onTap2: () => openDetailsBottomSheet(context),
+                        icon2: PhosphorIcons.info,
+                        iconColor2: AppColors.textPrimary,
+                      )
+                    else
                       BaseCircleButton(
-                        onTap: () => openDetailsBottomSheet(context),
-                        icon: PhosphorIcons.info,
+                        onTap: () => sendTestNotification(context, activeMatch),
+                        icon: PhosphorIcons.bellRingingBold,
+                        iconColor: AppColors.accent,
                       ),
-                    ],
                   ],
                 ),
                 body: MatchDetailBody(match: match, leagueName: leagueName),

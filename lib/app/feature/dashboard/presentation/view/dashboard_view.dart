@@ -19,7 +19,7 @@ class DashboardView extends StatelessWidget {
     return BlocProvider(
       create: (context) => sl<DashboardCubit>()..loadDashboard(),
       child: BaseScaffold(
-        withSafeArea: true,
+        withSafeArea: false,
         appBar: BaseAppBar(
           leading: BaseIconLeading(),
           actions: [

@@ -17,7 +17,6 @@ class BaseTabBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LiquidGlassTabBar(
-   //   height: 64,
       items: items,
       selectedIndex: currentIndex,
       onChanged: onTap,

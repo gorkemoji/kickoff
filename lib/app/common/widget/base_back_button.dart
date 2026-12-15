@@ -11,6 +11,7 @@ class BaseBackButton extends StatelessWidget {
     return BaseCircleButton(
       onTap: onTap ?? () => Navigator.pop(context),
       icon: Icons.arrow_back_ios_new_outlined,
+      size: 40,
     );
   }
 }

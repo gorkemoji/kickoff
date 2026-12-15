@@ -5,6 +5,7 @@ import 'package:kickoff/app/feature/dashboard/presentation/widget/dashboard_news
 import 'package:kickoff/core/constant/app_sizes.dart';
 import 'package:kickoff/core/constant/app_spacing.dart';
 import 'package:kickoff/core/exception/l10n_extension.dart';
+import 'package:kickoff/core/extension/padding_extension.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardBody extends StatelessWidget {
@@ -15,7 +16,10 @@ class DashboardBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: .start,
       children: [
-        BaseHeaderWidget(title: context.locale.explore, subtitle: context.locale.home),
+        BaseHeaderWidget(
+          title: context.locale.explore,
+          subtitle: context.locale.home
+        ).paddingSymmetric(horizontal: AppSpacing.xl.value),
         AppSpacing.md.vertical,
         Expanded(
           child: SingleChildScrollView(
@@ -29,8 +33,8 @@ class DashboardBody extends StatelessWidget {
                 AppSpacing.md.vertical,
                 DashboardLeagueSection()
               ],
-            ),
-          ),
+            ).paddingSymmetric(horizontal: AppSpacing.xl.value),
+          )
         )
       ],
     );
